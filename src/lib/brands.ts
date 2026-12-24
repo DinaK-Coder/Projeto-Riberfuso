@@ -42,7 +42,7 @@ export function brandPageHref(brand: Brand) {
 }
 
 export function brandSearchTerm(brand: Brand) {
-  return brand.title ?? brand.name;
+  return brand.name;
 }
 
 export const brands: Brand[] = [
@@ -295,3 +295,16 @@ export const brands: Brand[] = [
 
 export const featuredBrand = brands.find((brand) => brand.featured) ?? brands[0];
 export const secondaryBrands = brands.filter((brand) => !brand.featured);
+
+/**
+ * Marcas vendidas na loja, mas que o cadastro não cita na descrição dos itens.
+ * A busca por elas viria vazia. tests/brands.test.ts confere esta lista.
+ */
+const NOT_IN_CATALOG = new Set([
+  "vonder", "fertak", "stels", "rocast", "vip-industrial",
+  "graff", "elite", "noll", "orbi-quimica",
+]);
+
+export function brandHasCatalogItems(brand: Brand): boolean {
+  return !NOT_IN_CATALOG.has(brand.id);
+}

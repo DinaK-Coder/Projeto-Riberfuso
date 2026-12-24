@@ -1,16 +1,20 @@
 {
-  "count": 7234,
+  "count": 7226,
   "categories": {
-    "acessorios": 300,
-    "outros": 3341,
-    "ferramentas-manuais": 601,
-    "porcas-arruelas": 747,
-    "serralheria": 324,
-    "parafusos": 1539,
-    "ferramentas-eletricas": 118,
-    "maquinas": 46,
-    "equipamentos-profissionais": 64,
-    "abrasivos": 103,
-    "linha-trator": 51
+    "acessorios": 520,
+    "linha-automotiva": 282,
+    "outros": 99,
+    "ferramentas-manuais": 1119,
+    "ar-pintura-lubrificacao": 186,
+    "porcas-arruelas": 735,
+    "colas-quimicos": 87,
+    "serralheria": 356,
+    "maquinas": 193,
+    "equipamentos-profissionais": 114,
+    "parafusos": 2524,
+    "ferramentas-eletricas": 78,
+    "pinos-rebites": 645,
+    "abrasivos": 232,
+    "linha-trator": 56
   }
 }

@@ -1,5 +1,6 @@
 import { cache } from "react";
 import {
+  fallbackVideos,
   youtubeFeedUrl,
   youtubeThumbnail,
   youtubeWatchUrl,
@@ -63,14 +64,16 @@ export const getYoutubeVideos = cache(async function getYoutubeVideos(
   try {
     const response = await fetch(youtubeFeedUrl, {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
       headers: {
         Accept: "application/atom+xml, application/xml, text/xml",
       },
     });
-    if (!response.ok) return [];
+    if (!response.ok) return fallbackVideos.slice(0, limit);
     const xml = await response.text();
-    return parseYoutubeFeed(xml).slice(0, limit);
+    const videos = parseYoutubeFeed(xml);
+    return (videos.length > 0 ? videos : fallbackVideos).slice(0, limit);
   } catch {
-    return [];
+    return fallbackVideos.slice(0, limit);
   }
 });

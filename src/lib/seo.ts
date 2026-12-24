@@ -10,8 +10,13 @@ import {
   type Store,
 } from "@/lib/stores";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://riberfusovilanova.com.br";
+/**
+ * Endereço oficial do site. Quando o domínio riberfuso.com.br for ligado à
+ * Vercel, basta definir NEXT_PUBLIC_SITE_URL no painel e publicar de novo.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://projeto-riberfuso.vercel.app"
+).replace(/\/$/, "");
 
 function storeNode(store: Store) {
   const whatsapp = storeWhatsapp(store);

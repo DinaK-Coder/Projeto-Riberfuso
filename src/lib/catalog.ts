@@ -1,6 +1,11 @@
 import { categories } from "@/lib/categories";
 import { compareProductsByMeasurement, sortProductsByMeasurement } from "@/lib/catalog-measurements";
-import { resolveDescriptionSearch } from "@/lib/catalog-shortcuts";
+import {
+  CATALOG_SUGGESTIONS,
+  POPULAR_SUGGESTIONS,
+  resolveDescriptionSearch,
+} from "@/lib/catalog-shortcuts";
+import { COMMON_WORDS, expandPhrases, expandSearchWord, isStopWord, stemWord } from "@/lib/catalog-synonyms";
 
 export type CatalogProduct = {
   c: string;
@@ -19,7 +24,9 @@ export type CatalogSearchMode = "code" | "description";
 
 export const PAGE_SIZE = 40;
 
-export const CATALOG_DOWNLOAD_HREF = "/catalog/catalogo-riberfuso.pdf";
+/** Mudar a cada atualização do cadastro: o navegador guarda a lista e o PDF antigos. */
+const CATALOG_VERSION = "2026-12-24";
+export const CATALOG_DOWNLOAD_HREF = `/catalog/catalogo-riberfuso.pdf?v=${CATALOG_VERSION}`;
 export const CATALOG_DOWNLOAD_FILENAME = "catalogo-riberfuso.pdf";
 
 const categoryLabels = Object.fromEntries(
@@ -44,29 +51,44 @@ export function tokenizeSearch(value: string): string[] {
     .filter((word) => word.length > 0);
 }
 
-/** Palavras curtas que não podem casar dentro de outra (ex.: "de" em "madeira"). */
-const TOKEN_ONLY_WORDS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o"]);
+type IndexedText = { text: string; tokens: string[] };
+const indexedTexts = new Map<string, IndexedText>();
 
-export function tokenizeDescription(text: string): string[] {
-  return normalizeSearch(text)
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .split(/\s+/)
-    .filter((word) => word.length > 0);
+/** As descrições não mudam: normaliza uma vez e reaproveita a cada tecla. */
+function indexText(value: string): IndexedText {
+  let entry = indexedTexts.get(value);
+  if (!entry) {
+    const text = normalizeSearch(value);
+    entry = {
+      text,
+      tokens: text.replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(Boolean),
+    };
+    indexedTexts.set(value, entry);
+  }
+  return entry;
 }
 
-function descriptionMatchesWord(text: string, word: string): boolean {
-  const normalized = normalizeSearch(text);
+export function tokenizeDescription(text: string): string[] {
+  return indexText(text).tokens;
+}
 
-  if (TOKEN_ONLY_WORDS.has(word)) {
-    return tokenizeDescription(text).includes(word);
-  }
+/**
+ * Uma palavra digitada casa com a descrição se ela, ou alguma abreviação
+ * equivalente do cadastro ("parafuso" → "paraf"), aparecer no texto.
+ */
+function descriptionMatchesWord(
+  text: string,
+  word: string,
+  forms = expandSearchWord(word),
+): boolean {
+  const { text: normalized, tokens } = indexText(text);
+  if (normalized.includes(word)) return true;
 
-  if (word.length <= 2) {
-    return normalized.includes(word);
-  }
-
-  const tokens = tokenizeDescription(text);
-  return tokens.some((token) => token.includes(word)) || normalized.includes(word);
+  return forms.some((form) =>
+    form.exact
+      ? tokens.includes(form.value)
+      : tokens.some((token) => token.startsWith(form.value)),
+  );
 }
 
 function productMatchesAllWords(text: string, words: string[]): boolean {
@@ -175,11 +197,20 @@ export function searchByDescription(
   products: CatalogProduct[],
   query: string,
 ): CatalogProduct[] {
-  const { terms, excludePattern, searchAnyOf } = resolveDescriptionSearch(query);
-  const words = tokenizeSearch(terms);
+  const { terms, excludePattern, searchAnyOf, match } = resolveDescriptionSearch(query);
+  if (match) {
+    return sortProductsByMeasurement(
+      products.filter((product) => match.test(indexText(product.n).text.toUpperCase())),
+    );
+  }
+
+  const typedWords = tokenizeSearch(expandPhrases(terms));
+  const meaningful = typedWords.filter((word) => !isStopWord(word));
+  const words = meaningful.length > 0 ? meaningful : typedWords;
   if (words.length === 0 && !searchAnyOf?.length) return [];
 
   const phrase = words.join(" ");
+  const forms = words.map((word) => expandSearchWord(word));
   const scored: ScoredProduct[] = [];
 
   for (const product of products) {
@@ -192,12 +223,12 @@ export function searchByDescription(
       continue;
     }
 
-    const text = normalizeSearch(product.n);
+    const { text } = indexText(product.n);
     let matched = 0;
     let score = 0;
 
-    for (const word of words) {
-      if (!descriptionMatchesWord(product.n, word)) {
+    for (const [index, word] of words.entries()) {
+      if (!descriptionMatchesWord(product.n, word, forms[index])) {
         matched = -1;
         break;
       }
@@ -223,6 +254,196 @@ export function searchByDescription(
         compareProductsByMeasurement(a.product, b.product),
     )
     .map((item) => item.product);
+}
+
+function editDistance(a: string, b: string): number {
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+/** Reduz a palavra ao som: "sexttavadiios" e "sestavadios" ficam próximas. */
+function soundOf(word: string): string {
+  return word
+    .replace(/ph/g, "f")
+    .replace(/ch/g, "x")
+    .replace(/qu|k/g, "c")
+    .replace(/[zç]/g, "s")
+    .replace(/y/g, "i")
+    .replace(/w/g, "v")
+    .replace(/h/g, "")
+    .replace(/m(?=[^aeiou])/g, "n")
+    .replace(/(.)\1+/g, "$1")
+    .replace(/s$/, "");
+}
+
+type VocabularyWord = { display: string; sound: string; uses: number };
+const vocabularies = new WeakMap<CatalogProduct[], Map<string, VocabularyWord>>();
+
+/** Palavras que a busca conhece: as do balcão primeiro, depois as do cadastro. */
+function vocabularyOf(products: CatalogProduct[]): Map<string, VocabularyWord> {
+  const cached = vocabularies.get(products);
+  if (cached) return cached;
+
+  const vocabulary = new Map<string, VocabularyWord>();
+  const add = (display: string, uses: number) => {
+    const word = normalizeSearch(display);
+    if (word.length < 4 || /\d/.test(word) || isStopWord(word)) return;
+    const entry = vocabulary.get(word);
+    if (entry) entry.uses += uses;
+    else vocabulary.set(word, { display: display.toLowerCase(), sound: soundOf(word), uses });
+  };
+
+  for (const word of COMMON_WORDS) add(word, 1000);
+  for (const { description } of CATALOG_SUGGESTIONS) {
+    for (const word of description.split(/[^\p{L}]+/u)) add(word, 500);
+  }
+  for (const product of products) {
+    for (const token of tokenizeDescription(product.n)) add(token, 1);
+  }
+  vocabularies.set(products, vocabulary);
+  return vocabulary;
+}
+
+/** Palavras conhecidas mais parecidas com a digitada, da melhor para a pior. */
+function similarWords(
+  vocabulary: Map<string, VocabularyWord>,
+  word: string,
+  options: { limit?: number; minUses?: number } = {},
+): string[] {
+  const sound = soundOf(word);
+  const limit = options.limit ?? Math.min(4, Math.max(1, Math.floor(sound.length / 4)));
+  const found: { display: string; score: number; uses: number }[] = [];
+
+  for (const [candidate, entry] of vocabulary) {
+    if (entry.uses < (options.minUses ?? 0)) continue;
+    if (Math.abs(entry.sound.length - sound.length) > limit) continue;
+    const distance = editDistance(sound, entry.sound);
+    if (distance > limit) continue;
+    // Errar a primeira letra é raro: só vale quando o resto está quase igual.
+    if (distance > 1 && entry.sound[0] !== sound[0]) continue;
+    found.push({
+      display: entry.display,
+      score: distance + editDistance(word, candidate) / 10,
+      uses: entry.uses,
+    });
+  }
+
+  // "parafusosextavado" → "parafuso sextavado"
+  for (let cut = 4; cut <= word.length - 4; cut += 1) {
+    const left = vocabulary.get(word.slice(0, cut));
+    const right = vocabulary.get(word.slice(cut));
+    if (left && right) {
+      found.push({
+        display: `${left.display} ${right.display}`,
+        score: 0.5,
+        uses: Math.min(left.uses, right.uses),
+      });
+    }
+  }
+
+  // "sxtvdo" → "sextavado": quem abrevia costuma comer as vogais.
+  const consonants = sound.replace(/[aeiou]/g, "");
+  if (found.length === 0 && !options.limit && consonants.length >= 3) {
+    for (const entry of vocabulary.values()) {
+      if (entry.uses < 500 || entry.sound[0] !== sound[0]) continue;
+      const distance = editDistance(consonants, entry.sound.replace(/[aeiou]/g, ""));
+      if (distance <= 1) found.push({ display: entry.display, score: distance, uses: entry.uses });
+    }
+  }
+
+  // Fica com o singular e não repete variações da mesma palavra.
+  const picked: string[] = [];
+  const sounds: string[] = [];
+  for (const { display } of found.sort((a, b) => a.score - b.score || b.uses - a.uses)) {
+    const single = vocabulary.get(normalizeSearch(display).replace(/s$/, ""))?.display ?? display;
+    const stem = soundOf(stemWord(normalizeSearch(single)));
+    if (sounds.some((other) => other.startsWith(stem) || stem.startsWith(other))) continue;
+    sounds.push(stem);
+    picked.push(single);
+    if (picked.length === 3) break;
+  }
+  return picked;
+}
+
+export type SearchHelp = {
+  /** Buscas parecidas com a digitada; todas encontram produtos */
+  corrections: string[];
+  /** Sugestões do catálogo ligadas ao que foi digitado, ou as mais buscadas */
+  related: string[];
+};
+
+/** Caminhos para quem buscou e não encontrou nada. Nunca volta sem sugestões. */
+export function suggestSearches(products: CatalogProduct[], query: string): SearchHelp {
+  const vocabulary = vocabularyOf(products);
+  const words = tokenizeSearch(query)
+    .filter((word) => !isStopWord(word) && (word.length > 2 || /\d/.test(word)))
+    .slice(0, 8);
+
+  const options = words.map((word) => {
+    const readable = word.length >= 4 && !/\d/.test(word);
+    // "xave" existe dentro de "xavetas", mas soa como "chave": vale a mais comum.
+    if (readable && !vocabulary.has(word)) {
+      const common = similarWords(vocabulary, word, { limit: 1, minUses: 500 });
+      if (common.length > 0) return common;
+    }
+    const forms = expandSearchWord(word);
+    if (products.some((product) => descriptionMatchesWord(product.n, word, forms))) return [word];
+    return readable ? similarWords(vocabulary, word) : [];
+  });
+  // Sem entender o produto (a primeira palavra), corrigir o resto só confunde.
+  const known = options[0]?.length ? options.filter((list) => list.length > 0) : [];
+  const best = known.map((list) => list[0]);
+  const bestWords = best.flatMap((word) => word.split(" "));
+
+  const typed = words.join(" ");
+  const corrections: string[] = [];
+  const tryWords = (list: string[]) => {
+    const text = list.join(" ");
+    if (!text || normalizeSearch(text) === typed || corrections.includes(text)) return;
+    if (searchByDescription(products, text).length > 0) corrections.push(text);
+  };
+
+  tryWords(best);
+  // As palavras existem, mas não juntas: tira uma de cada vez, da última à primeira.
+  if (corrections.length === 0) {
+    for (let index = bestWords.length - 1; index >= 0; index -= 1) {
+      tryWords(bestWords.filter((_, position) => position !== index));
+    }
+  }
+  known.forEach((list, index) => {
+    for (const other of list.slice(1)) {
+      tryWords(best.map((word, position) => (position === index ? other : word)));
+    }
+  });
+
+  const stems = bestWords
+    .map(normalizeSearch)
+    .filter((word) => word.length >= 3 && !/\d/.test(word))
+    .map(stemWord);
+  const related = CATALOG_SUGGESTIONS.map(({ description }) => {
+    const tokens = tokenizeDescription(description);
+    const hits = stems.filter((stem) => tokens.some((token) => token.startsWith(stem)));
+    return { description, hits: hits.length };
+  })
+    .filter((item) => item.hits > 0)
+    .sort((a, b) => b.hits - a.hits)
+    .map((item) => item.description);
+
+  return {
+    corrections: corrections.slice(0, 3),
+    related: (related.length > 0 ? related : POPULAR_SUGGESTIONS).slice(0, 6),
+  };
 }
 
 export type CatalogSearchOptions = {
@@ -260,7 +481,7 @@ let catalogPayloadPromise: Promise<CatalogPayload> | null = null;
 /** Client-side fetch of the catalog JSON, shared across remounts. */
 export function loadCatalogPayload(): Promise<CatalogPayload> {
   if (!catalogPayloadPromise) {
-    catalogPayloadPromise = fetch("/catalog/products.json", {
+    catalogPayloadPromise = fetch(`/catalog/products.json?v=${CATALOG_VERSION}`, {
       cache: "force-cache",
     })
       .then((response) => {

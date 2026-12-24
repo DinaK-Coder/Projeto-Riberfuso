@@ -9,6 +9,7 @@ import {
   categoryLabel,
   loadCatalogPayload,
   searchCatalog,
+  suggestSearches,
   whatsappNotFoundUrl,
   type CatalogProduct,
   type CatalogSearchMode,
@@ -172,6 +173,14 @@ export function ProductCatalog({
     [products, activeQuery, mode, categoryId],
   );
 
+  const help = useMemo(
+    () =>
+      status === "ready" && mode === "description" && activeQuery && results.length === 0
+        ? suggestSearches(products, activeQuery)
+        : null,
+    [status, mode, activeQuery, results.length, products],
+  );
+
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const pageItems = results.slice(
@@ -190,10 +199,16 @@ export function ProductCatalog({
     setCategoryId("");
   };
 
-  const applyShortcut = (abbreviation: string) => {
+  const applyCategory = (id: string) => {
+    setMode("description");
+    setQuery("");
+    setCategoryId(id);
+  };
+
+  const applyShortcut = (description: string) => {
     setMode("description");
     setCategoryId("");
-    setQuery(abbreviation);
+    setQuery(description);
   };
 
   const goToPage = (next: number) => {
@@ -258,7 +273,7 @@ export function ProductCatalog({
               aria-describedby="catalog-desc-hint"
             />
             <span id="catalog-desc-hint" className="mt-2 block text-[0.875rem] text-mute">
-              Ex.: SEXT.A, PARAF.SEXT, INOX · ou descreva o produto com palavras-chave
+              Ex.: parafuso sextavado 10, cabo de aço, broca madeira
             </span>
           </label>
         ) : (
@@ -303,7 +318,10 @@ export function ProductCatalog({
       )}
 
       {mode === "description" && (
-        <CatalogSuggestionCascade onSelect={applyShortcut} />
+        <CatalogSuggestionCascade
+          onSelect={applyShortcut}
+          onSelectCategory={applyCategory}
+        />
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem] text-mute">
@@ -363,9 +381,45 @@ export function ProductCatalog({
             <p className="mt-3 text-body-md text-mute">
               Não encontramos produtos correspondentes a &ldquo;{activeQuery}&rdquo;.
             </p>
+            {help && help.corrections.length > 0 ? (
+              <p className="mt-3 text-body-md text-ice">
+                Você quis dizer{" "}
+                {help.corrections.map((correction, index) => (
+                  <span key={correction}>
+                    {index > 0 ? " ou " : null}
+                    <button
+                      type="button"
+                      onClick={() => applyShortcut(correction)}
+                      className="min-h-11 font-semibold text-signal underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                    >
+                      {correction}
+                    </button>
+                  </span>
+                ))}
+                ?
+              </p>
+            ) : null}
+            {help ? (
+              <div className="mt-5">
+                <p className="text-[0.875rem] text-mute">Veja também no catálogo:</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {help.related.map((description) => (
+                    <li key={description}>
+                      <button
+                        type="button"
+                        onClick={() => applyShortcut(description)}
+                        className="min-h-11 border border-ice/20 px-3 text-left font-body text-[0.8125rem] text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                      >
+                        {description}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             <ul className="mt-4 list-disc space-y-1 pl-5 text-[0.875rem] text-mute">
               <li>Verifique a escrita ou tente menos palavras</li>
-              <li>Use as sugestões de materiais acima</li>
+              <li>Use as sugestões do catálogo</li>
               <li>
                 {mode === "description"
                   ? "Ou mude para Buscar por código"

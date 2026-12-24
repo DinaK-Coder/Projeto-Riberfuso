@@ -12,10 +12,12 @@ export const metadata: Metadata = {
 
 export default function ContatoPage() {
   return (
-    <main>
+    <>
       <SiteHeader />
-      <ContactPageContent />
+      <main>
+        <ContactPageContent />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

@@ -18,15 +18,17 @@ export default async function HomePage() {
   const site = await getSiteContent();
 
   return (
-    <main>
+    <>
       <SiteHeader />
-      <Hero site={site} />
-      <CredibilityStrip />
-      <Catalog />
-      <Partners />
-      <Stores />
-      <ContactPreview />
+      <main>
+        <Hero site={site} />
+        <CredibilityStrip />
+        <Catalog />
+        <Partners />
+        <Stores />
+        <ContactPreview />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }
