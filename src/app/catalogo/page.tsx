@@ -10,6 +10,7 @@ import { getSiteContent } from "@/lib/firebase/content";
 import { homeSection } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/catalogo" },
   title: "Catálogo",
   description:
     "Consulte o cadastro de produtos da Riberfuso em Poços de Caldas: parafusos, ferramentas, máquinas e ferragens. Busca por código ou descrição.",

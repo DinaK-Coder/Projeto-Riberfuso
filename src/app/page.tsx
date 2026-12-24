@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { ContactPreview } from "@/components/contact/ContactPreview";
 import { Hero } from "@/components/hero/Hero";
@@ -13,6 +14,10 @@ const Catalog = dynamic(() =>
 const Partners = dynamic(() =>
   import("@/components/brands/Partners").then((module) => module.Partners),
 );
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const site = await getSiteContent();

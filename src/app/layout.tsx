@@ -41,9 +41,6 @@ export const metadata: Metadata = {
     "Bosch Professional",
     "loja de parafusos",
   ],
-  alternates: {
-    canonical: "./",
-  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
