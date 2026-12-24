@@ -41,9 +41,6 @@ export const metadata: Metadata = {
     "Bosch Professional",
     "loja de parafusos",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -52,7 +49,14 @@ export const metadata: Metadata = {
     title: "Riberfuso Vila Nova | Parafusos e ferramentas em Poços de Caldas",
     description:
       "Atacado e varejo de parafusos, ferramentas e máquinas em Poços de Caldas desde 1991. Matriz Vila Nova e Filial Centro.",
-    images: [{ url: "/brand/marca.png", alt: site.name }],
+    images: [
+      {
+        url: "/about/joao-pinheiro.jpg",
+        width: 1024,
+        height: 659,
+        alt: "Fachada da Riberfuso no Centro de Poços de Caldas",
+      },
+    ],
   },
 };
 

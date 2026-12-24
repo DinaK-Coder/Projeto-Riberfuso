@@ -3,29 +3,56 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import {
-  CATALOG_SHORTCUTS,
-  SHORTCUT_GROUPS,
+  CATALOG_SUGGESTIONS,
+  SUGGESTION_GROUPS,
   type ShortcutGroup,
 } from "@/lib/catalog-shortcuts";
+import { categories } from "@/lib/categories";
 
 type CatalogSuggestionCascadeProps = {
-  onSelect: (abbreviation: string) => void;
+  onSelect: (description: string) => void;
+  onSelectCategory: (categoryId: string) => void;
 };
+
+type GroupId = ShortcutGroup | "linhas";
+
+/** "Linhas completas" garante que todo item do cadastro tenha um caminho. */
+const GROUPS: { id: GroupId; label: string }[] = [
+  ...SUGGESTION_GROUPS,
+  { id: "linhas", label: "Linhas completas" },
+];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CatalogSuggestionCascade({
   onSelect,
+  onSelectCategory,
 }: CatalogSuggestionCascadeProps) {
   const [open, setOpen] = useState(false);
-  const [activeGroup, setActiveGroup] = useState<ShortcutGroup>("fixacao");
+  const [activeGroup, setActiveGroup] = useState<GroupId>("fixacao");
   const menuId = useId();
   const wrapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
-  const items = CATALOG_SHORTCUTS.filter(
-    (shortcut) => shortcut.group === activeGroup,
-  );
+  const items =
+    activeGroup === "linhas"
+      ? categories.map((category) => ({
+          label: category.name,
+          count: category.productCount,
+          select: () => onSelectCategory(category.id),
+        }))
+      : CATALOG_SUGGESTIONS.filter((item) => item.group === activeGroup).map(
+          (item) => ({
+            label: item.description,
+            count: null,
+            select: () => onSelect(item.description),
+          }),
+        );
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0 });
+  }, [activeGroup]);
 
   useEffect(() => {
     if (!open) return;
@@ -104,8 +131,8 @@ export function CatalogSuggestionCascade({
           >
             <div className="grid sm:grid-cols-[10.5rem_minmax(0,1fr)]">
               <LayoutGroup>
-                <ul className="relative border-b border-ice/10 sm:border-b-0 sm:border-r">
-                  {SHORTCUT_GROUPS.map((group, index) => {
+                <ul className="relative grid grid-cols-2 content-start border-b border-ice/10 sm:block sm:border-b-0 sm:border-r">
+                  {GROUPS.map((group, index) => {
                     const selected = activeGroup === group.id;
                     return (
                       <li key={group.id} className="relative">
@@ -168,47 +195,48 @@ export function CatalogSuggestionCascade({
                 </ul>
               </LayoutGroup>
 
-              <div className="relative grid min-h-[11.25rem] overflow-hidden sm:min-h-[17.75rem]">
+              <div
+                ref={listRef}
+                className="relative grid h-[17.75rem] overflow-x-hidden overflow-y-auto overscroll-contain sm:h-[21rem]">
                 <AnimatePresence mode="popLayout" initial={!reduceMotion}>
                   <motion.ul
                     key={activeGroup}
                     className="col-start-1 row-start-1 py-1"
                     initial={reduceMotion ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                    exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.1 } }}
                     transition={{ duration: reduceMotion ? 0.08 : 0.16 }}
                   >
-                    {items.map((shortcut, index) => (
+                    {items.map((item, index) => (
                       <motion.li
-                        key={shortcut.abbreviation}
+                        key={item.label}
                         initial={
                           reduceMotion
                             ? false
                             : { opacity: 0, x: 16, y: -6 }
                         }
                         animate={{ opacity: 1, x: 0, y: 0 }}
-                        exit={
-                          reduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, x: -10, y: 4 }
-                        }
                         transition={{
                           duration: reduceMotion ? 0 : 0.26,
-                          delay: reduceMotion ? 0 : 0.03 + index * 0.038,
+                          delay: reduceMotion ? 0 : Math.min(0.03 + index * 0.038, 0.35),
                           ease: EASE,
                         }}
                       >
                         <button
                           type="button"
                           role="menuitem"
-                          title={`Buscar: ${shortcut.abbreviation}`}
                           onClick={() => {
-                            onSelect(shortcut.abbreviation);
+                            item.select();
                             setOpen(false);
                           }}
-                          className="flex min-h-10 w-full px-3 text-left font-body text-[0.8125rem] text-ice transition-[color,background-color,transform] duration-200 hover:translate-x-1 hover:bg-signal/10 hover:text-signal focus-visible:bg-signal/10 focus-visible:outline-none"
+                          className="flex min-h-10 w-full items-center justify-between gap-3 px-3 text-left font-body text-[0.8125rem] text-ice transition-[color,background-color,transform] duration-200 hover:translate-x-1 hover:bg-signal/10 hover:text-signal focus-visible:bg-signal/10 focus-visible:outline-none"
                         >
-                          {shortcut.description}
+                          {item.label}
+                          {item.count !== null ? (
+                            <span className="text-mute tabular-nums">
+                              {item.count.toLocaleString("pt-BR")}
+                            </span>
+                          ) : null}
                         </button>
                       </motion.li>
                     ))}

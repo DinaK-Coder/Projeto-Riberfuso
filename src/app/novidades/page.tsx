@@ -20,51 +20,53 @@ export default async function NovidadesPage() {
   ]);
 
   return (
-    <main>
+    <>
       <SiteHeader />
-      <section className="page-masthead section-invert bg-steel px-6 py-14 sm:px-10 lg:px-16 lg:py-16">
-        <div className="mx-auto max-w-[90rem]">
-          <p className="font-body text-kicker text-signal uppercase">
-            Balcão · {content.city}
-          </p>
-          <h1 className="font-display text-display-lg mt-3 max-w-4xl text-ice uppercase">
-            Ofertas e novidades
-          </h1>
-          <p className="mt-5 max-w-2xl text-body-md text-mute sm:text-body-lg">
-            Promoções e condições do momento, mais os vídeos recentes do canal
-            Manual das Ferramentas. Preço e estoque sempre sob consulta.
-          </p>
-          <div className="mt-8">
-            <PedirOrcamentoButton />
+      <main>
+        <section className="page-masthead section-invert bg-steel px-6 py-14 sm:px-10 lg:px-16 lg:py-16">
+          <div className="mx-auto max-w-[90rem]">
+            <p className="font-body text-kicker text-signal uppercase">
+              Balcão · {content.city}
+            </p>
+            <h1 className="font-display text-display-lg mt-3 max-w-4xl text-ice uppercase">
+              Ofertas e novidades
+            </h1>
+            <p className="mt-5 max-w-2xl text-body-md text-mute sm:text-body-lg">
+              Promoções e condições do momento, mais os vídeos recentes do canal
+              Manual das Ferramentas. Preço e estoque sempre sob consulta.
+            </p>
+            <div className="mt-8">
+              <PedirOrcamentoButton />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section
-        id="ofertas"
-        aria-labelledby="ofertas-heading"
-        className="section-atmosphere section-atmosphere-flow bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
-      >
-        <div className="mx-auto max-w-[90rem]">
-          <p className="font-body text-kicker text-signal uppercase">
-            Ofertas · agora
-          </p>
-          <h2
-            id="ofertas-heading"
-            className="font-display text-display-lg mt-3 text-ice uppercase"
-          >
-            No balcão
-          </h2>
-          <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
-            Confira o que está em destaque e fale com a loja para quantidade,
-            medida e disponibilidade.
-          </p>
-          <OffersBoard offers={offers} />
-        </div>
-      </section>
+        <section
+          id="ofertas"
+          aria-labelledby="ofertas-heading"
+          className="section-atmosphere section-atmosphere-flow bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+        >
+          <div className="mx-auto max-w-[90rem]">
+            <p className="font-body text-kicker text-signal uppercase">
+              Ofertas · agora
+            </p>
+            <h2
+              id="ofertas-heading"
+              className="font-display text-display-lg mt-3 text-ice uppercase"
+            >
+              No balcão
+            </h2>
+            <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
+              Confira o que está em destaque e fale com a loja para quantidade,
+              medida e disponibilidade.
+            </p>
+            <OffersBoard offers={offers} />
+          </div>
+        </section>
 
-      <Videos sectionId="canal" />
+        <Videos sectionId="canal" />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

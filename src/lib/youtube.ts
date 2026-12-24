@@ -51,3 +51,18 @@ export function formatVideoDate(iso: string) {
     timeZone: "America/Sao_Paulo",
   }).format(date);
 }
+
+/** Vídeos do canal mostrados quando o YouTube não responde. */
+export const fallbackVideos: YoutubeVideo[] = [
+  ["zLjDgsd24Bg", "Você conhece esses discos? Veja para que serve cada um!"],
+  ["rgywvmAjni0", "10 erros que fazem você estragar suas ferramentas"],
+  ["cdol3oE2f2g", "15 produtos que todo pedreiro deveria ter"],
+  ["9l_bzq7k3xI", "5 ferramentas indispensáveis para todo marceneiro"],
+].map(([id, title]) => ({
+  id,
+  title,
+  url: youtubeWatchUrl(id),
+  publishedAt: "",
+  thumbnail: youtubeThumbnail(id),
+  isShort: false,
+}));
