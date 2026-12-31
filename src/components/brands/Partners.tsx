@@ -21,10 +21,6 @@ export function Partners() {
         >
           Grandes marcas
         </h2>
-        <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
-          Bosch Professional em máquinas e ferramentas elétricas, e outras marcas
-          para completar o serviço.
-        </p>
       </div>
 
       <BoschFeature brand={featuredBrand} />

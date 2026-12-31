@@ -20,7 +20,7 @@ function OfferImage({ id }: { id: string }) {
   const image = OFFER_IMAGES[id];
   if (!image) return null;
   return (
-    <div className={`relative h-44 ${image.logo ? "bg-[#e7eaf1]" : "bg-[#1c1e23]"}`}>
+    <div className={`relative h-44 ${image.logo ? "bg-[#e7eaf1]" : "bg-navy"}`}>
       <Image
         src={image.src}
         alt=""

@@ -91,10 +91,6 @@ export const contact: ContactInfo = {
     "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h. Confirme o atendimento em feriados pelo WhatsApp.",
 };
 
-export function contactLandlines(info: ContactInfo) {
-  return info.phones.filter((phone) => phone.kind === "phone");
-}
-
 export function contactWhatsapps(info: ContactInfo) {
   const listed = info.phones.filter((phone) => phone.kind === "vendas");
   return listed.length

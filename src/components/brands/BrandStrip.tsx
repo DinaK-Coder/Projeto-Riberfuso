@@ -387,8 +387,7 @@ function BrandInfoPanel({ active }: { active: Brand | null }) {
           key="idle"
           className="brand-info-in max-w-2xl text-base leading-relaxed text-mute sm:text-lg"
         >
-          Passe o cursor ou toque em uma marca para ver a classificação de uso
-          e a linha disponível no balcão.
+          Escolha uma marca para ver o tipo de uso.
         </p>
       )}
     </div>

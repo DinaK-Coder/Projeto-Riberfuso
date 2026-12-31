@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { SiteContent } from "@/lib/site";
 import { navLinks } from "@/lib/site";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { storeWhatsapp, type Store } from "@/lib/stores";
 
 type SiteHeaderBarProps = {
@@ -206,7 +205,6 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
               />
             </span>
           </button>
-          <ThemeToggle />
         </div>
       </div>
       <div className="h-px w-full bg-gradient-to-r from-transparent via-ice/20 to-transparent" aria-hidden />

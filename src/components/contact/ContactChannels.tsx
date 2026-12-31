@@ -1,9 +1,6 @@
-import {
-  contactLandlines,
-  contactWhatsapps,
-  type ContactInfo,
-} from "@/lib/contact";
+import { contactWhatsapps, type ContactInfo } from "@/lib/contact";
 
+/** Telefone fixo e horário ficam no cartão de cada loja, ao lado. */
 export function ContactChannels({ contact }: { contact: ContactInfo }) {
   const socials = [
     { name: "Instagram", ...contact.social.instagram },
@@ -29,14 +26,6 @@ export function ContactChannels({ contact }: { contact: ContactInfo }) {
 
       <article className="contact-card sm:col-span-2">
         <dl className="divide-y divide-ice/15 text-body-md">
-          {contactLandlines(contact).map((phone) => (
-            <div key={phone.href} className="contact-row">
-              <dt>Telefone da {phone.unit}</dt>
-              <dd>
-                <a href={phone.href}>{phone.display}</a>
-              </dd>
-            </div>
-          ))}
           <div className="contact-row">
             <dt>E-mail</dt>
             <dd>
@@ -53,10 +42,6 @@ export function ContactChannels({ contact }: { contact: ContactInfo }) {
               </dd>
             </div>
           ))}
-          <div className="contact-row">
-            <dt>Horário</dt>
-            <dd className="py-2.5">{contact.hoursNote}</dd>
-          </div>
         </dl>
       </article>
     </div>

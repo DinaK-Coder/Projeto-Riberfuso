@@ -81,16 +81,13 @@ export function Videos({
       aria-labelledby={headingId}
       className={
         asPage
-          ? "bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
-          : "section-atmosphere section-atmosphere-steel section-divider-top bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+          ? "bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+          : "section-divider-top bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
       }
     >
       <div className="mx-auto min-w-0 max-w-[90rem] overflow-x-clip">
         <div className="videos-intro">
           <div className="videos-intro-copy">
-            <p className="font-body text-kicker text-signal">
-              YouTube · {youtubeChannel.name}
-            </p>
             <div className="videos-intro-heading">
               <Heading
                 id={headingId}
@@ -105,12 +102,11 @@ export function Videos({
                 className="videos-channel-cta"
               >
                 Ver canal
-                <span aria-hidden> →</span>
               </a>
             </div>
             <p className="videos-intro-lead">
-              Dicas, pedidos da loja e lançamentos de ferramentas — atualizado
-              automaticamente.
+              Dicas, pedidos da loja e lançamentos de ferramentas no canal{" "}
+              {youtubeChannel.name}, no YouTube.
             </p>
           </div>
         </div>

@@ -19,8 +19,7 @@ export async function ContactPreview() {
             Fale com a Riberfuso
           </h2>
           <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
-            Consulte estoque e peça orçamento pelo WhatsApp. Telefone, rotas e
-            redes sociais estão na página de contato.
+            Consulte estoque e peça orçamento pelo WhatsApp.
           </p>
         </div>
 
