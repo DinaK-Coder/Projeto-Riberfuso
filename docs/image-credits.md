@@ -19,9 +19,8 @@ Fotos em `public/inicio/`, recortadas e com cor e luz ajustadas pelo projeto.
 | --- | --- | --- |
 | Parafusos sextavados (abertura) | `abertura-clara.webp` e `abertura-celular-clara.webp` | Pexels, link e autor a localizar. Origem informada por Gabriel, que já a havia escolhido para a abertura do `visual-novo` |
 | Esmerilhadeira (marcas) | `esmerilhadeira-clara.webp` | [Unsplash _CTuXrrfdpE](https://unsplash.com/photos/a-person-using-a-grinder-on-a-piece-of-wood-_CTuXrrfdpE), Chris Kursikowski |
-| Soquetes (contato) | `soquetes.webp` | [Pexels 6196893](https://www.pexels.com/photo/6196893/), Terrance Barksdale |
 
-`metal.webp` é uma textura de linhas gerada por cálculo no projeto. Não é foto nem imagem de IA.
+`metal.webp` e `metal-azul.webp` são texturas de linhas geradas por cálculo no projeto. Não são fotos nem imagens de IA.
 
 Ilustrativas: não mostram a loja, a equipe nem um item específico.
 
