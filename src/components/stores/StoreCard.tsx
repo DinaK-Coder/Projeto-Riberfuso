@@ -14,6 +14,7 @@ type StoreCardProps = {
   compact?: boolean;
   nearest?: boolean;
   showPageLink?: boolean;
+  showMap?: boolean;
 };
 
 function LocationIcon() {
@@ -39,6 +40,7 @@ export function StoreCard({
   compact = false,
   nearest = false,
   showPageLink = true,
+  showMap = true,
 }: StoreCardProps) {
   const whatsapp = storeWhatsapp(store);
   const landlines = storeLandlines(store);
@@ -95,7 +97,7 @@ export function StoreCard({
         ) : null}
       </div>
 
-      {!compact ? (
+      {!compact && showMap ? (
         <div className="store-card-map">
           <iframe
             title={`Mapa da ${store.typeLabel} ${store.name} em ${store.city}`}

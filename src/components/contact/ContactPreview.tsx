@@ -8,7 +8,7 @@ export async function ContactPreview() {
     <section
       id="contato-preview"
       aria-labelledby="contact-preview-heading"
-      className="section-atmosphere section-atmosphere-steel section-divider-top bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+      className="section-atmosphere section-divider-top bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mx-auto max-w-[90rem]">
         <div className="forma-texto max-w-3xl">

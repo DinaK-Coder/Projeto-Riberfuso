@@ -21,13 +21,13 @@ export function CredibilityStrip() {
   return (
     <section
       aria-label="Por que a Riberfuso"
-      className="section-invert border-y border-ice/10 bg-steel"
+      className="border-y border-ice/12 bg-panel px-6 sm:px-10 lg:px-16"
     >
-      <ul className="mx-auto grid max-w-[90rem] grid-cols-2 gap-px bg-ice/8 lg:grid-cols-4">
+      <ul className="mx-auto grid max-w-[90rem] grid-cols-2 gap-x-6 lg:grid-cols-4">
         {items.map((item) => (
           <li
             key={item.title}
-            className="flex h-auto min-h-0 flex-col justify-start overflow-visible bg-void px-5 py-5 sm:px-8 lg:py-6"
+            className="flex h-auto min-h-0 flex-col justify-start py-4 sm:py-5 lg:py-6"
           >
             <p className="text-lg font-semibold leading-snug text-ice sm:text-xl">
               {item.title}

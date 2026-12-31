@@ -94,6 +94,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [navPaused, setNavPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const selectedRef = useRef<string | null>(null);
@@ -106,7 +107,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
 
   const activeId = hoverId ?? selectedId;
   const active = brands.find((brand) => brand.id === activeId) ?? null;
-  const paused = Boolean(selectedId) || reducedMotion || navPaused;
+  const paused = Boolean(selectedId) || reducedMotion || navPaused || !onScreen;
 
   const rowA = brands.filter((_, index) => index % 2 === 0);
   const rowB = brands.filter((_, index) => index % 2 === 1);
@@ -138,6 +139,17 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
       if (pauseTimerRef.current != null) window.clearTimeout(pauseTimerRef.current);
     };
   }, []);
+
+  // Fora da tela a faixa fica parada, para não gastar a placa de vídeo à toa.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting),
+    );
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
   const updateScrollArrows = useCallback(() => {
     const track = scrollerRef.current;
@@ -292,7 +304,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Marcas anteriores"
             disabled={reducedMotion && !canPrev}
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 bg-panel text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="prev" />
           </button>
@@ -301,7 +313,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Próximas marcas"
             disabled={reducedMotion && !canNext}
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 bg-panel text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="next" />
           </button>
@@ -350,8 +362,8 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
               onToggle={onToggle}
             />
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-steel to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-steel to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-panel to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-panel to-transparent sm:w-16" />
         </div>
       )}
       <BrandInfoPanel active={active} />

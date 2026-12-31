@@ -33,15 +33,11 @@ export function VideoCard({ video }: VideoCardProps) {
       </span>
       <span className="video-card-body">
         <span className="video-card-title">{video.title}</span>
-        <span className="video-card-meta">
-          <span>{video.isShort ? "Short" : "Vídeo"}</span>
-          {date ? (
-            <>
-              <span aria-hidden>·</span>
-              <time dateTime={video.publishedAt}>{date}</time>
-            </>
-          ) : null}
-        </span>
+        {date ? (
+          <time className="video-card-meta" dateTime={video.publishedAt}>
+            {date}
+          </time>
+        ) : null}
       </span>
     </a>
   );

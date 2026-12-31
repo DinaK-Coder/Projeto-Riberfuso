@@ -18,6 +18,7 @@ const LINES = [...categories].sort((a, b) => {
 /** Espera curta: atravessar a grade com o mouse não abre um menu em cada foto. */
 const OPEN_MS = 130;
 const CLOSE_MS = 180;
+const SETTLE_MS = 200;
 
 /** Abaixo disso não cabe um menu ao lado das fotos; o clique abre a folha, como no toque. */
 const MENU_MIN_WIDTH = 1024;
@@ -33,7 +34,18 @@ export function LineGrid() {
   const timer = useRef(0);
   const pointer = useRef("mouse");
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const scrolledAt = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      scrolledAt.current = performance.now();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menu) return;
@@ -55,7 +67,12 @@ export function LineGrid() {
       return;
     }
     const tile = event.currentTarget;
-    timer.current = window.setTimeout(() => {
+    const show = () => {
+      // Com a página rolando, a foto só passou por baixo do mouse: espera parar.
+      if (performance.now() - scrolledAt.current < SETTLE_MS) {
+        timer.current = window.setTimeout(show, OPEN_MS);
+        return;
+      }
       const box = tile.getBoundingClientRect();
       const above = box.top - TOP_SPACE;
       const below = window.innerHeight - box.bottom - 12;
@@ -70,7 +87,8 @@ export function LineGrid() {
               end: box.left + box.width / 2 > window.innerWidth / 2,
             },
       );
-    }, OPEN_MS);
+    };
+    timer.current = window.setTimeout(show, OPEN_MS);
   };
 
   const leave = () => {

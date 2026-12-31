@@ -12,7 +12,7 @@ function HeroPhoto() {
           fill
           priority
           quality={60}
-          sizes="(max-width: 1023px) 100vw, 66vw"
+          sizes="(max-width: 1023px) 100vw, 50vw"
           className="object-cover"
         />
       </div>
@@ -27,7 +27,7 @@ export function Hero({ site }: { site: SiteContent }) {
       id="inicio"
       aria-labelledby="hero-heading"
       data-hero-state="ready"
-      className="hero theme-lock-dark relative isolate flex flex-col justify-center overflow-hidden bg-void"
+      className="hero relative isolate flex flex-col justify-center overflow-hidden bg-void"
     >
       <HeroPhoto />
 

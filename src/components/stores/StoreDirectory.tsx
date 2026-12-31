@@ -59,6 +59,7 @@ export function StoreDirectory({ stores }: { stores: Store[] }) {
             key={store.id}
             store={store}
             nearest={nearestId === store.id}
+            showMap={false}
           />
         ))}
       </div>
