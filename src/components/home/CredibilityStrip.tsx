@@ -19,25 +19,15 @@ const items = [
 
 export function CredibilityStrip() {
   return (
-    <section
-      aria-label="Por que a Riberfuso"
-      className="section-invert border-y border-ice/10 bg-steel"
-    >
-      <ul className="mx-auto grid max-w-[90rem] grid-cols-2 gap-px bg-ice/8 lg:grid-cols-4">
-        {items.map((item) => (
-          <li
-            key={item.title}
-            className="flex h-auto min-h-0 flex-col justify-start overflow-visible bg-void px-5 py-5 sm:px-8 lg:py-6"
-          >
-            <p className="text-lg font-semibold leading-snug text-ice sm:text-xl">
-              {item.title}
-            </p>
-            <p className="mt-1 text-[0.9375rem] leading-normal text-mute">
-              {item.detail}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul aria-label="Por que a Riberfuso" className="hero-facts">
+      {items.map((item) => (
+        <li key={item.title}>
+          <p className="text-lg font-semibold leading-snug">{item.title}</p>
+          <p className="mt-0.5 text-[0.9375rem] leading-normal opacity-85">
+            {item.detail}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

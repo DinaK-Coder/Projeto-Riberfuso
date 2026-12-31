@@ -8,44 +8,33 @@ export async function ContactPreview() {
     <section
       id="contato-preview"
       aria-labelledby="contact-preview-heading"
-      className="section-atmosphere section-atmosphere-steel section-divider-top bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+      className="home-contact section-invert"
     >
-      <div className="mx-auto max-w-[90rem]">
-        <div className="forma-texto max-w-3xl">
+      <div className="home-inner home-contact-copy">
+        <div>
           <h2
             id="contact-preview-heading"
             className="font-display text-display-lg text-ice"
           >
             Fale com a Riberfuso
           </h2>
-          <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
+          <p className="mt-4 max-w-xl text-body-md text-mute sm:text-body-lg">
             Consulte estoque e peça orçamento pelo WhatsApp.
           </p>
-        </div>
-
-        <div className="forma mt-10 grid gap-4 sm:grid-cols-2">
-          {contactWhatsapps(contact).map((phone) => (
-            <article key={phone.href} className="contact-card">
-              <p className="text-base text-mute">
-                WhatsApp da {phone.unit}
-              </p>
-              <a
-                href={phone.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-card-link contact-card-number"
-              >
-                {phone.display}
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8">
-          <Link href="/contato" className="contact-card-cta inline-flex justify-center">
+          <Link href="/contato" className="contact-card-cta mt-7 inline-flex justify-center">
             Ver contato completo
           </Link>
         </div>
+        <ul className="home-contact-list">
+          {contactWhatsapps(contact).map((phone) => (
+            <li key={phone.href}>
+              <a href={phone.href} target="_blank" rel="noopener noreferrer">
+                <span className="text-base text-mute">WhatsApp da {phone.unit}</span>
+                <span className="text-2xl font-semibold text-ice lg:text-[2rem]">{phone.display}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

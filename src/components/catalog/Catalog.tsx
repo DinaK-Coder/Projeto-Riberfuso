@@ -31,7 +31,7 @@ export function Catalog() {
     <section
       id="produtos"
       aria-labelledby="catalog-heading"
-      className="bg-void px-6 py-14 sm:px-10 lg:px-16 lg:py-20"
+      className="home-lines px-6 py-14 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mx-auto max-w-[90rem]">
         <h2
@@ -63,16 +63,16 @@ export function Catalog() {
             </ul>
           </div>
 
-          <div className="pdf-card forma">
+          <div className="pdf-piece forma">
             <Image
               src="/catalog/capa.webp"
               alt=""
               width={312}
               height={367}
               unoptimized
-              className="pdf-card-cover"
+              className="pdf-piece-cover"
             />
-            <div className="pdf-card-copy">
+            <div className="pdf-piece-copy">
               <h3 className="font-display text-display-md">Catálogo em PDF</h3>
               <p className="mt-2 text-body-md">
                 Os {TOTAL.toLocaleString("pt-BR")} itens com código, para
@@ -82,7 +82,7 @@ export function Catalog() {
             <CatalogDownloadButton
               variant="solid"
               label="Baixar PDF (3 MB)"
-              className="pdf-card-button"
+              className="pdf-piece-button"
             />
           </div>
         </div>

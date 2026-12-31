@@ -86,9 +86,9 @@ export function BrandPlate({
         onToggle(brand.id);
         playPulse();
       }}
-      className={`relative flex cursor-pointer items-center justify-center overflow-hidden border border-black/15 bg-[#e7eaf1] text-[#1A1C20] transition-[opacity,border-color,box-shadow] duration-300 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-steel focus-visible:outline-none ${
-        compact ? "h-[6.5rem] w-full shrink-0" : "aspect-[5/3] w-full min-w-0"
-      } ${active ? "z-10 border-signal/80 shadow-[0_0_0_1px_var(--signal)]" : "z-0"} ${dimmed ? "opacity-[0.42]" : "opacity-100"}`}
+      className={`relative flex cursor-pointer items-center justify-center overflow-hidden text-[#1A1C20] transition-[opacity,border-color,box-shadow] duration-300 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-panel focus-visible:outline-none ${
+        compact ? "h-[5.5rem] w-full shrink-0" : "aspect-[5/3] w-full min-w-0"
+      } ${active ? "z-10" : "z-0"} ${dimmed ? "opacity-[0.42]" : "opacity-100"}`}
       style={{
         colorScheme: "light",
       }}

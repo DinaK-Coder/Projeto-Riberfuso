@@ -44,7 +44,6 @@ export function FeaturedVideo({ video }: FeaturedVideoProps) {
               label={`Reproduzir: ${video.title}`}
               onClick={() => setPlaying(true)}
             />
-            <span className="video-badge-latest">Vídeo mais recente</span>
             {video.isShort ? <span className="video-chip">Short</span> : null}
           </>
         )}
@@ -52,11 +51,11 @@ export function FeaturedVideo({ video }: FeaturedVideoProps) {
 
       <div className="video-featured-copy">
         <h3 className="video-featured-title">{video.title}</h3>
-        <p className="video-meta">
-          <span>{video.isShort ? "Short" : "Vídeo"}</span>
-          {date ? <span aria-hidden>·</span> : null}
-          {date ? <time dateTime={video.publishedAt}>{date}</time> : null}
-        </p>
+        {date ? (
+          <p className="video-meta">
+            <time dateTime={video.publishedAt}>{date}</time>
+          </p>
+        ) : null}
       </div>
     </article>
   );

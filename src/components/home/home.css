@@ -1,0 +1,409 @@
+/* Página inicial: base comum aos caminhos. Conteúdo direto no fundo, sem caixas. */
+.home-inner {
+  width: min(calc(100% - 3rem), 90rem);
+  margin-inline: auto;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-photo,
+.hero-photo::after,
+.home-bosch-photo,
+.home-bosch-photo::after {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-photo::after,
+.home-bosch-photo::after {
+  content: "";
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+  .hero-shell {
+    width: min(calc(100% - 3rem), 90rem);
+    padding-inline: 0;
+  }
+}
+
+.hero-shell,
+.hero-facts {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  width: min(calc(100% - 3rem), 90rem);
+  margin-inline: auto;
+}
+
+.home-bosch,
+.home-contact {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-bosch-copy,
+.home-contact-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.home-bosch-logo {
+  width: 13rem;
+  height: auto;
+  margin-block: 1.75rem 1.25rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.home-contact-list {
+  display: grid;
+  margin-top: 1.75rem;
+}
+
+.home-contact-list a {
+  display: grid;
+  align-content: center;
+  min-height: 5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.24);
+}
+
+.home-contact-list a:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.home-contact-list a:focus-visible {
+  outline: 2px solid #ff4d55;
+  outline-offset: 3px;
+}
+
+.store-rows {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.store-row-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.store-row-copy {
+  padding-top: 1.25rem;
+}
+
+.store-row-actions {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .home-inner,
+  .hero-shell,
+  .hero-facts {
+    width: min(calc(100% - 5rem), 90rem);
+  }
+
+  .home-contact-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.75rem;
+  }
+
+  .store-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .store-row-actions .store-card-cta {
+    width: auto;
+  }
+
+  .store-row-actions .store-card-more {
+    min-height: 3rem;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-inner,
+  .hero-shell,
+  .hero-facts {
+    width: min(calc(100% - 8rem), 90rem);
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .store-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .store-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .store-row:nth-child(even) .store-row-photo {
+    order: 1;
+  }
+
+  .store-row-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .store-row-copy {
+    padding-top: 0;
+  }
+}
+
+/* Fundo em tons de aço. As fotos avançam sobre a seção vizinha. */
+.inicio {
+  --mute: #334052;
+}
+
+.inicio .section-invert {
+  --mute: #c5cad0;
+}
+
+.hero {
+  overflow: visible;
+  z-index: 1;
+  background: linear-gradient(180deg, rgb(190 200 212 / 0) 45%, #bec8d4),
+    linear-gradient(100deg, rgb(247 249 251 / 0.92) 0, rgb(247 249 251 / 0) 62%),
+    url("/inicio/metal.webp") 0 0 / 640px;
+}
+
+.hero-shell {
+  flex: none;
+  padding-block: clamp(1.5rem, 5svh, 3.5rem) 1.75rem;
+}
+
+.hero-photo {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  order: 3;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex: none;
+  margin: 1.75rem 0 -5rem;
+  clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-facts {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(18 31 53 / 0.2);
+}
+
+.home-lines {
+  padding-top: 8.5rem;
+  background: linear-gradient(180deg, #bec8d4 0, #dbe1e8 24rem, #eff2f5 58rem, #cfd7e0 100%);
+}
+
+.home-brands {
+  position: relative;
+  background: linear-gradient(180deg, #cfd7e0 0, #bec8d4 60%);
+}
+
+.home-bosch {
+  background: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-bosch::before {
+  content: "";
+  position: absolute;
+  inset: 6rem 0 0;
+  z-index: -1;
+  background: linear-gradient(115deg, #0c1526 10%, #1c3156 62%, #2b4676 100%);
+  clip-path: polygon(0 4rem, 100% 0, 100% 100%, 0 calc(100% - 3rem));
+}
+
+.home-bosch-photo {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+}
+
+/* Mostra a serra, a marca e as duas mãos em qualquer proporção. */
+.home-bosch-photo img {
+  object-position: 50% 34%;
+}
+
+.home-bosch-copy {
+  padding-block: 2rem 5.5rem;
+}
+
+.home-logos {
+  padding-block: 2.5rem 2rem;
+  background: linear-gradient(180deg, #bec8d4, rgb(190 200 212 / 0) 30%, rgb(190 200 212 / 0) 70%, #bec8d4),
+    url("/inicio/metal.webp") 0 0 / 640px;
+}
+
+/* O menu das linhas abre por cima da foto da abertura. */
+.home-lines .line-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.home-stores {
+  background: linear-gradient(180deg, #bec8d4 0, #e9edf2 24rem, #dfe5eb 60%, #b7c2cf 100%);
+  padding-bottom: 4.5rem;
+}
+
+.home-contact {
+  background: #b7c2cf;
+}
+
+.home-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(15 26 45 / 0.1) 20%, #0f1a2d),
+    url("/inicio/metal-azul.webp") 0 0 / 640px;
+  clip-path: polygon(0 0, 100% 3rem, 100% 100%, 0 100%);
+}
+
+.home-contact-copy {
+  padding-block: 6rem 3.5rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-bosch-photo {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: min(calc(100svh - var(--site-header-height)), 50rem);
+  }
+
+  .hero-shell {
+    flex: 1 1 auto;
+    padding-block: 2.5rem 2rem;
+  }
+
+  .hero-copy {
+    max-width: calc(46% - 1rem);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 -5.5rem auto;
+    width: 52%;
+    aspect-ratio: auto;
+    margin: 0;
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-facts {
+    padding-block: 1.25rem 2rem;
+    border-top: 0;
+    grid-template-columns: repeat(2, minmax(0, min(15rem, 18vw)));
+  }
+
+  .home-lines {
+    padding-top: 2.5rem;
+  }
+
+  .home-lines .line-grid {
+    margin-top: 4.5rem;
+  }
+
+  .home-lines #catalog-heading,
+  .home-lines #catalog-heading + p {
+    max-width: 44%;
+  }
+
+  .home-bosch {
+    display: block;
+    min-height: min(36vw, 52rem);
+    padding-top: 11rem;
+  }
+
+  .home-bosch::before {
+    clip-path: polygon(0 5rem, 100% 0, 100% calc(100% - 5rem), 0 100%);
+  }
+
+  .home-bosch-photo {
+    position: absolute;
+    inset: 0 0 7rem auto;
+    width: 50%;
+    aspect-ratio: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+  }
+
+  .home-bosch-copy {
+    padding-block: 3.5rem 8rem;
+  }
+
+  .home-bosch-copy > * {
+    max-width: min(32rem, calc(50vw - 6rem));
+  }
+
+  /* A segunda loja sobe e encaixa ao lado da primeira. */
+  .store-row:nth-child(even) {
+    margin-top: -2rem;
+  }
+
+  .home-stores {
+    padding-bottom: 6.5rem;
+  }
+
+  .home-contact::before {
+    clip-path: polygon(0 0, 100% 5rem, 100% 100%, 0 100%);
+  }
+
+  .home-contact-list {
+    margin-top: 0;
+  }
+
+  .home-contact-list a {
+    min-height: 5.5rem;
+  }
+
+  .home-contact-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(3rem, 6vw, 7rem);
+    padding-block: 8.5rem 5rem;
+  }
+}

@@ -89,25 +89,27 @@ export function Videos({
         <div className="videos-intro forma-texto">
           <div className="videos-intro-copy">
             <div className="videos-intro-heading">
-              <Heading
-                id={headingId}
-                className="font-display text-display-lg text-ice"
-              >
-                Novidades no canal
-              </Heading>
+              <div>
+                <Heading
+                  id={headingId}
+                  className="font-display text-display-lg text-ice"
+                >
+                  Vídeos do canal
+                </Heading>
+                <p className="videos-intro-lead">
+                  Dicas, pedidos da loja e lançamentos de ferramentas no canal{" "}
+                  {youtubeChannel.name}.
+                </p>
+              </div>
               <a
                 href={youtubeChannel.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="videos-channel-cta"
               >
-                Ver canal
+                Ver canal no YouTube
               </a>
             </div>
-            <p className="videos-intro-lead">
-              Dicas, pedidos da loja e lançamentos de ferramentas no canal{" "}
-              {youtubeChannel.name}, no YouTube.
-            </p>
           </div>
         </div>
 

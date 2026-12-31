@@ -24,8 +24,8 @@ export function BrandLogo({ brand, featured = false }: BrandLogoProps) {
     : "flex h-full w-full items-center justify-center px-2 py-1.5";
 
   const imageClass = featured
-    ? "max-h-[4.75rem] w-auto max-w-full object-contain object-center drop-shadow-[0_1px_1px_rgba(15,22,36,0.35)] sm:max-h-[6.5rem]"
-    : "h-[3.85rem] w-auto max-w-[94%] object-contain object-center drop-shadow-[0_1px_1px_rgba(15,22,36,0.35)]";
+    ? "max-h-[4.75rem] w-auto max-w-full object-contain object-center sm:max-h-[6.5rem]"
+    : "h-[3.85rem] w-auto max-w-[94%] object-contain object-center";
 
   const labelClass =
     "brand-wordmark font-display font-semibold tracking-[0.08em] uppercase " +

@@ -23,7 +23,7 @@ function Chevron({ direction }: { direction: "prev" | "next" }) {
   );
 }
 
-const PLATE_STEP_PX = 13.5 * 16 + 12;
+const PLATE_STEP_PX = 12 * 16 + 12;
 
 function plateIdFromPoint(clientX: number, clientY: number): string | null {
   const stack = document.elementsFromPoint(clientX, clientY);
@@ -70,7 +70,7 @@ function StripRow({
         }}
       >
         {loop.map((brand, index) => (
-          <div key={`${brand.id}-${index}`} className="w-[13.5rem] shrink-0">
+          <div key={`${brand.id}-${index}`} className="w-[12rem] shrink-0">
             <BrandPlate
               brand={brand}
               compact
@@ -94,6 +94,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [navPaused, setNavPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const selectedRef = useRef<string | null>(null);
@@ -106,7 +107,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
 
   const activeId = hoverId ?? selectedId;
   const active = brands.find((brand) => brand.id === activeId) ?? null;
-  const paused = Boolean(selectedId) || reducedMotion || navPaused;
+  const paused = Boolean(selectedId) || reducedMotion || navPaused || !onScreen;
 
   const rowA = brands.filter((_, index) => index % 2 === 0);
   const rowB = brands.filter((_, index) => index % 2 === 1);
@@ -138,6 +139,17 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
       if (pauseTimerRef.current != null) window.clearTimeout(pauseTimerRef.current);
     };
   }, []);
+
+  // Fora da tela a faixa fica parada, para não gastar a placa de vídeo à toa.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting),
+    );
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
   const updateScrollArrows = useCallback(() => {
     const track = scrollerRef.current;
@@ -265,7 +277,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   const plates = (
     <>
       {brands.map((brand) => (
-        <div key={brand.id} className="w-[13.5rem] shrink-0">
+        <div key={brand.id} className="w-[12rem] shrink-0">
           <BrandPlate
             brand={brand}
             compact
@@ -283,8 +295,8 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   );
 
   return (
-    <div>
-      <div className="mb-5 flex items-center justify-between gap-3">
+    <div className="home-logos">
+      <div className="home-inner mb-5 flex items-center justify-between gap-3">
         <p className="font-body text-kicker text-mute">Também no balcão</p>
         <div className="flex items-center gap-2">
           <button
@@ -292,7 +304,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Marcas anteriores"
             disabled={reducedMotion && !canPrev}
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="prev" />
           </button>
@@ -301,7 +313,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Próximas marcas"
             disabled={reducedMotion && !canNext}
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="next" />
           </button>
@@ -350,8 +362,6 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
               onToggle={onToggle}
             />
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-steel to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-steel to-transparent sm:w-16" />
         </div>
       )}
       <BrandInfoPanel active={active} />
@@ -363,7 +373,7 @@ function BrandInfoPanel({ active }: { active: Brand | null }) {
   return (
     <div
       id="brand-info-panel"
-      className="mt-6 min-h-[5.5rem]"
+      className="home-inner mt-5 min-h-[5.5rem]"
       aria-live="polite"
       aria-atomic="true"
     >
