@@ -5,8 +5,15 @@ import { BrandLogo } from "@/components/brands/BrandLogo";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { brandHasCatalogItems, brandPageHref, brandSearchTerm, brands, getBrand } from "@/lib/brands";
+import { PedirOrcamentoButton } from "@/components/quote/PedirOrcamentoButton";
+import { searchCatalog } from "@/lib/catalog";
+import { decodeCatalog, type EncodedCatalog } from "@/lib/catalog-data";
+import { displayName } from "@/lib/catalog-details";
 import { buildCatalogUrl } from "@/lib/catalog-url";
 import { site } from "@/lib/site";
+import encoded from "../../../../public/catalog/catalogo.json";
+
+const catalog = decodeCatalog(encoded as unknown as EncodedCatalog);
 
 type BrandPageProps = {
   params: Promise<{ id: string }>;
@@ -35,52 +42,81 @@ export default async function BrandPage({ params }: BrandPageProps) {
   const brand = getBrand(id);
   if (!brand) notFound();
 
-  const catalogHref = brandHasCatalogItems(brand)
-    ? buildCatalogUrl({ q: brandSearchTerm(brand), mode: "description" })
-    : "/catalogo";
+  const found = brandHasCatalogItems(brand)
+    ? searchCatalog(catalog.products, brandSearchTerm(brand), "description")
+    : [];
+  const catalogHref = buildCatalogUrl({ q: brandSearchTerm(brand), mode: "description" });
+  const name = brand.title ?? brand.name;
 
   return (
     <>
       <SiteHeader />
       <main>
-        <section className="page-masthead section-invert bg-steel px-6 py-14 sm:px-10 lg:px-16 lg:py-16">
-          <div
-            className={
-              brand.featured
-                ? "mx-auto grid max-w-[90rem] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center"
-                : "mx-auto max-w-[90rem]"
-            }
-          >
-            {brand.featured ? (
-              <div className="partner-feature-plate flex h-36 w-full min-w-0 max-w-[22rem] items-center justify-center overflow-hidden px-3 ring-1 ring-black/10 sm:h-44 sm:px-5 lg:h-52">
-                <BrandLogo brand={brand} featured />
-              </div>
-            ) : null}
+        <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
+          <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-center lg:gap-14">
+            <div className="partner-feature-plate flex h-36 w-full min-w-0 max-w-[22rem] items-center justify-center overflow-hidden px-3 ring-1 ring-black/10 sm:h-44 sm:px-5 lg:h-52">
+              <BrandLogo brand={brand} featured />
+            </div>
             <div>
-              <p className="font-body text-kicker text-signal uppercase">
-                {`Marca · ${site.city}`}
-              </p>
-              <h1 className="font-display text-display-lg mt-3 text-ice uppercase">
-                {brand.title ?? brand.name}
+              <h1 className="font-display text-display-lg text-ice uppercase">
+                {name}
               </h1>
-              <p className="mt-3 inline-flex border border-ice/15 px-3 py-1 font-body text-kicker text-mute uppercase">
-                {brand.classification}
-              </p>
-              <p className="mt-5 max-w-2xl text-body-md text-mute sm:text-body-lg">
+              <p className="mt-2 text-body-lg text-ice">{brand.classification}</p>
+              <p className="mt-4 max-w-2xl text-body-md text-mute sm:text-body-lg">
                 {brand.description}
               </p>
-              {brand.highlight ? (
-                <p className="font-display mt-5 max-w-2xl text-lg font-bold text-ice sm:text-xl">
-                  {brand.highlight}
-                </p>
-              ) : null}
-              <Link
-                href={catalogHref}
-                className="mt-8 inline-flex min-h-12 items-center bg-signal px-5 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
-              >
-                Consultar estoque
-              </Link>
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="itens-heading"
+          className="bg-void px-6 py-10 sm:px-10 lg:px-16 lg:py-16"
+        >
+          <div className="mx-auto max-w-[90rem]">
+            <h2
+              id="itens-heading"
+              className="font-display text-display-md text-ice uppercase"
+            >
+              {found.length ? `${brand.name} no catálogo` : `Procura algo da ${brand.name}?`}
+            </h2>
+            {found.length ? (
+              <>
+                <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {found.slice(0, 9).map((product) => (
+                    <li key={product.c}>
+                      <Link
+                        href={buildCatalogUrl({ q: product.c, mode: "code" })}
+                        className="flex h-full flex-col border border-ice/15 bg-panel px-4 py-3.5 transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                      >
+                        <span className="text-body-md text-ice">
+                          {displayName(product, catalog.details)}
+                        </span>
+                        <span className="mt-1 text-[0.875rem] text-mute">
+                          Código {product.c}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={catalogHref}
+                  className="mt-6 inline-flex min-h-12 items-center bg-signal px-5 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                >
+                  {found.length === 1
+                    ? "Ver o item no catálogo"
+                    : `Ver os ${found.length.toLocaleString("pt-BR")} itens no catálogo`}
+                </Link>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 mb-6 max-w-2xl text-body-md text-mute sm:text-body-lg">
+                  Os itens desta marca não aparecem na busca do catálogo. Diga o que
+                  precisa e a loja responde pelo WhatsApp.
+                </p>
+                <PedirOrcamentoButton />
+              </>
+            )}
           </div>
         </section>
       </main>

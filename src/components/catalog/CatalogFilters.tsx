@@ -13,15 +13,15 @@ export function CatalogFilters({
 }) {
   const active = FACETS.some(({ id }) => selected[id]);
   return (
-    <div role="group" aria-label="Filtros" className="mt-6 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+    <div role="group" aria-label="Filtros" className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:flex-1">
       {FACETS.map(({ id, label, all }) => (
         <label key={id} className="block">
-          <span className="font-body text-kicker text-mute uppercase">{label}</span>
+          <span className="sr-only">{label}</span>
           <select
             value={selected[id]}
             onChange={(event) => onChange({ ...selected, [id]: event.target.value })}
             disabled={options[id].length === 0}
-            className={`mt-2 min-h-12 w-full border px-3 text-body-md text-ice outline-none focus:border-signal disabled:opacity-45 ${
+            className={`min-h-12 w-full border px-3 text-body-md text-ice outline-none focus:border-signal disabled:opacity-45 ${
               selected[id] ? "border-signal" : "border-ice/15"
             }`}
           >

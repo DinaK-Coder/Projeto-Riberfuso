@@ -309,9 +309,12 @@ export function ProductCatalog({
     <div className="mx-auto max-w-[90rem]" data-catalog-board>
       <div
         ref={catalogTopRef}
+        className="scroll-mt-[calc(var(--site-header-height)+0.75rem)] lg:flex lg:items-start lg:gap-3"
+      >
+      <div
         role="tablist"
         aria-label="Modo de busca do catálogo"
-        className="flex scroll-mt-[calc(var(--site-header-height)+0.75rem)] gap-0"
+        className="flex gap-0 lg:w-[21rem] lg:shrink-0"
       >
         {TABS.map((tab, index) => {
           const selected = mode === tab.id;
@@ -324,7 +327,7 @@ export function ProductCatalog({
               aria-selected={selected}
               aria-controls="catalog-search-panel"
               onClick={() => switchMode(tab.id)}
-              className={`min-h-12 flex-1 border px-4 py-3 font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:text-sm ${
+              className={`min-h-12 flex-1 border px-4 py-3 lg:min-h-[3.625rem] font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:text-sm ${
                 index > 0 ? "-ml-px" : ""
               } ${
                 selected
@@ -342,10 +345,10 @@ export function ProductCatalog({
         id="catalog-search-panel"
         role="tabpanel"
         aria-labelledby={`catalog-tab-${mode}`}
-        className="mt-4"
+        className="mt-4 lg:mt-0 lg:flex-1"
       >
         {mode === "description" ? (
-          <label className="block max-w-3xl">
+          <label className="block">
             <span className="sr-only">Buscar por descrição</span>
             <input
               type="search"
@@ -364,7 +367,7 @@ export function ProductCatalog({
             </span>
           </label>
         ) : (
-          <label className="block max-w-3xl">
+          <label className="block">
             <span className="sr-only">Buscar por código</span>
             <input
               type="search"
@@ -383,6 +386,7 @@ export function ProductCatalog({
             </span>
           </label>
         )}
+      </div>
       </div>
 
       {hasCategory && (
@@ -403,14 +407,13 @@ export function ProductCatalog({
       )}
 
       {mode === "description" && (
-        <CatalogSuggestionCascade
-          onSelect={applyShortcut}
-          onSelectCategory={applyCategory}
-        />
-      )}
-
-      {mode === "description" && (
-        <CatalogFilters options={options} selected={facets} onChange={setFacets} />
+        <div className="mt-3 grid gap-3 lg:flex lg:items-start">
+          <CatalogSuggestionCascade
+            onSelect={applyShortcut}
+            onSelectCategory={applyCategory}
+          />
+          <CatalogFilters options={options} selected={facets} onChange={setFacets} />
+        </div>
       )}
 
       <div data-catalog-results>
@@ -442,13 +445,13 @@ export function ProductCatalog({
             currentPage={currentPage}
             pageCount={pageCount}
             onPageChange={goToPage}
-            className="mt-6"
+            className="mt-4 lg:hidden"
           />
         )}
 
         <div
           data-catalog-table
-          className={`mt-6 overflow-hidden border border-ice/10 ${
+          className={`mt-4 overflow-hidden border border-ice/10 ${
             status === "loading" && pageItems.length === 0 ? "min-h-screen" : ""
           }`}
           aria-busy={isSearching || (status === "loading" && !showsInitial)}
