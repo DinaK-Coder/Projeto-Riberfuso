@@ -1,3 +1,4 @@
+import { StoreAddress } from "@/components/stores/StoreAddress";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -7,7 +8,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE_URL, storeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import {
-  storeAddress,
   storeBySlug,
   storeEmbedUrl,
   storeLandlines,
@@ -66,7 +66,7 @@ export default async function StorePage({ params }: StorePageProps) {
               <dl className="mt-5 divide-y divide-ice/15 text-body-md">
                 <div className="contact-row">
                   <dt>Endereço</dt>
-                  <dd className="py-2.5">{storeAddress(store)}</dd>
+                  <dd className="py-2.5"><StoreAddress store={store} /></dd>
                 </div>
                 <div className="contact-row">
                   <dt>Horário</dt>

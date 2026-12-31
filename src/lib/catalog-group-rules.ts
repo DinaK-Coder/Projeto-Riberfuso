@@ -19,7 +19,7 @@ export const GROUP_RULES: Record<string, GroupRule[]> = {
     ["allen-mm", "Allen em mm", /^parafuso allen\D* (?:[2-9]|\d\d)(?:[.,]\d+)? ?x/],
     ["allen-pol", "Allen em polegadas", /^parafuso allen/],
     ["frances", "Franceses", /^parafuso frances/],
-    ["autobrocante", "Autobrocantes", /^parafuso (autobrocante|a perfurante)/],
+    ["autobrocante", "Autobrocantes", /^parafuso (autobrocante|a perfurante|autoatarraxante .*pt broca)/],
     ["autoatarraxante", "Autoatarraxantes", /^parafuso (auto)?atarraxante/],
     ["fixer", "Fixer", /^parafuso .*\bfixer\b/],
     ["fenda-madeira", "Fenda para madeira", /^parafuso (fenda|fen|fe)[ -]madeira/],

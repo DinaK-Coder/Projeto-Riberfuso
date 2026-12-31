@@ -11,7 +11,15 @@ Nenhuma imagem é carregada dos servidores dos bancos no runtime. Os arquivos fi
 - Atribuição não obrigatória
 - Não sugerir endosso de pessoas ou marcas visíveis na foto
 
-## Painéis Bosch da Hero (fundo atual)
+## Abertura (foto única)
+
+| Foto | Arquivo | Origem e autor |
+| --- | --- | --- |
+| Parafusos sextavados | `public/hero/abertura-parafusos.webp` | Pexels, link e autor a localizar. Origem informada por Gabriel, que já a havia escolhido para a abertura do `visual-novo` |
+
+Ilustrativa: não mostra a loja nem um item específico.
+
+## Painéis Bosch da Hero (abertura anterior, guardada)
 
 Quatro fotografias em sequência (`grid` 4 colunas), cada uma com `object-fit: cover` no próprio quadro.
 
