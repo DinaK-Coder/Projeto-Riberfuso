@@ -61,23 +61,17 @@ export function History({ asPage = false }: { asPage?: boolean }) {
       aria-labelledby={headingId}
       className={
         asPage
-          ? "section-atmosphere section-atmosphere-flow bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+          ? "section-atmosphere section-atmosphere-flow bg-void px-6 py-10 sm:px-10 lg:px-16 lg:py-16"
           : "section-atmosphere section-divider-top bg-void px-6 py-20 sm:px-10 lg:px-16 lg:py-24"
       }
     >
       <div className="mx-auto max-w-[90rem]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 xl:gap-20">
           <div className="max-w-2xl">
-            <p
-              data-about-rise
-              className="font-body text-kicker text-signal uppercase"
-            >
-              {aboutStory.kicker}
-            </p>
             <Heading
               id={headingId}
               data-about-rise
-              className="font-display text-display-md mt-3 text-ice uppercase sm:text-display-lg"
+              className="font-display text-display-md text-ice uppercase sm:text-display-lg"
             >
               {aboutStory.title}
             </Heading>
@@ -109,13 +103,10 @@ export function History({ asPage = false }: { asPage?: boolean }) {
           >
             {historyChapters.map((chapter) => (
               <li key={chapter.id} className="about-milestone">
-                <p className="font-body text-kicker text-signal uppercase">
-                  {chapter.index}
-                </p>
-                <h3 className="font-display mt-2 text-xl font-extrabold text-ice sm:text-2xl">
+                <h3 className="font-display text-2xl font-extrabold text-ice sm:text-3xl">
                   {chapter.year}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-mute sm:text-base">
+                <p className="mt-2 text-base leading-relaxed text-mute">
                   {chapter.context}
                 </p>
               </li>
@@ -160,7 +151,7 @@ function AboutPhotoCard({ photo }: { photo: AboutPhoto }) {
         <p className="font-display mt-1.5 text-lg font-bold text-ice sm:text-xl">
           {photo.title}
         </p>
-        <p className="mt-1.5 text-sm leading-relaxed text-mute">{photo.caption}</p>
+        <p className="mt-1.5 text-base leading-relaxed text-mute">{photo.caption}</p>
       </figcaption>
     </figure>
   );

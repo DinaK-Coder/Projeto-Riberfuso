@@ -75,8 +75,8 @@ function CatalogDownloadSection() {
 }
 
 const TABS: { id: CatalogSearchMode; label: string }[] = [
-  { id: "description", label: "Buscar por descrição" },
-  { id: "code", label: "Buscar por código" },
+  { id: "description", label: "Por descrição" },
+  { id: "code", label: "Por código" },
 ];
 
 function CatalogPagination({
@@ -311,7 +311,7 @@ export function ProductCatalog({
         ref={catalogTopRef}
         role="tablist"
         aria-label="Modo de busca do catálogo"
-        className="flex scroll-mt-[calc(var(--site-header-height)+0.75rem)] flex-col gap-2 sm:flex-row sm:gap-0"
+        className="flex scroll-mt-[calc(var(--site-header-height)+0.75rem)] gap-0"
       >
         {TABS.map((tab, index) => {
           const selected = mode === tab.id;
@@ -325,7 +325,7 @@ export function ProductCatalog({
               aria-controls="catalog-search-panel"
               onClick={() => switchMode(tab.id)}
               className={`min-h-12 flex-1 border px-4 py-3 font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:text-sm ${
-                index > 0 ? "sm:-ml-px" : ""
+                index > 0 ? "-ml-px" : ""
               } ${
                 selected
                   ? "z-10 border-signal bg-signal text-white"
@@ -342,19 +342,17 @@ export function ProductCatalog({
         id="catalog-search-panel"
         role="tabpanel"
         aria-labelledby={`catalog-tab-${mode}`}
-        className="mt-6"
+        className="mt-4"
       >
         {mode === "description" ? (
           <label className="block max-w-3xl">
-            <span className="font-body text-kicker text-signal uppercase">
-              Buscar por descrição
-            </span>
+            <span className="sr-only">Buscar por descrição</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="O que você está procurando?"
-              className="mt-2 w-full border border-ice/15 bg-void px-4 py-3.5 text-body-md text-ice outline-none transition-colors placeholder:text-mute/55 focus:border-signal"
+              className="w-full border border-ice/15 bg-void px-4 py-3.5 text-body-md text-ice outline-none transition-colors placeholder:text-mute/55 focus:border-signal"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -367,16 +365,14 @@ export function ProductCatalog({
           </label>
         ) : (
           <label className="block max-w-3xl">
-            <span className="font-body text-kicker text-signal uppercase">
-              Buscar por código
-            </span>
+            <span className="sr-only">Buscar por código</span>
             <input
               type="search"
               inputMode="numeric"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Digite o código do produto"
-              className="mt-2 w-full border border-ice/15 bg-void px-4 py-3.5 text-body-md text-ice outline-none transition-colors placeholder:text-mute/55 focus:border-signal"
+              className="w-full border border-ice/15 bg-void px-4 py-3.5 text-body-md text-ice outline-none transition-colors placeholder:text-mute/55 focus:border-signal"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}

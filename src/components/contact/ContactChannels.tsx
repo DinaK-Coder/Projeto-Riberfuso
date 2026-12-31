@@ -3,119 +3,61 @@ import {
   contactWhatsapps,
   type ContactInfo,
 } from "@/lib/contact";
-import type { SiteContent } from "@/lib/site";
 
-type ContactChannelsProps = {
-  variant?: "grid" | "stack";
-  contact: ContactInfo;
-  site: SiteContent;
-};
-
-export function ContactChannels({
-  variant = "grid",
-  contact,
-  site,
-}: ContactChannelsProps) {
-  const layout =
-    variant === "grid"
-      ? "grid gap-4 sm:grid-cols-2"
-      : "flex flex-col gap-4";
-  const whatsapps = contactWhatsapps(contact);
-  const landlines = contactLandlines(contact);
+export function ContactChannels({ contact }: { contact: ContactInfo }) {
+  const socials = [
+    { name: "Instagram", ...contact.social.instagram },
+    { name: "Facebook", ...contact.social.facebook },
+    { name: "YouTube", ...contact.social.youtube },
+  ];
 
   return (
-    <div className={layout}>
-      <article className="contact-card">
-        <p className="font-body text-kicker text-signal uppercase">WhatsApp</p>
-        <ul className="mt-1 space-y-2">
-          {whatsapps.map((phone) => (
-            <li key={phone.href}>
-              <p className="text-[0.7rem] font-medium tracking-[0.12em] text-mute uppercase">
-                {phone.unit} · vendas
-              </p>
-              <a
-                href={phone.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-card-link mt-0"
-              >
-                {phone.display}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-body-md text-mute">Orçamentos e atendimento rápido</p>
-      </article>
-
-      <article className="contact-card">
-        <p className="font-body text-kicker text-signal uppercase">Telefone</p>
-        <ul className="mt-1 space-y-2">
-          {landlines.map((phone) => (
-            <li key={phone.href}>
-              <p className="text-[0.7rem] font-medium tracking-[0.12em] text-mute uppercase">
-                {phone.unit}
-              </p>
-              <a href={phone.href} className="contact-card-link mt-0">
-                {phone.display}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </article>
-
-      <article className="contact-card">
-        <p className="font-body text-kicker text-signal uppercase">E-mail</p>
-        <a href={contact.email.href} className="contact-card-link break-all">
-          {contact.email.display}
-        </a>
-      </article>
-
-      <article className="contact-card">
-        <p className="font-body text-kicker text-signal uppercase">Redes sociais</p>
-        <div className="mt-2 flex flex-col items-start gap-1">
+    <div className="grid gap-3 sm:grid-cols-2">
+      {contactWhatsapps(contact).map((phone) => (
+        <article key={phone.href} className="contact-card">
+          <h3 className="text-base text-mute">WhatsApp da {phone.unit}</h3>
           <a
-            href={contact.social.instagram.href}
+            href={phone.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="contact-card-link"
+            className="contact-card-link contact-card-number"
           >
-            Instagram {contact.social.instagram.handle}
+            {phone.display}
           </a>
-          <a
-            href={contact.social.facebook.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-card-link"
-          >
-            Facebook {contact.social.facebook.handle}
-          </a>
-          <a
-            href={contact.social.youtube.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-card-link"
-          >
-            YouTube {contact.social.youtube.handle}
-          </a>
-        </div>
-        <p className="mt-2 text-body-md text-mute">
-          Instagram, Facebook e YouTube — bastidores e vídeos do Manual das
-          Ferramentas
-        </p>
-      </article>
+        </article>
+      ))}
 
       <article className="contact-card sm:col-span-2">
-        <p className="font-body text-kicker text-signal uppercase">Atendimento</p>
-        <p className="text-body-md text-ice">Atacado e varejo nas duas unidades</p>
-        <p className="mt-2 text-body-md text-mute">{contact.hoursNote}</p>
-        <a
-          href={site.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-card-cta mt-4 inline-flex"
-        >
-          Falar no WhatsApp
-        </a>
+        <dl className="divide-y divide-ice/15 text-body-md">
+          {contactLandlines(contact).map((phone) => (
+            <div key={phone.href} className="contact-row">
+              <dt>Telefone da {phone.unit}</dt>
+              <dd>
+                <a href={phone.href}>{phone.display}</a>
+              </dd>
+            </div>
+          ))}
+          <div className="contact-row">
+            <dt>E-mail</dt>
+            <dd>
+              <a href={contact.email.href}>{contact.email.display}</a>
+            </dd>
+          </div>
+          {socials.map((social) => (
+            <div key={social.name} className="contact-row">
+              <dt>{social.name}</dt>
+              <dd>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  {social.handle}
+                </a>
+              </dd>
+            </div>
+          ))}
+          <div className="contact-row">
+            <dt>Horário</dt>
+            <dd className="py-2.5">{contact.hoursNote}</dd>
+          </div>
+        </dl>
       </article>
     </div>
   );

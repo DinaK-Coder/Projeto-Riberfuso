@@ -33,10 +33,7 @@ export function StoreDirectory({ stores }: { stores: Store[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xl text-[0.875rem] text-mute">
-          Endereço, telefone, horário e rota das duas unidades em Poços de Caldas.
-        </p>
+      <div className="mb-6 flex flex-col sm:flex-row">
         <button
           type="button"
           onClick={locate}

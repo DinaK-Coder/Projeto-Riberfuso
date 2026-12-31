@@ -58,9 +58,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
             ) : null}
             <div>
               <p className="font-body text-kicker text-signal uppercase">
-                {brand.featured
-                  ? `Parceiro · ${site.city}`
-                  : `Marca · ${site.city}`}
+                {`Marca · ${site.city}`}
               </p>
               <h1 className="font-display text-display-lg mt-3 text-ice uppercase">
                 {brand.title ?? brand.name}
