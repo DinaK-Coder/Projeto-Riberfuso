@@ -16,6 +16,9 @@ const config: Config = {
         brand: "rgb(var(--brand-rgb) / <alpha-value>)",
         navy: "rgb(var(--navy-rgb) / <alpha-value>)",
       },
+      textColor: {
+        signal: "rgb(var(--signal-text-rgb) / <alpha-value>)",
+      },
       fontFamily: {
         display: ["var(--font-outfit)", "system-ui", "sans-serif"],
         body: ["var(--font-outfit)", "system-ui", "sans-serif"],

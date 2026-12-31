@@ -57,8 +57,6 @@ export const brands: Brand[] = [
     classification: "Uso profissional e industrial",
     description:
       "A Bosch Professional é a marca de destaque da Riberfuso Vila Nova na categoria de máquinas e ferramentas elétricas. Sua linha reúne furadeiras, parafusadeiras, marteletes, esmerilhadeiras, serras, lixadeiras, ferramentas a bateria, instrumentos de medição e acessórios para diferentes aplicações profissionais.",
-    highlight:
-      "Riberfuso e Bosch Professional: parceria para entregar desempenho e confiança.",
   },
   {
     id: "cortag",

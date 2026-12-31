@@ -26,10 +26,7 @@ export function BoschFeature({ brand, reducedMotion }: BoschFeatureProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="font-body text-kicker text-signal uppercase">
-            Parceiro · linha profissional
-          </p>
-          <p className="font-display text-display-md mt-3 text-ice uppercase">
+          <p className="font-display text-display-md text-ice uppercase">
             {title}
           </p>
           <p className="mt-3 inline-flex w-fit border border-ice/15 px-3 py-1 font-body text-kicker text-mute uppercase">

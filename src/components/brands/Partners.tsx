@@ -46,26 +46,19 @@ export function Partners() {
       className="section-atmosphere section-atmosphere-steel section-invert section-divider-top relative overflow-x-hidden bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mb-10 max-w-3xl lg:mb-12">
-        <p
-          data-partners-copy
-          className="font-body text-kicker text-signal uppercase"
-        >
-          Marcas · parceria no balcão
-        </p>
         <h2
           id="partners-heading"
           data-partners-copy
-          className="font-display text-display-lg mt-3 text-ice uppercase"
+          className="font-display text-display-lg text-ice uppercase"
         >
-          GRANDES MARCAS.
+          Grandes marcas
         </h2>
         <p
           data-partners-copy
           className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg"
         >
-          A Bosch Professional é a marca parceira da Riberfuso em máquinas e
-          ferramentas elétricas. As demais linhas completam o atendimento no
-          balcão.
+          Bosch Professional em máquinas e ferramentas elétricas, e outras marcas
+          para completar o serviço.
         </p>
       </div>
 
