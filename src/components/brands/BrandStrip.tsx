@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import type { Brand } from "@/lib/brands";
 import { BrandPlate } from "./BrandPlate";
 
@@ -286,14 +285,14 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   return (
     <div>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <p className="font-body text-kicker text-mute uppercase">Também no balcão</p>
+        <p className="font-body text-kicker text-mute">Também no balcão</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Marcas anteriores"
             disabled={reducedMotion && !canPrev}
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="prev" />
           </button>
@@ -302,7 +301,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Próximas marcas"
             disabled={reducedMotion && !canNext}
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="next" />
           </button>
@@ -355,59 +354,42 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
           <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-steel to-transparent sm:w-16" />
         </div>
       )}
-      <BrandInfoPanel active={active} reducedMotion={reducedMotion} />
+      <BrandInfoPanel active={active} />
     </div>
   );
 }
 
-function BrandInfoPanel({
-  active,
-  reducedMotion,
-}: {
-  active: Brand | null;
-  reducedMotion: boolean;
-}) {
+function BrandInfoPanel({ active }: { active: Brand | null }) {
   return (
     <div
       id="brand-info-panel"
-      className="mt-5 min-h-[8.5rem] overflow-hidden border border-ice/10 bg-ink/70 px-5 py-5 sm:min-h-[8rem] sm:px-6 sm:py-6"
+      className="mt-6 min-h-[5.5rem]"
       aria-live="polite"
       aria-atomic="true"
     >
-      <AnimatePresence mode="wait">
-        {active ? (
-          <motion.div
-            key={active.id}
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[15.5rem] overflow-y-auto sm:max-h-[13.5rem]"
-          >
-            <p className="font-display text-display-md break-words text-ice">
-              {active.name}
-            </p>
-            <p className="mt-3 inline-flex max-w-full border border-ice/15 px-3 py-1 font-body text-kicker leading-snug break-words text-mute uppercase">
-              {active.classification}
-            </p>
-            <p className="mt-4 max-w-3xl text-body-md break-words text-mute sm:text-body-lg">
-              {active.description}
-            </p>
-          </motion.div>
-        ) : (
-          <motion.p
-            key="idle"
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reducedMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="max-w-2xl text-base leading-relaxed text-mute sm:text-lg"
-          >
-            Passe o cursor ou toque em uma marca para ver a classificação de uso
-            e a linha disponível no balcão.
-          </motion.p>
-        )}
-      </AnimatePresence>
+      {active ? (
+        <div
+          key={active.id}
+          className="brand-info-in max-h-[15.5rem] overflow-y-auto sm:max-h-[13.5rem]"
+        >
+          <p className="font-display text-display-md break-words text-ice">
+            {active.name}
+          </p>
+          <p className="mt-2 text-kicker break-words text-mute">
+            {active.classification}
+          </p>
+          <p className="mt-4 max-w-3xl text-body-md break-words text-mute sm:text-body-lg">
+            {active.description}
+          </p>
+        </div>
+      ) : (
+        <p
+          key="idle"
+          className="brand-info-in max-w-2xl text-base leading-relaxed text-mute sm:text-lg"
+        >
+          Escolha uma marca para ver o tipo de uso.
+        </p>
+      )}
     </div>
   );
 }

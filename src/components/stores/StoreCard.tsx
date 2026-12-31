@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  storeAddress,
   storeEmbedUrl,
   storeLandlines,
-  storeLine,
   storePath,
   storeWhatsapp,
   type Store,
 } from "@/lib/stores";
+import { StoreAddress } from "./StoreAddress";
 
 type StoreCardProps = {
   store: Store;
@@ -75,8 +74,7 @@ export function StoreCard({
       </div>
 
       <div className="store-card-body">
-        <p className="store-card-street">{storeAddress(store)}</p>
-        <p className="store-card-meta">{storeLine(store)}</p>
+        <p className="store-card-street"><StoreAddress store={store} /></p>
 
         <p className="store-card-hours">
           <span className="store-card-label">Horário</span>

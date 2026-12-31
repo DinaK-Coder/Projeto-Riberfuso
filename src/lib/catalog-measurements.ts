@@ -39,7 +39,7 @@ export function parseInchToken(token: string): number | null {
  * Extrai o comprimento principal após " X " na descrição.
  */
 export function extractLengthInches(description: string): number | null {
-  const match = description.match(/\sX\s+(.+)$/i);
+  const match = description.match(/\d\S*\sX\s+(.+)$/i);
   if (!match) return null;
 
   const tokens = match[1].trim().split(/\s+/);
@@ -61,16 +61,28 @@ export function extractLengthInches(description: string): number | null {
 
 /** Prefixo antes do comprimento (agrupa família + diâmetro). */
 export function extractMeasurePrefix(description: string): string {
-  return description.replace(/\sX\s+.+$/i, "").trim();
+  // Só o "X" depois de número é medida: em "RSF X 102 X 127", o primeiro é a letra da série.
+  return description.replace(/(\d\S*)\sX\s+.+$/i, "$1").trim();
+}
+
+const knownOrder = new WeakMap<MeasurableProduct, number>();
+
+/** Guarda a posição de uma lista já ordenada: comparar posições é bem mais rápido que comparar textos. */
+export function rememberOrder(sorted: MeasurableProduct[]): void {
+  sorted.forEach((product, index) => knownOrder.set(product, index));
 }
 
 export function compareProductsByMeasurement(
   a: MeasurableProduct,
   b: MeasurableProduct,
 ): number {
+  const orderA = knownOrder.get(a);
+  const orderB = knownOrder.get(b);
+  if (orderA !== undefined && orderB !== undefined) return orderA - orderB;
+
   const prefixA = extractMeasurePrefix(a.n);
   const prefixB = extractMeasurePrefix(b.n);
-  const prefixCmp = prefixA.localeCompare(prefixB, "pt-BR");
+  const prefixCmp = prefixA.localeCompare(prefixB, "pt-BR", { numeric: true });
   if (prefixCmp !== 0) return prefixCmp;
 
   const lengthA = extractLengthInches(a.n) ?? Number.POSITIVE_INFINITY;

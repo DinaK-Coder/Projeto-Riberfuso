@@ -12,12 +12,20 @@ import {
 import {
   QUOTE_MESSAGE_MAX,
   QUOTE_STORAGE_KEY,
+  QUOTE_ITEMS_MAX,
+  cleanQuantity,
   isQuoteStoreId,
+  readQuoteItems,
+  type QuoteItem,
   type QuoteStorePreference,
   type StoredQuoteDraft,
 } from "@/lib/quote";
 
 type QuoteContextValue = {
+  items: QuoteItem[];
+  addItem: (item: { code: string; name: string }) => void;
+  setQuantity: (code: string, quantity: number) => void;
+  removeItem: (code: string) => void;
   message: string;
   setMessage: (value: string) => void;
   storeId: QuoteStorePreference;
@@ -46,7 +54,7 @@ function readStoredDraft(): StoredQuoteDraft {
       typeof parsed.storeId === "string" && isQuoteStoreId(parsed.storeId)
         ? parsed.storeId
         : "matriz";
-    return { message, storeId };
+    return { message, storeId, items: readQuoteItems(parsed.items) };
   } catch {
     return { message: "", storeId: "matriz" };
   }
@@ -54,6 +62,7 @@ function readStoredDraft(): StoredQuoteDraft {
 
 export function QuoteProvider({ children }: { children: ReactNode }) {
   const [message, setMessageState] = useState("");
+  const [items, setItems] = useState<QuoteItem[]>([]);
   const [storeId, setStoreId] = useState<QuoteStorePreference>("matriz");
   const [open, setOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -62,14 +71,37 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     const draft = readStoredDraft();
     setMessageState(draft.message);
     setStoreId(draft.storeId);
+    setItems(draft.items ?? []);
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
-    const draft: StoredQuoteDraft = { message, storeId };
-    window.localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(draft));
-  }, [hydrated, message, storeId]);
+    const draft: StoredQuoteDraft = { message, storeId, items };
+    try {
+      window.localStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // Navegador sem espaço ou em modo privado: o pedido vale só nesta visita.
+    }
+  }, [hydrated, items, message, storeId]);
+
+  const addItem = useCallback((item: { code: string; name: string }) => {
+    setItems((list) =>
+      list.length >= QUOTE_ITEMS_MAX || list.some(({ code }) => code === item.code)
+        ? list
+        : [...list, { ...item, quantity: 1 }],
+    );
+  }, []);
+
+  const setQuantity = useCallback((code: string, quantity: number) => {
+    setItems((list) =>
+      list.map((item) => (item.code === code ? { ...item, quantity: cleanQuantity(quantity) } : item)),
+    );
+  }, []);
+
+  const removeItem = useCallback((code: string) => {
+    setItems((list) => list.filter((item) => item.code !== code));
+  }, []);
 
   const setMessage = useCallback((value: string) => {
     setMessageState(value.slice(0, QUOTE_MESSAGE_MAX));
@@ -80,10 +112,17 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
 
-  const clear = useCallback(() => setMessageState(""), []);
+  const clear = useCallback(() => {
+    setMessageState("");
+    setItems([]);
+  }, []);
 
   const value = useMemo<QuoteContextValue>(
     () => ({
+      items,
+      addItem,
+      setQuantity,
+      removeItem,
       message,
       setMessage,
       storeId,
@@ -93,7 +132,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
       openWithMessage,
       clear,
     }),
-    [clear, message, open, openWithMessage, setMessage, storeId],
+    [addItem, clear, items, message, open, openWithMessage, removeItem, setMessage, setQuantity, storeId],
   );
 
   return <QuoteContext.Provider value={value}>{children}</QuoteContext.Provider>;

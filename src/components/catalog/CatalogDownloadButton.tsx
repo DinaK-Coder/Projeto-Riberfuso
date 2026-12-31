@@ -27,14 +27,14 @@ export function CatalogDownloadButton({
 }: CatalogDownloadButtonProps) {
   const styles =
     variant === "solid"
-      ? "bg-signal text-white hover:bg-[#c4242c]"
+      ? "bg-signal text-white hover:bg-[#a81d25]"
       : "border border-ice/25 bg-void text-ice hover:border-signal hover:text-signal";
 
   return (
     <a
       href={CATALOG_DOWNLOAD_HREF}
       download={CATALOG_DOWNLOAD_FILENAME}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 px-5 font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${styles} ${className}`}
+      className={`inline-flex min-h-12 rounded-md items-center justify-center gap-2 px-5 text-base font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${styles} ${className}`}
     >
       <DownloadIcon />
       {label}

@@ -32,15 +32,12 @@ export function StoreDirectory({ stores }: { stores: Store[] }) {
   };
 
   return (
-    <div>
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xl text-[0.875rem] text-mute">
-          Endereço, telefone, horário e rota das duas unidades em Poços de Caldas.
-        </p>
+    <div className="store-directory">
+      <div className="mb-6 flex flex-col sm:flex-row">
         <button
           type="button"
           onClick={locate}
-          className="inline-flex min-h-12 items-center justify-center border border-ice/20 px-4 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-ice uppercase transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+          className="inline-flex min-h-12 rounded-md items-center justify-center border border-ice/20 px-4 text-base font-semibold text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
         >
           {status === "loading"
             ? "Localizando…"

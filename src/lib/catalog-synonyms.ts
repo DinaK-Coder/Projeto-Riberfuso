@@ -97,7 +97,7 @@ export function stemWord(word: string): string {
     .replace(/(a|e|o)is$/, "$1l")
     .replace(/oes$/, "ao")
     .replace(/res$/, "r")
-    .replace(/s$/, "");
+    .replace(/(?<!s)s$/, "");
 
   return singular.length >= 6 ? singular.replace(/[aeo]$/, "") : singular;
 }
@@ -110,14 +110,6 @@ export function expandSearchWord(word: string): SearchForm[] {
       forms.push({ value, exact });
     }
   };
-
-  // "10mm" também encontra "10".
-  const measure = word.match(/^(\d+(?:[.,]\d+)?)(mm|cm|m|pol)$/);
-  if (measure) add(measure[1], true);
-
-  // "M10" também encontra a medida 10 do cadastro.
-  const metric = word.match(/^m(\d{1,2})$/);
-  if (metric) add(metric[1], true);
 
   const stem = stemWord(word);
   if (stem !== word) add(stem);

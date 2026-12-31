@@ -4,7 +4,6 @@ import { AppProviders } from "@/components/layout/AppProviders";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, localBusinessJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -20,7 +19,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: THEME_COLORS.light,
+  themeColor: "#0f1a2d",
+  colorScheme: "only light",
 };
 
 export const metadata: Metadata = {
@@ -69,13 +69,9 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className="bg-void"
-      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body
         className={`${outfit.variable} bg-void font-body text-base text-ice antialiased`}
         suppressHydrationWarning

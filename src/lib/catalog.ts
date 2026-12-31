@@ -1,5 +1,15 @@
 import { categories } from "@/lib/categories";
+import { PAGE_SIZE, decodeCatalog, type CatalogData, type EncodedCatalog } from "@/lib/catalog-data";
+import { sortByGroup } from "@/lib/catalog-groups";
+import initial from "@/lib/catalog-inicial.json";
 import { compareProductsByMeasurement, sortProductsByMeasurement } from "@/lib/catalog-measurements";
+import {
+  joinMixedNumbers,
+  measurePieces,
+  parseMeasureQuery,
+  scoreMeasures,
+  type MeasureQuery,
+} from "@/lib/catalog-numbers";
 import {
   CATALOG_SUGGESTIONS,
   POPULAR_SUGGESTIONS,
@@ -11,6 +21,8 @@ export type CatalogProduct = {
   c: string;
   n: string;
   g: string;
+  /** Subgrupo dentro da linha (ver catalog-groups.ts) */
+  s?: string;
 };
 
 export type CatalogPayload = {
@@ -22,10 +34,10 @@ export type CatalogPayload = {
 
 export type CatalogSearchMode = "code" | "description";
 
-export const PAGE_SIZE = 40;
+export { PAGE_SIZE };
 
-/** Mudar a cada atualização do cadastro: o navegador guarda a lista e o PDF antigos. */
-const CATALOG_VERSION = "2026-12-24";
+/** Muda sozinha quando "npm run catalog:data" encontra dados novos. */
+const CATALOG_VERSION = initial.version;
 export const CATALOG_DOWNLOAD_HREF = `/catalog/catalogo-riberfuso.pdf?v=${CATALOG_VERSION}`;
 export const CATALOG_DOWNLOAD_FILENAME = "catalogo-riberfuso.pdf";
 
@@ -51,7 +63,7 @@ export function tokenizeSearch(value: string): string[] {
     .filter((word) => word.length > 0);
 }
 
-type IndexedText = { text: string; tokens: string[] };
+type IndexedText = { text: string; tokens: string[]; pieces: string[] };
 const indexedTexts = new Map<string, IndexedText>();
 
 /** As descrições não mudam: normaliza uma vez e reaproveita a cada tecla. */
@@ -62,6 +74,7 @@ function indexText(value: string): IndexedText {
     entry = {
       text,
       tokens: text.replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(Boolean),
+      pieces: measurePieces(text),
     };
     indexedTexts.set(value, entry);
   }
@@ -136,7 +149,7 @@ function padCode(digits: string): string {
 type ScoredProduct = { product: CatalogProduct; score: number };
 
 /**
- * Code-only search: exact match first, then partial / similar digit sequences.
+ * Code-only search: exact match first, then codes that contain the typed digits.
  */
 export function searchByCode(
   products: CatalogProduct[],
@@ -163,11 +176,6 @@ export function searchByCode(
         score = 650 - (code.length - digits.length);
       } else if (code.includes(digits)) {
         score = 500 - (code.length - digits.length);
-      } else if (digits.length >= 3) {
-        const tail = code.replace(/^0+/, "");
-        if (tail.includes(digits) || digits.includes(tail)) {
-          score = 300;
-        }
       }
     }
 
@@ -180,13 +188,33 @@ export function searchByCode(
     if (score > 0) scored.push({ product, score });
   }
 
+  return byScore(scored);
+}
+
+function byScore(scored: ScoredProduct[]): CatalogProduct[] {
   return scored
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        compareProductsByMeasurement(a.product, b.product),
-    )
+    .sort((a, b) => b.score - a.score || compareProductsByMeasurement(a.product, b.product))
     .map((item) => item.product);
+}
+
+/** Todas as palavras e todas as medidas precisam estar na descrição. */
+function searchByMeasure(
+  products: CatalogProduct[],
+  query: MeasureQuery,
+  options: { lastIsPartial: boolean; excludePattern?: RegExp },
+): CatalogProduct[] {
+  const words = query.words.filter((word) => !isStopWord(word));
+  const forms = words.map((word) => expandSearchWord(word));
+  const scored: ScoredProduct[] = [];
+
+  for (const product of products) {
+    if (options.excludePattern?.test(product.n)) continue;
+    if (!words.every((word, index) => descriptionMatchesWord(product.n, word, forms[index]))) continue;
+    const measure = scoreMeasures(indexText(product.n).pieces, query, options);
+    if (measure === null) continue;
+    scored.push({ product, score: measure + (words.length > 0 ? scoreDescriptionMatch(product.n, words) : 0) });
+  }
+  return byScore(scored);
 }
 
 /**
@@ -204,7 +232,19 @@ export function searchByDescription(
     );
   }
 
-  const typedWords = tokenizeSearch(expandPhrases(terms));
+  const plain = normalizeSearch(expandPhrases(terms));
+  // Busca com medida: exata primeiro; se não houver, aceita o número pela metade ("10 x 3").
+  for (const text of new Set([joinMixedNumbers(plain), plain])) {
+    const measured = searchAnyOf?.length ? null : parseMeasureQuery(tokenizeSearch(text));
+    if (!measured) break;
+    for (const lastIsPartial of measured.metric ? [false] : [false, true]) {
+      const found = searchByMeasure(products, measured, { lastIsPartial, excludePattern });
+      if (found.length > 0) return found;
+    }
+  }
+  if (!searchAnyOf?.length && /\d/.test(plain)) return [];
+
+  const typedWords = tokenizeSearch(plain);
   const meaningful = typedWords.filter((word) => !isStopWord(word));
   const words = meaningful.length > 0 ? meaningful : typedWords;
   if (words.length === 0 && !searchAnyOf?.length) return [];
@@ -247,13 +287,7 @@ export function searchByDescription(
     scored.push({ product, score });
   }
 
-  return scored
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        compareProductsByMeasurement(a.product, b.product),
-    )
-    .map((item) => item.product);
+  return byScore(scored);
 }
 
 function editDistance(a: string, b: string): number {
@@ -397,6 +431,7 @@ export function suggestSearches(products: CatalogProduct[], query: string): Sear
       const common = similarWords(vocabulary, word, { limit: 1, minUses: 500 });
       if (common.length > 0) return common;
     }
+    if (/\d/.test(word)) return searchByDescription(products, word).length > 0 ? [word] : [];
     const forms = expandSearchWord(word);
     if (products.some((product) => descriptionMatchesWord(product.n, word, forms))) return [word];
     return readable ? similarWords(vocabulary, word) : [];
@@ -464,11 +499,14 @@ export function searchCatalog(
   mode: CatalogSearchMode,
   options: CatalogSearchOptions = {},
 ): CatalogProduct[] {
-  const scoped = filterProductsByCategory(products, options.categoryId);
+  const { categoryId } = options;
+  const scoped = filterProductsByCategory(products, categoryId);
   const trimmed = query.trim();
 
   if (!trimmed) {
-    return mode === "description" ? sortProductsByMeasurement(scoped) : [];
+    if (mode !== "description") return [];
+    const sorted = sortProductsByMeasurement(scoped);
+    return categoryId ? sortByGroup(sorted, categoryId) : sorted;
   }
 
   return mode === "code"
@@ -476,25 +514,34 @@ export function searchCatalog(
     : searchByDescription(scoped, trimmed);
 }
 
-let catalogPayloadPromise: Promise<CatalogPayload> | null = null;
+let catalogPromise: Promise<CatalogData> | null = null;
 
-/** Client-side fetch of the catalog JSON, shared across remounts. */
-export function loadCatalogPayload(): Promise<CatalogPayload> {
-  if (!catalogPayloadPromise) {
-    catalogPayloadPromise = fetch(`/catalog/products.json?v=${CATALOG_VERSION}`, {
-      cache: "force-cache",
+/** Baixa o catálogo uma vez por visita. O endereço muda junto com os dados. */
+export function loadCatalog(): Promise<CatalogData> {
+  catalogPromise ??= fetch(`/catalog/catalogo.json?v=${CATALOG_VERSION}`)
+    .then((response) => {
+      if (!response.ok) throw new Error("Falha ao carregar catálogo");
+      return response.json() as Promise<EncodedCatalog>;
     })
-      .then((response) => {
-        if (!response.ok) throw new Error("Falha ao carregar catálogo");
-        return response.json() as Promise<CatalogPayload>;
-      })
-      .catch((error: unknown) => {
-        catalogPayloadPromise = null;
-        throw error;
-      });
-  }
+    .then(decodeCatalog)
+    .catch((error: unknown) => {
+      catalogPromise = null;
+      throw error;
+    });
+  return catalogPromise;
+}
 
-  return catalogPayloadPromise;
+/** Prepara os textos da busca aos poucos, para a primeira tecla não travar. */
+export function warmUpSearch(products: CatalogProduct[]): () => void {
+  let next = 0;
+  let timer = 0;
+  const step = () => {
+    const stop = performance.now() + 8;
+    while (next < products.length && performance.now() < stop) indexText(products[next++].n);
+    if (next < products.length) timer = window.setTimeout(step, 16);
+  };
+  timer = window.setTimeout(step, 200);
+  return () => window.clearTimeout(timer);
 }
 
 export function whatsappConsultUrl(baseUrl: string, product: CatalogProduct) {

@@ -1,13 +1,19 @@
+import { StoreAddress } from "@/components/stores/StoreAddress";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { StoreCard } from "@/components/stores/StoreCard";
 import { SITE_URL, storeJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { storeBySlug, stores } from "@/lib/stores";
+import {
+  storeBySlug,
+  storeEmbedUrl,
+  storeLandlines,
+  stores,
+  storeWhatsapp,
+} from "@/lib/stores";
 
 type StorePageProps = {
   params: Promise<{ slug: string }>;
@@ -44,41 +50,99 @@ export default async function StorePage({ params }: StorePageProps) {
   const { slug } = await params;
   const store = storeBySlug(slug);
   if (!store) notFound();
+  const whatsapp = storeWhatsapp(store);
 
   return (
     <>
       <JsonLd data={storeJsonLd(store)} />
       <SiteHeader />
       <main>
-        <section className="page-masthead section-invert bg-steel px-6 py-14 sm:px-10 lg:px-16 lg:py-16">
-          <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
+        <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
+          <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <p className="font-body text-kicker text-signal uppercase">
-                Loja · {store.city}
-              </p>
-              <h1 className="font-display text-display-lg mt-3 text-ice uppercase">
+              <h1 className="font-display text-display-lg text-ice">
                 {store.typeLabel} {store.name}
               </h1>
-              <p className="mt-5 max-w-2xl text-body-md text-mute sm:text-body-lg">
-                Atacado e varejo de parafusos, ferramentas e máquinas em Poços de
-                Caldas. Consulte estoque e fale com esta unidade no WhatsApp.
-              </p>
+              <dl className="mt-5 divide-y divide-ice/15 text-body-md">
+                <div className="contact-row">
+                  <dt>Endereço</dt>
+                  <dd className="py-2.5"><StoreAddress store={store} /></dd>
+                </div>
+                <div className="contact-row">
+                  <dt>Horário</dt>
+                  <dd className="py-2.5">
+                    {store.hours}
+                    <span className="block text-[0.9375rem] text-mute">
+                      {store.hoursNote}
+                    </span>
+                  </dd>
+                </div>
+                <div className="contact-row">
+                  <dt>Telefone</dt>
+                  <dd className="flex flex-wrap gap-x-6">
+                    {storeLandlines(store).map((phone) => (
+                      <a key={phone.href} href={phone.href}>
+                        {phone.display}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+                {whatsapp ? (
+                  <div className="contact-row">
+                    <dt>WhatsApp</dt>
+                    <dd>
+                      <a href={whatsapp.href} target="_blank" rel="noopener noreferrer">
+                        {whatsapp.display}
+                      </a>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {whatsapp ? (
+                  <a
+                    href={whatsapp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="store-card-cta"
+                  >
+                    Falar no WhatsApp
+                  </a>
+                ) : null}
+                <a
+                  href={store.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="store-card-cta store-card-cta--ghost"
+                >
+                  Traçar rota
+                </a>
+              </div>
             </div>
-            <div className="relative aspect-[16/10] overflow-hidden border border-ice/10">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-xl">
               <Image
                 src={store.photoSrc}
                 alt={store.photoAlt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"
                 priority
               />
             </div>
           </div>
         </section>
-        <section className="section-atmosphere section-atmosphere-flow bg-void px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
-          <div className="mx-auto max-w-[36rem]">
-            <StoreCard store={store} showPageLink={false} />
+        <section className="bg-void px-6 py-10 sm:px-10 lg:px-16 lg:py-16">
+          <div className="mx-auto max-w-[90rem]">
+            <h2 className="font-display text-display-md text-ice">
+              Como chegar
+            </h2>
+            <iframe
+              title={`Mapa da ${store.typeLabel} ${store.name} em ${store.city}`}
+              src={storeEmbedUrl(store)}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="mt-6 h-80 w-full rounded-xl border border-ice/15 lg:h-[26rem]"
+            />
           </div>
         </section>
       </main>

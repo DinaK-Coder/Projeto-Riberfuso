@@ -1,77 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReducedMotion } from "motion/react";
 import { featuredBrand, secondaryBrands } from "@/lib/brands";
-import { prefersReducedMotion } from "@/lib/prefers-motion";
+import { useReducedMotionPreference } from "@/lib/use-reduced-motion";
 import { BoschFeature } from "./BoschFeature";
 import { BrandStrip } from "./BrandStrip";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function Partners() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduceHook = useReducedMotion();
-  const reduced = reduceHook ?? false;
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from("[data-partners-copy]", {
-        y: 24,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 75%",
-          once: true,
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
+  const reduced = useReducedMotionPreference();
 
   return (
     <section
-      ref={sectionRef}
       id="marcas"
       aria-labelledby="partners-heading"
-      className="section-atmosphere section-atmosphere-steel section-invert section-divider-top relative overflow-x-hidden bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
+      className="section-atmosphere section-atmosphere-steel section-invert section-divider-top relative overflow-x-clip bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
     >
-      <div className="mb-10 max-w-3xl lg:mb-12">
-        <p
-          data-partners-copy
-          className="font-body text-kicker text-signal uppercase"
-        >
-          Marcas · parceria no balcão
-        </p>
+      <div className="forma-texto mb-10 max-w-3xl lg:mb-12">
         <h2
           id="partners-heading"
-          data-partners-copy
-          className="font-display text-display-lg mt-3 text-ice uppercase"
+          className="font-display text-display-lg text-ice"
         >
-          GRANDES MARCAS.
+          Grandes marcas
         </h2>
-        <p
-          data-partners-copy
-          className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg"
-        >
-          A Bosch Professional é a marca parceira da Riberfuso em máquinas e
-          ferramentas elétricas. As demais linhas completam o atendimento no
-          balcão.
-        </p>
       </div>
 
-      <BoschFeature brand={featuredBrand} reducedMotion={reduced} />
+      <BoschFeature brand={featuredBrand} />
 
-      <div className="mt-12 lg:mt-14">
+      <div className="forma mt-12 lg:mt-14">
         <BrandStrip brands={secondaryBrands} reducedMotion={reduced} />
       </div>
     </section>

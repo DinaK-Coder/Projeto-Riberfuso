@@ -1,96 +1,90 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  CATALOG_SHORTCUTS,
+  buildShortcutCatalogUrl,
+} from "@/lib/catalog-shortcuts";
+import { categories } from "@/lib/categories";
+import { CatalogDownloadButton } from "./CatalogDownloadButton";
+import { LineGrid } from "./LineGrid";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { buildCatalogUrl } from "@/lib/catalog-url";
-import { prefersReducedMotion } from "@/lib/prefers-motion";
-import { CatalogSearchCTA } from "./CatalogSearchCTA";
-import { ShortcutCarousel } from "./ShortcutCarousel";
+/** Buscas prontas mostradas embaixo das linhas. */
+const COMMON_SEARCHES = [
+  "Parafusos sextavados",
+  "Parafusos Allen",
+  "Porcas autotravantes",
+  "Barras rosqueadas",
+  "Materiais em inox",
+  "Cabo de aço",
+  "Chaves combinadas",
+  "Soquetes",
+];
 
-gsap.registerPlugin(ScrollTrigger);
+const searches = COMMON_SEARCHES.flatMap(
+  (name) => CATALOG_SHORTCUTS.find((item) => item.description === name) ?? [],
+);
+
+const TOTAL = categories.reduce((sum, line) => sum + line.productCount, 0);
 
 export function Catalog() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from("[data-catalog-kicker], [data-catalog-title]", {
-        y: 28,
-        opacity: 0,
-        duration: 1.35,
-        stagger: 0.16,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 46%",
-          once: true,
-        },
-      });
-
-      gsap.from("[data-catalog-cta]", {
-        y: 24,
-        opacity: 0,
-        duration: 1.15,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: "[data-catalog-cta]",
-          start: "top 68%",
-          once: true,
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="produtos"
       aria-labelledby="catalog-heading"
-      className="relative section-atmosphere section-atmosphere-flow section-divider-top bg-void px-6 pb-24 pt-14 sm:px-10 lg:px-16 lg:pb-32 lg:pt-20"
+      className="bg-void px-6 py-14 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mx-auto max-w-[90rem]">
-        <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <p
-              data-catalog-kicker
-              className="font-body text-kicker text-signal uppercase"
-            >
-              Sugestões do catálogo · +7 mil itens
-            </p>
-            <h2
-              id="catalog-heading"
-              data-catalog-title
-              className="font-display text-display-lg mt-3 text-ice uppercase"
-            >
-              Encontre pelo
-              <br />
-              que você precisa.
-            </h2>
-          </div>
-          <div data-catalog-kicker className="max-w-md lg:pb-1">
-            <p className="text-body-md text-mute sm:text-body-lg">
-              As mesmas buscas do catálogo. Escolha uma sugestão e abra a
-              pesquisa já configurada.
-            </p>
-            <a
-              href={buildCatalogUrl()}
-              className="mt-4 inline-flex min-h-10 items-center font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-ice uppercase transition-colors hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
-            >
-              Abrir catálogo completo
-            </a>
-          </div>
-        </div>
+        <h2
+          id="catalog-heading"
+          className="forma-texto font-display text-display-lg text-ice"
+        >
+          Linhas de produtos
+        </h2>
+        <p className="forma-texto mt-3 mb-8 max-w-2xl text-body-md text-mute sm:text-body-lg lg:mb-10">
+          Escolha uma linha para ver os itens, os códigos e pedir o orçamento.
+        </p>
 
-        <ShortcutCarousel />
+        <LineGrid />
 
-        <div className="mt-12 lg:mt-16">
-          <CatalogSearchCTA />
+        <div className="quick-block">
+          <div className="forma-texto">
+            <h3 className="font-display text-display-md text-ice">Buscas prontas</h3>
+            <p className="mt-2 text-body-md text-mute">
+              Escolha um nome e veja os itens no catálogo.
+            </p>
+            <ul className="quick-list">
+              {searches.map((item) => (
+                <li key={item.description}>
+                  <Link href={buildShortcutCatalogUrl(item)} className="line-option">
+                    <span className="line-option-name">{item.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pdf-card forma">
+            <Image
+              src="/catalog/capa.webp"
+              alt=""
+              width={312}
+              height={367}
+              unoptimized
+              className="pdf-card-cover"
+            />
+            <div className="pdf-card-copy">
+              <h3 className="font-display text-display-md">Catálogo em PDF</h3>
+              <p className="mt-2 text-body-md">
+                Os {TOTAL.toLocaleString("pt-BR")} itens com código, para
+                consultar sem internet.
+              </p>
+            </div>
+            <CatalogDownloadButton
+              variant="solid"
+              label="Baixar PDF (3 MB)"
+              className="pdf-card-button"
+            />
+          </div>
         </div>
       </div>
     </section>

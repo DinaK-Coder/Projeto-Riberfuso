@@ -14,7 +14,7 @@ export function FeaturedVideo({ video }: FeaturedVideoProps) {
   const date = formatVideoDate(video.publishedAt);
 
   return (
-    <article className="video-featured" data-videos-rise>
+    <article className="video-featured">
       <div className="video-featured-frame">
         {playing ? (
           <iframe
