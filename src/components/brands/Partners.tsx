@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReducedMotion } from "motion/react";
 import { featuredBrand, secondaryBrands } from "@/lib/brands";
 import { prefersReducedMotion } from "@/lib/prefers-motion";
+import { useReducedMotionPreference } from "@/lib/use-reduced-motion";
 import { BoschFeature } from "./BoschFeature";
 import { BrandStrip } from "./BrandStrip";
 
@@ -13,8 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Partners() {
   const sectionRef = useRef<HTMLElement>(null);
-  const reduceHook = useReducedMotion();
-  const reduced = reduceHook ?? false;
+  const reduced = useReducedMotionPreference();
 
   useEffect(() => {
     const section = sectionRef.current;
