@@ -1126,6 +1126,14 @@ html[data-theme] [data-catalog-table] button[aria-pressed="true"] {
 }
 
 @media (max-width: 639px) {
+  .hero-search-input {
+    padding-inline: 0.875rem 0.25rem;
+  }
+
+  .hero-search-button {
+    padding-inline: 1.125rem;
+  }
+
   .hero-actions .hero-btn {
     padding-inline: 0.5rem;
     letter-spacing: 0.03em;
@@ -1383,9 +1391,43 @@ html[data-theme] [data-catalog-table] button[aria-pressed="true"] {
 
 .contact-card-number {
   margin-top: 0.25rem;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-size: clamp(1.375rem, 1.7vw, 1.625rem);
   font-weight: 600;
+  white-space: nowrap;
   line-height: 1.4;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: baseline;
+}
+
+.contact-row dt {
+  padding-top: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--mute);
+}
+
+.contact-row dd {
+  color: var(--ice);
+}
+
+.contact-row a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.contact-row a:hover {
+  color: var(--signal-text);
+}
+
+@media (min-width: 640px) {
+  .contact-row {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
 }
 
 .contact-card-link:hover {

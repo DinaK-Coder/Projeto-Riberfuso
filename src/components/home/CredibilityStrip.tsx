@@ -5,7 +5,7 @@ const items = [
   },
   {
     title: "Atacado e varejo",
-    detail: "Empresas e residências",
+    detail: "Profissionais, empresas e consumidores",
   },
   {
     title: "Duas lojas",

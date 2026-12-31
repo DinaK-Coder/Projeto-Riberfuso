@@ -15,17 +15,13 @@ export default function SobrePage() {
     <>
       <SiteHeader />
       <main>
-        <section className="page-masthead section-invert bg-steel px-6 py-14 sm:px-10 lg:px-16 lg:py-16">
+        <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
           <div className="mx-auto max-w-[90rem]">
-            <p className="font-body text-kicker text-signal uppercase">
-              Sobre · {site.city}
-            </p>
-            <h1 className="font-display text-display-lg mt-3 max-w-4xl text-ice uppercase">
+            <h1 className="font-display text-display-lg max-w-4xl text-ice uppercase">
               A história da Riberfuso
             </h1>
-            <p className="mt-5 max-w-2xl text-body-md text-mute sm:text-body-lg">
-              De Ribeirão Preto a Poços de Caldas: duas lojas, estoque no balcão e
-              atendimento técnico desde 1991.
+            <p className="mt-3 max-w-2xl text-body-md text-mute sm:text-body-lg">
+              De Ribeirão Preto, nos anos 60, às duas lojas de Poços de Caldas.
             </p>
           </div>
         </section>
