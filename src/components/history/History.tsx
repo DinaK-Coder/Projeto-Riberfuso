@@ -1,62 +1,17 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   aboutPhotos,
   aboutStory,
   historyChapters,
   type AboutPhoto,
 } from "@/lib/history";
-import { prefersReducedMotion } from "@/lib/prefers-motion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function History({ asPage = false }: { asPage?: boolean }) {
-  const sectionRef = useRef<HTMLElement>(null);
   const Heading = "h2";
   const headingId = asPage ? "sobre-heading" : "history-heading";
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from("[data-about-rise]", {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 72%",
-          once: true,
-        },
-      });
-
-      gsap.from("[data-about-photo]", {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "[data-about-gallery]",
-          start: "top 80%",
-          once: true,
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       {...(asPage ? {} : { id: "sobre" })}
       aria-labelledby={headingId}
       className={
@@ -70,7 +25,6 @@ export function History({ asPage = false }: { asPage?: boolean }) {
           <div className="max-w-2xl">
             <Heading
               id={headingId}
-              data-about-rise
               className="font-display text-display-md text-ice uppercase sm:text-display-lg"
             >
               {aboutStory.title}
@@ -80,7 +34,6 @@ export function History({ asPage = false }: { asPage?: boolean }) {
               {aboutStory.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  data-about-rise
                   className="text-body-md leading-relaxed text-mute sm:text-body-lg"
                 >
                   {paragraph}
@@ -89,7 +42,6 @@ export function History({ asPage = false }: { asPage?: boolean }) {
             </div>
 
             <p
-              data-about-rise
               className="mt-8 border-l-2 border-signal pl-4 text-base leading-relaxed text-ice sm:text-lg"
             >
               {aboutStory.closing}
@@ -97,7 +49,6 @@ export function History({ asPage = false }: { asPage?: boolean }) {
           </div>
 
           <ol
-            data-about-rise
             className="about-milestones"
             aria-label="Marcos da história"
           >
@@ -115,7 +66,6 @@ export function History({ asPage = false }: { asPage?: boolean }) {
         </div>
 
         <div
-          data-about-gallery
           className="about-gallery mt-14 lg:mt-16"
           role="list"
         >
@@ -132,7 +82,7 @@ function AboutPhotoCard({ photo }: { photo: AboutPhoto }) {
   const isArchive = photo.id === "anos-90";
 
   return (
-    <figure data-about-photo className="about-photo" role="listitem">
+    <figure className="about-photo" role="listitem">
       <div
         className={`about-photo-frame${isArchive ? " about-photo-frame--archive" : ""}`}
       >

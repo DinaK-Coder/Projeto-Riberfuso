@@ -1,24 +1,8 @@
-export type BrandMatte =
-  | "plain"
-  | "knock-black"
-  | "white-lockup"
-  | "trim-white"
-  | "ink-lockup";
-
 export type Brand = {
   id: string;
   name: string;
-  /** Path under /public, or an official remote URL. */
+  /** Arquivo que já serve em fundo claro (ver scripts/prepare-brand-logos.mjs), ou endereço oficial. */
   logoSrc: string;
-  /**
-   * How to seat the official file on a white plate.
-   * plain: already works on white
-   * knock-black: drop the black studio field and crop to the mark
-   * white-lockup: knock black and seat white wordmarks as dark ink
-   * trim-white: drop near-white padding and crop
-   * ink-lockup: knock black and turn light type into dark ink
-   */
-  matte?: BrandMatte;
   /** Set true only after the official artwork is available. */
   assetReady: boolean;
   featured?: boolean;
@@ -51,7 +35,6 @@ export const brands: Brand[] = [
     name: "Bosch",
     title: "Bosch Professional",
     logoSrc: "/brands/bosch.svg",
-    matte: "plain",
     assetReady: true,
     featured: true,
     classification: "Uso profissional e industrial",
@@ -62,7 +45,6 @@ export const brands: Brand[] = [
     id: "cortag",
     name: "Cortag",
     logoSrc: "/brands/cortag.svg",
-    matte: "plain",
     assetReady: true,
     classification: "Uso profissional e também ocasional",
     description:
@@ -72,7 +54,6 @@ export const brands: Brand[] = [
     id: "gedore",
     name: "Gedore",
     logoSrc: "/brands/gedore.svg",
-    matte: "plain",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -82,7 +63,6 @@ export const brands: Brand[] = [
     id: "vonder",
     name: "Vonder",
     logoSrc: "https://www.vonder.com.br/loja/images/site/logo_da_vonder.png",
-    matte: "plain",
     assetReady: true,
     classification:
       "Uso doméstico, semiprofissional e profissional, conforme o produto",
@@ -92,8 +72,7 @@ export const brands: Brand[] = [
   {
     id: "mtx",
     name: "MTX",
-    logoSrc: "/brands/mtx.png",
-    matte: "knock-black",
+    logoSrc: "/brands/prontos/mtx.webp",
     assetReady: true,
     classification: "Uso doméstico, semiprofissional e profissional moderado",
     description:
@@ -102,8 +81,7 @@ export const brands: Brand[] = [
   {
     id: "fertak",
     name: "Fertak Tools",
-    logoSrc: "/brands/fertak.png",
-    matte: "ink-lockup",
+    logoSrc: "/brands/prontos/fertak.webp",
     assetReady: true,
     classification: "Uso doméstico, hobby e profissional moderado",
     description:
@@ -112,8 +90,7 @@ export const brands: Brand[] = [
   {
     id: "stels",
     name: "Stels",
-    logoSrc: "/brands/stels.png",
-    matte: "knock-black",
+    logoSrc: "/brands/prontos/stels.webp",
     assetReady: true,
     classification: "Uso profissional e automotivo",
     description:
@@ -122,8 +99,7 @@ export const brands: Brand[] = [
   {
     id: "gross",
     name: "Gross",
-    logoSrc: "/brands/GROSS.webp",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/gross.webp",
     assetReady: true,
     classification: "Uso profissional",
     description:
@@ -132,8 +108,7 @@ export const brands: Brand[] = [
   {
     id: "rocast",
     name: "Rocast",
-    logoSrc: "/brands/ROCAST.png",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/rocast.webp",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -142,8 +117,7 @@ export const brands: Brand[] = [
   {
     id: "vip-industrial",
     name: "VIP Industrial",
-    logoSrc: "/brands/VIP.webp",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/vip.webp",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -152,8 +126,7 @@ export const brands: Brand[] = [
   {
     id: "graff",
     name: "Graff Vantage",
-    logoSrc: "/brands/GRAFF.png",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/graff.webp",
     assetReady: true,
     classification: "Uso geral e profissional moderado",
     description:
@@ -163,7 +136,6 @@ export const brands: Brand[] = [
     id: "tramontina",
     name: "Tramontina",
     logoSrc: "/brands/tramontina.svg",
-    matte: "plain",
     assetReady: true,
     classification: "Uso doméstico, profissional e industrial, conforme a linha",
     description:
@@ -173,7 +145,6 @@ export const brands: Brand[] = [
     id: "robust",
     name: "Robust",
     logoSrc: "/brands/robust-on-light.svg",
-    matte: "plain",
     assetReady: true,
     classification: "Uso doméstico, hobby e manutenção leve",
     description:
@@ -182,8 +153,7 @@ export const brands: Brand[] = [
   {
     id: "irwin",
     name: "IRWIN",
-    logoSrc: "/brands/irwin.png",
-    matte: "knock-black",
+    logoSrc: "/brands/prontos/irwin.webp",
     assetReady: true,
     classification: "Uso profissional",
     description:
@@ -193,7 +163,6 @@ export const brands: Brand[] = [
     id: "elite",
     name: "Elite Superflex",
     logoSrc: "/brands/elite.png",
-    matte: "plain",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -202,8 +171,7 @@ export const brands: Brand[] = [
   {
     id: "noll",
     name: "Noll",
-    logoSrc: "/brands/NOLL.png",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/noll.webp",
     assetReady: true,
     classification: "Uso geral, profissional e semiprofissional",
     description:
@@ -212,8 +180,7 @@ export const brands: Brand[] = [
   {
     id: "western",
     name: "Western",
-    logoSrc: "/brands/western.png",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/western.webp",
     assetReady: true,
     classification: "Uso doméstico, hobby e profissional moderado",
     description:
@@ -222,8 +189,7 @@ export const brands: Brand[] = [
   {
     id: "orbi-quimica",
     name: "Orbi Química",
-    logoSrc: "/brands/orbi.png",
-    matte: "ink-lockup",
+    logoSrc: "/brands/prontos/orbi.webp",
     assetReady: true,
     classification: "Uso doméstico, profissional e industrial",
     description:
@@ -232,8 +198,7 @@ export const brands: Brand[] = [
   {
     id: "aeme",
     name: "AEME",
-    logoSrc: "/brands/aeme.png",
-    matte: "white-lockup",
+    logoSrc: "/brands/prontos/aeme.webp",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -242,8 +207,7 @@ export const brands: Brand[] = [
   {
     id: "denver",
     name: "Denver Soldas",
-    logoSrc: "/brands/denver-white.png",
-    matte: "white-lockup",
+    logoSrc: "/brands/prontos/denver-white.webp",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -252,8 +216,7 @@ export const brands: Brand[] = [
   {
     id: "esab",
     name: "ESAB",
-    logoSrc: "/brands/ESAB.png",
-    matte: "trim-white",
+    logoSrc: "/brands/prontos/esab.webp",
     assetReady: true,
     classification: "Uso profissional e industrial",
     description:
@@ -262,8 +225,7 @@ export const brands: Brand[] = [
   {
     id: "starrett",
     name: "Starrett",
-    logoSrc: "/brands/starrett.png",
-    matte: "knock-black",
+    logoSrc: "/brands/prontos/starrett.webp",
     assetReady: true,
     classification: "Uso profissional e industrial de precisão",
     description:
@@ -273,7 +235,6 @@ export const brands: Brand[] = [
     id: "norton",
     name: "Norton",
     logoSrc: "/brands/norton.svg",
-    matte: "plain",
     assetReady: true,
     classification: "Uso doméstico, profissional e industrial, conforme a linha",
     description:
@@ -283,7 +244,6 @@ export const brands: Brand[] = [
     id: "tekbond",
     name: "Tekbond",
     logoSrc: "/brands/tekbond.webp",
-    matte: "plain",
     assetReady: true,
     classification: "Uso doméstico, profissional e industrial",
     description:

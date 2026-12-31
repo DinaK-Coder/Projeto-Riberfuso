@@ -260,7 +260,6 @@ export const getBrands = cache(async (): Promise<Brand[]> => {
             id: item.id,
             name: asString(data.name),
             logoSrc: asString(data.logoSrc),
-            matte: data.matte as Brand["matte"],
             assetReady: Boolean(data.assetReady),
             featured: Boolean(data.featured) || undefined,
             title: typeof data.title === "string" ? data.title : undefined,
