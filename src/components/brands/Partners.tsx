@@ -13,7 +13,7 @@ export function Partners() {
       <div className="home-bosch section-invert">
         <div className="home-bosch-photo" aria-hidden>
           <Image
-            src="/inicio/esmerilhadeira-clara.webp"
+            src="/inicio/serra-circular.webp"
             alt=""
             fill
             quality={60}

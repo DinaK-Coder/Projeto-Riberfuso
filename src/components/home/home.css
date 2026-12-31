@@ -256,6 +256,11 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
 }
 
+/* Mostra a serra, a marca e as duas mãos em qualquer proporção. */
+.home-bosch-photo img {
+  object-position: 50% 34%;
+}
+
 .home-bosch-copy {
   padding-block: 2rem 5.5rem;
 }
@@ -296,9 +301,12 @@
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
-  .hero-photo,
-  .home-bosch-photo {
+  .hero-photo {
     aspect-ratio: 16 / 9;
+  }
+
+  .home-bosch-photo {
+    aspect-ratio: 3 / 2;
   }
 }
 
@@ -346,6 +354,7 @@
 
   .home-bosch {
     display: block;
+    min-height: min(36vw, 52rem);
     padding-top: 11rem;
   }
 
@@ -355,7 +364,7 @@
 
   .home-bosch-photo {
     position: absolute;
-    inset: 0 0 8rem auto;
+    inset: 0 0 7rem auto;
     width: 50%;
     aspect-ratio: auto;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
