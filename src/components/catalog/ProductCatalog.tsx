@@ -16,6 +16,7 @@ import {
   type CatalogSearchMode,
 } from "@/lib/catalog";
 import type { CatalogData } from "@/lib/catalog-data";
+import { groupsOf } from "@/lib/catalog-groups";
 import { prefersReducedMotion } from "@/lib/prefers-motion";
 import {
   CLEAR_NAMES,
@@ -27,6 +28,7 @@ import {
 } from "@/lib/catalog-details";
 import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
 import { CatalogDownloadButton } from "./CatalogDownloadButton";
+import { CatalogGroups } from "./CatalogGroups";
 import { CatalogFilters } from "./CatalogFilters";
 import { CatalogWhatsAppConsult } from "./CatalogWhatsAppConsult";
 
@@ -175,7 +177,7 @@ export function ProductCatalog({
   initialCatalog?: CatalogData;
   initialTotal?: number;
 }) {
-  const { mode, setMode, query, setQuery, categoryId, setCategoryId } =
+  const { mode, setMode, query, setQuery, categoryId, setCategoryId, groupId, setGroupId } =
     useCatalogSearchState(initialSearch);
 
   const [products, setProducts] = useState(NO_PRODUCTS);
@@ -194,6 +196,8 @@ export function ProductCatalog({
   const hasQuery = activeQuery.length > 0;
   const hasCategory = categoryId.length > 0;
   const categoryName = hasCategory ? categoryLabel(categoryId) : "";
+  const groups = groupsOf(categoryId);
+  const groupName = groups.find(({ id }) => id === groupId)?.label ?? "";
 
   useEffect(() => {
     let cancelled = false;
@@ -228,7 +232,7 @@ export function ProductCatalog({
 
   useEffect(() => {
     setPage(1);
-  }, [activeQuery, mode, categoryId, facets]);
+  }, [activeQuery, mode, categoryId, groupId, facets]);
 
   useEffect(() => {
     if (!scrollAfterPageChange.current) return;
@@ -240,12 +244,13 @@ export function ProductCatalog({
     });
   }, [page]);
 
-  const found = useMemo(
-    () =>
-      searchCatalog(products, activeQuery, mode, {
-        categoryId: categoryId || undefined,
-      }),
+  const inLine = useMemo(
+    () => searchCatalog(products, activeQuery, mode, { categoryId: categoryId || undefined }),
     [products, activeQuery, mode, categoryId],
+  );
+  const found = useMemo(
+    () => (categoryId && groupId ? inLine.filter((product) => product.s === groupId) : inLine),
+    [inLine, categoryId, groupId],
   );
 
   const results = useMemo(() => filterByFacets(found, details, facets), [found, details, facets]);
@@ -279,23 +284,32 @@ export function ProductCatalog({
     setMode(next);
     setQuery("");
     setCategoryId("");
+    setGroupId("");
     setFacets(NO_FACETS);
   };
 
   const clearCategory = () => {
     setCategoryId("");
+    setGroupId("");
+  };
+
+  const applyGroup = (id: string) => {
+    setGroupId(id);
+    setFacets(NO_FACETS);
   };
 
   const applyCategory = (id: string) => {
     setMode("description");
     setQuery("");
     setCategoryId(id);
+    setGroupId("");
     setFacets(NO_FACETS);
   };
 
   const applyShortcut = (description: string) => {
     setMode("description");
     setCategoryId("");
+    setGroupId("");
     setFacets(NO_FACETS);
     setQuery(description);
   };
@@ -395,7 +409,7 @@ export function ProductCatalog({
           <button
             type="button"
             onClick={clearCategory}
-            className="inline-flex min-h-9 items-center gap-2 border border-signal/40 bg-signal/10 px-3 font-body text-[0.8125rem] font-medium text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex min-h-11 items-center gap-2 border border-signal/40 bg-signal/10 px-3 font-body text-[0.8125rem] font-medium text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             {categoryName}
             <span aria-hidden className="text-mute">
@@ -403,7 +417,30 @@ export function ProductCatalog({
             </span>
             <span className="sr-only">Remover filtro de linha</span>
           </button>
+          {groupName ? (
+            <button
+              type="button"
+              onClick={() => applyGroup("")}
+              className="inline-flex min-h-11 items-center gap-2 border border-signal/40 bg-signal/10 px-3 font-body text-[0.8125rem] text-ice transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none md:hidden"
+            >
+              {groupName}
+              <span aria-hidden className="text-mute">
+                ×
+              </span>
+              <span className="sr-only">Voltar aos tipos de {categoryName}</span>
+            </button>
+          ) : null}
         </div>
+      )}
+
+      {groups.length > 0 && (
+        <CatalogGroups
+          line={categoryName}
+          groups={groups}
+          found={hasQuery && status === "ready" ? inLine : null}
+          selected={groupId}
+          onSelect={applyGroup}
+        />
       )}
 
       {mode === "description" && (
@@ -432,7 +469,7 @@ export function ProductCatalog({
                   : `${resultCount.toLocaleString("pt-BR")} ${
                       resultCount === 1 ? "resultado" : "resultados"
                     }${hasQuery || hasCategory || hasFacets ? " encontrados" : ""}${
-                      hasCategory ? ` em ${categoryName}` : ""
+                      hasCategory ? ` em ${groupName || categoryName}` : ""
                     } · ${total.toLocaleString("pt-BR")} itens no cadastro`}
               </p>
               {!isSearching && <p>Preços e estoque sob consulta no WhatsApp.</p>}

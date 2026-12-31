@@ -1,5 +1,6 @@
 import { categories } from "@/lib/categories";
 import { PAGE_SIZE, decodeCatalog, type CatalogData, type EncodedCatalog } from "@/lib/catalog-data";
+import { sortByGroup } from "@/lib/catalog-groups";
 import initial from "@/lib/catalog-inicial.json";
 import { compareProductsByMeasurement, sortProductsByMeasurement } from "@/lib/catalog-measurements";
 import {
@@ -20,6 +21,8 @@ export type CatalogProduct = {
   c: string;
   n: string;
   g: string;
+  /** Subgrupo dentro da linha (ver catalog-groups.ts) */
+  s?: string;
 };
 
 export type CatalogPayload = {
@@ -496,11 +499,14 @@ export function searchCatalog(
   mode: CatalogSearchMode,
   options: CatalogSearchOptions = {},
 ): CatalogProduct[] {
-  const scoped = filterProductsByCategory(products, options.categoryId);
+  const { categoryId } = options;
+  const scoped = filterProductsByCategory(products, categoryId);
   const trimmed = query.trim();
 
   if (!trimmed) {
-    return mode === "description" ? sortProductsByMeasurement(scoped) : [];
+    if (mode !== "description") return [];
+    const sorted = sortProductsByMeasurement(scoped);
+    return categoryId ? sortByGroup(sorted, categoryId) : sorted;
   }
 
   return mode === "code"

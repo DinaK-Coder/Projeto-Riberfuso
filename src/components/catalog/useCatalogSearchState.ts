@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import { groupsOf } from "@/lib/catalog-groups";
 import { parseCatalogUrl, replaceCatalogUrl, type ParsedCatalogUrl } from "@/lib/catalog-url";
 
-const EMPTY: ParsedCatalogUrl = { q: "", mode: "description", categoria: "" };
+const EMPTY: ParsedCatalogUrl = { q: "", mode: "description", categoria: "", grupo: "" };
 // No servidor não há endereço para ler; o React avisa se useLayoutEffect rodar lá.
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -17,6 +18,7 @@ export function useCatalogSearchState(initialSearch: ParsedCatalogUrl = EMPTY) {
   const [mode, setMode] = useState(initialSearch.mode);
   const [query, setQuery] = useState(initialSearch.q);
   const [categoryId, setCategoryId] = useState(initialSearch.categoria);
+  const [groupId, setGroupId] = useState(initialSearch.grupo);
   const [ready, setReady] = useState(false);
 
   useBrowserLayoutEffect(() => {
@@ -26,6 +28,8 @@ export function useCatalogSearchState(initialSearch: ParsedCatalogUrl = EMPTY) {
       setMode(parsed.mode);
       setQuery(parsed.q);
       setCategoryId(parsed.categoria);
+      // Endereço com subgrupo que não existe mostra a linha inteira.
+      setGroupId(groupsOf(parsed.categoria).some(({ id }) => id === parsed.grupo) ? parsed.grupo : "");
     }
     setReady(true);
   }, []);
@@ -38,11 +42,11 @@ export function useCatalogSearchState(initialSearch: ParsedCatalogUrl = EMPTY) {
   useEffect(() => {
     if (!ready) return;
     const timeout = window.setTimeout(() => {
-      replaceCatalogUrl({ q: query, mode, categoria: categoryId });
+      replaceCatalogUrl({ q: query, mode, categoria: categoryId, grupo: groupId });
     }, 250);
 
     return () => window.clearTimeout(timeout);
-  }, [ready, query, mode, categoryId]);
+  }, [ready, query, mode, categoryId, groupId]);
 
-  return { mode, setMode, query, setQuery, categoryId, setCategoryId };
+  return { mode, setMode, query, setQuery, categoryId, setCategoryId, groupId, setGroupId };
 }

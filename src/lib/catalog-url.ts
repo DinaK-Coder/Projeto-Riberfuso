@@ -4,12 +4,15 @@ export type CatalogUrlParams = {
   q?: string;
   mode?: CatalogSearchMode;
   categoria?: string;
+  /** Subgrupo; só vale junto com a linha */
+  grupo?: string;
 };
 
 export type ParsedCatalogUrl = {
   q: string;
   mode: CatalogSearchMode;
   categoria: string;
+  grupo: string;
 };
 
 export function buildCatalogUrl(params: CatalogUrlParams = {}): string {
@@ -17,7 +20,10 @@ export function buildCatalogUrl(params: CatalogUrlParams = {}): string {
 
   if (params.q?.trim()) search.set("q", params.q.trim());
   if (params.mode === "code") search.set("mode", "code");
-  if (params.categoria?.trim()) search.set("categoria", params.categoria.trim());
+  if (params.categoria?.trim()) {
+    search.set("categoria", params.categoria.trim());
+    if (params.grupo?.trim()) search.set("grupo", params.grupo.trim());
+  }
 
   const query = search.toString();
   return query ? `/catalogo?${query}` : "/catalogo";
@@ -29,6 +35,7 @@ export function parseCatalogUrl(searchParams: URLSearchParams): ParsedCatalogUrl
     q: searchParams.get("q") ?? "",
     mode: mode === "code" ? "code" : "description",
     categoria: searchParams.get("categoria") ?? "",
+    grupo: searchParams.get("grupo") ?? "",
   };
 }
 
@@ -40,7 +47,8 @@ function catalogUrlMatchesLocation(url: string): boolean {
     (current.searchParams.get("q") ?? "") === (next.searchParams.get("q") ?? "") &&
     (current.searchParams.get("mode") ?? "") === (next.searchParams.get("mode") ?? "") &&
     (current.searchParams.get("categoria") ?? "") ===
-      (next.searchParams.get("categoria") ?? "")
+      (next.searchParams.get("categoria") ?? "") &&
+    (current.searchParams.get("grupo") ?? "") === (next.searchParams.get("grupo") ?? "")
   );
 }
 
