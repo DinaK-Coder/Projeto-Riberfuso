@@ -55,7 +55,7 @@ export default async function CatalogoPage() {
           </div>
         </section>
 
-        <section className="section-atmosphere section-atmosphere-flow bg-void px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
+        <section className="catalog-backdrop section-atmosphere section-atmosphere-flow bg-void px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
           <script dangerouslySetInnerHTML={{ __html: hideListScript }} />
           <ProductCatalog
             whatsappUrl={content.whatsapp}

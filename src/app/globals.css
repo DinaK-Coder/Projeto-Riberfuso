@@ -503,6 +503,28 @@ html[data-theme="light"] .section-atmosphere-steel::before {
   background-size: auto, auto, 96px 96px, 96px 96px;
 }
 
+/*
+ * Catálogo: a altura da seção muda a cada busca. Com as luzes em medida fixa, o fundo
+ * não é redesenhado a cada letra, o que travava o teclado em celular lento.
+ */
+.section-atmosphere.catalog-backdrop::before,
+html[data-theme="light"] .section-atmosphere.catalog-backdrop::before {
+  background:
+    radial-gradient(ellipse 46% 1500px at 2% -90px, var(--glow-signal), transparent 60%) top / 100% 1000px no-repeat,
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px) 0 0 / 96px 96px;
+}
+
+.catalog-backdrop::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: min(1000px, 100%);
+  background: radial-gradient(ellipse 54% 1000px at 102% 1060px, var(--glow-brand), transparent 60%);
+}
+
 /* No escuro a faixa invertida já é navy; reforça o mesmo fio e a malha */
 html[data-theme="dark"] .section-invert {
   background-color: #121f35;
