@@ -50,7 +50,7 @@ export function CatalogWhatsAppConsult({ product }: CatalogWhatsAppConsultProps)
         aria-controls={menuId}
         aria-label={`Consultar ${product.n} no WhatsApp`}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 items-center justify-center border border-ice/20 px-3 font-body text-[0.75rem] font-semibold tracking-[0.08em] text-ice uppercase transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+        className="inline-flex min-h-11 rounded-md items-center justify-center border border-ice/20 px-3 text-[0.9375rem] font-semibold text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
       >
         WhatsApp
       </button>
@@ -59,7 +59,7 @@ export function CatalogWhatsAppConsult({ product }: CatalogWhatsAppConsultProps)
           id={menuId}
           role="menu"
           aria-label="Escolha a loja"
-          className="absolute left-0 z-20 mt-1 w-[min(18rem,calc(100vw-3rem))] border border-ice/15 bg-ink p-1 shadow-[0_18px_44px_rgba(0,0,0,0.55)] sm:left-auto sm:right-0"
+          className="absolute left-0 z-20 mt-1 w-[min(18rem,calc(100vw-3rem))] rounded-md border border-ice/15 bg-panel p-1 shadow-[0_18px_44px_rgba(0,0,0,0.55)] sm:left-auto sm:right-0"
         >
           {channels.map(({ store, href }) => (
             <a
@@ -71,7 +71,7 @@ export function CatalogWhatsAppConsult({ product }: CatalogWhatsAppConsultProps)
               className="flex flex-col gap-0.5 px-3 py-2.5 transition-colors hover:bg-ice/5 focus-visible:bg-ice/5 focus-visible:outline-none"
               onClick={() => setOpen(false)}
             >
-              <span className="font-body text-[0.75rem] font-semibold tracking-[0.08em] text-ice uppercase">
+              <span className="text-base font-semibold text-ice">
                 {store.typeLabel} · {store.name}
               </span>
               <span className="text-[0.75rem] text-mute">Consultar no WhatsApp</span>

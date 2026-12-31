@@ -4,8 +4,8 @@ export const THEME_STORAGE_KEY = "riberfuso-theme";
 export const DEFAULT_THEME: Theme = "light";
 
 export const THEME_COLORS = {
-  dark: "#0f1624",
-  light: "#c5d2e4",
+  dark: "#111215",
+  light: "#111215",
 } as const;
 
 export function isTheme(value: unknown): value is Theme {

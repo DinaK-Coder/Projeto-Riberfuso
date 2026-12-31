@@ -88,13 +88,13 @@ export function Videos({
       <div className="mx-auto min-w-0 max-w-[90rem] overflow-x-clip">
         <div className="videos-intro">
           <div className="videos-intro-copy">
-            <p className="font-body text-kicker text-signal uppercase">
+            <p className="font-body text-kicker text-signal">
               YouTube · {youtubeChannel.name}
             </p>
             <div className="videos-intro-heading">
               <Heading
                 id={headingId}
-                className="font-display text-display-lg text-ice uppercase"
+                className="font-display text-display-lg text-ice"
               >
                 Novidades no canal
               </Heading>

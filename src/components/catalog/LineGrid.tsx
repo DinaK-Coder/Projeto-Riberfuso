@@ -128,7 +128,6 @@ export function LineGrid() {
                 data-end={menu.end || undefined}
                 data-wide={groupsOf(line.id).length > 7 || undefined}
               >
-                <p className="line-menu-name">{line.name}</p>
                 <LineOptions line={line} />
               </div>
             ) : null}
@@ -140,7 +139,7 @@ export function LineGrid() {
         aria-expanded={open}
         aria-controls="linhas"
         onClick={() => setOpen(!open)}
-        className="mt-3 min-h-12 w-full border border-ice/25 text-base font-semibold text-ice transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:hidden"
+        className="mt-3 min-h-12 rounded-md w-full border border-ice/25 text-base font-semibold text-ice transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:hidden"
       >
         {open ? "Mostrar menos linhas" : `Mostrar as ${LINES.length} linhas`}
       </button>

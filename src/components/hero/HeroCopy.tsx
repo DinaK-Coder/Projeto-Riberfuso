@@ -4,14 +4,14 @@ import { PedirOrcamentoButton } from "@/components/quote/PedirOrcamentoButton";
 import { HeroSearch } from "./HeroSearch";
 
 const buttonBase =
-  "hero-btn inline-flex w-full items-center justify-center gap-2 px-5 font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-[color,background-color,border-color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-void focus-visible:outline-none active:translate-y-px sm:text-sm lg:w-auto lg:min-w-[13rem] lg:px-6";
+  "hero-btn inline-flex w-full items-center justify-center gap-2 px-5 text-base font-semibold transition-[color,background-color,border-color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-void focus-visible:outline-none active:translate-y-px lg:w-auto lg:min-w-[13rem] lg:px-6";
 
 export function HeroCopy({ site }: { site: SiteContent }) {
   return (
     <div className="hero-copy flex w-full flex-col justify-center text-left">
       <div className="hero-main">
         <p
-          className="hero-kicker mb-3 font-body text-kicker text-mute uppercase"
+          className="hero-kicker mb-3 font-body text-kicker text-mute"
           data-hero-kicker
         >
           {site.storesShort} · Desde {site.since}

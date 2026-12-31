@@ -20,7 +20,7 @@ function OfferImage({ id }: { id: string }) {
   const image = OFFER_IMAGES[id];
   if (!image) return null;
   return (
-    <div className={`relative h-44 ${image.logo ? "bg-[#e7eaf1]" : "bg-navy"}`}>
+    <div className={`relative h-44 ${image.logo ? "bg-[#e7eaf1]" : "bg-[#1c1e23]"}`}>
       <Image
         src={image.src}
         alt=""
@@ -35,7 +35,7 @@ function OfferImage({ id }: { id: string }) {
 function OfferCta({ offer }: { offer: Offer }) {
   const { openWithMessage } = useQuote();
   const className =
-    "inline-flex min-h-11 items-center font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-signal uppercase transition-colors hover:text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none";
+    "inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-signal transition-colors hover:text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none";
 
   if (offer.cta === "quote") {
     return (
@@ -76,10 +76,10 @@ export function OffersBoard({ offers }: { offers: Offer[] }) {
         const until = formatOfferValidUntil(offer.validUntil);
         return (
           <li key={offer.id}>
-            <article className="flex h-full flex-col border border-ice/10 bg-panel">
+            <article className="flex h-full flex-col overflow-hidden rounded-xl border border-ice/10 bg-panel">
               <OfferImage id={offer.id} />
               <div className="flex flex-1 flex-col p-6">
-              <h3 className="font-display text-xl font-extrabold text-ice uppercase sm:text-2xl">
+              <h3 className="font-display text-xl font-semibold text-ice sm:text-2xl">
                 {offer.title}
               </h3>
               <p className="mt-3 flex-1 text-body-md text-mute">{offer.summary}</p>

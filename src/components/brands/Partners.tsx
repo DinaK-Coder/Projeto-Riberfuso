@@ -17,7 +17,7 @@ export function Partners() {
       <div className="mb-10 max-w-3xl lg:mb-12">
         <h2
           id="partners-heading"
-          className="font-display text-display-lg text-ice uppercase"
+          className="font-display text-display-lg text-ice"
         >
           Grandes marcas
         </h2>

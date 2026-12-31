@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
 import type { CatalogGroup } from "@/lib/catalog-groups";
 
-/** Os subgrupos da linha aberta. No celular, somem depois da escolha para a lista ficar à vista. */
+/** Os subgrupos da linha aberta. No celular, deslizam em duas fileiras, para a lista ficar à vista. */
 export function CatalogGroups({
   line,
   groups,
@@ -28,15 +28,21 @@ export function CatalogGroups({
       .filter(({ id, count }) => count > 0 || id === selected);
   }, [groups, found, selected]);
 
+  // No celular o tipo escolhido pode estar fora da tela; a fileira desliza até ele.
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const active = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row.current && active) row.current.scrollLeft = active.offsetLeft - row.current.offsetLeft - 16;
+  }, [selected]);
+
   if (shown.length === 0) return null;
 
   return (
     <div
+      ref={row}
       role="group"
       aria-label={`Tipos em ${line}`}
-      className={`mt-3 grid-cols-1 gap-2 min-[560px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ${
-        selected ? "hidden md:grid" : "grid"
-      }`}
+      className="catalog-groups"
     >
       {shown.map(({ id, label, count }) => {
         const active = id === selected;
@@ -46,10 +52,10 @@ export function CatalogGroups({
             type="button"
             aria-pressed={active}
             onClick={() => onSelect(active ? "" : id)}
-            className={`flex min-h-12 items-center justify-between gap-2 border px-3 py-1.5 text-left text-[0.9375rem] leading-tight transition-colors focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
+            className={`flex min-h-12 shrink-0 items-center justify-between gap-3 rounded-md border px-3 py-1.5 text-left text-base leading-tight whitespace-nowrap sm:whitespace-normal transition-colors focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
               active
                 ? "border-signal bg-signal text-white"
-                : "border-ice/15 text-ice hover:border-ice/45"
+                : "border-transparent bg-panel text-ice hover:border-ice/45"
             }`}
           >
             {label}

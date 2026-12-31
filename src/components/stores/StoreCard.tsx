@@ -4,7 +4,6 @@ import {
   storeAddress,
   storeEmbedUrl,
   storeLandlines,
-  storeLine,
   storePath,
   storeWhatsapp,
   type Store,
@@ -76,7 +75,6 @@ export function StoreCard({
 
       <div className="store-card-body">
         <p className="store-card-street">{storeAddress(store)}</p>
-        <p className="store-card-meta">{storeLine(store)}</p>
 
         <p className="store-card-hours">
           <span className="store-card-label">Horário</span>

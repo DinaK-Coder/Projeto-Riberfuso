@@ -57,7 +57,7 @@ export function CatalogSuggestionCascade({
           setWanted(true);
           setOpen((value) => !value);
         }}
-        className={`inline-flex min-h-12 items-center gap-2 border px-4 font-body text-[0.75rem] font-semibold tracking-[0.08em] uppercase transition-[border-color,color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
+        className={`inline-flex min-h-12 rounded-md items-center gap-2 border px-4 text-base font-semibold transition-[border-color,color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
           open
             ? "border-signal text-signal"
             : "border-ice/20 text-ice hover:border-signal hover:text-signal"

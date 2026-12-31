@@ -32,7 +32,7 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className="font-body text-kicker text-signal uppercase">Navegação</p>
+          <p className="font-body text-kicker text-ice/70">Navegação</p>
           <ul className="mt-4 space-y-2">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -48,11 +48,11 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className="font-body text-kicker text-signal uppercase">Nossas lojas</p>
+          <p className="font-body text-kicker text-ice/70">Nossas lojas</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {stores.map((store) => (
               <div key={store.id}>
-                <p className="text-[0.75rem] font-medium tracking-[0.12em] text-signal uppercase">
+                <p className="text-[0.9375rem] font-semibold text-ice">
                   {store.typeLabel} — {store.name}
                 </p>
                 <p className="mt-1 min-w-0 break-words text-body-md text-ice/85">{store.street}</p>
@@ -63,7 +63,7 @@ export async function SiteFooter() {
                   href={store.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex text-[0.8125rem] font-semibold tracking-[0.06em] text-ice uppercase transition-colors hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                  className="mt-2 inline-flex text-base font-semibold text-ice transition-colors hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                   aria-label={`Traçar rota para ${store.typeLabel} ${store.name}`}
                 >
                   Traçar rota

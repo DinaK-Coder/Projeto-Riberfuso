@@ -32,7 +32,7 @@ export function Catalog() {
       <div className="mx-auto max-w-[90rem]">
         <h2
           id="catalog-heading"
-          className="font-display text-display-lg text-ice uppercase"
+          className="font-display text-display-lg text-ice"
         >
           Linhas de produtos
         </h2>
@@ -52,7 +52,7 @@ export function Catalog() {
                 <li key={item.description}>
                   <Link
                     href={buildShortcutCatalogUrl(item)}
-                    className="inline-flex min-h-11 items-center border border-ice/20 bg-panel px-4 text-base text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                    className="inline-flex min-h-11 rounded-md items-center border border-ice/20 bg-panel px-4 text-base text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                   >
                     {item.description}
                   </Link>

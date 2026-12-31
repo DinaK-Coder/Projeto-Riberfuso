@@ -285,14 +285,14 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   return (
     <div>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <p className="font-body text-kicker text-mute uppercase">Também no balcão</p>
+        <p className="font-body text-kicker text-mute">Também no balcão</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Marcas anteriores"
             disabled={reducedMotion && !canPrev}
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="prev" />
           </button>
@@ -301,7 +301,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Próximas marcas"
             disabled={reducedMotion && !canNext}
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/15 bg-steel/40 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="next" />
           </button>
@@ -363,7 +363,7 @@ function BrandInfoPanel({ active }: { active: Brand | null }) {
   return (
     <div
       id="brand-info-panel"
-      className="mt-5 min-h-[8.5rem] overflow-hidden border border-ice/10 bg-ink/70 px-5 py-5 sm:min-h-[8rem] sm:px-6 sm:py-6"
+      className="mt-6 min-h-[5.5rem]"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -375,7 +375,7 @@ function BrandInfoPanel({ active }: { active: Brand | null }) {
           <p className="font-display text-display-md break-words text-ice">
             {active.name}
           </p>
-          <p className="mt-3 inline-flex max-w-full border border-ice/15 px-3 py-1 font-body text-kicker leading-snug break-words text-mute uppercase">
+          <p className="mt-2 text-kicker break-words text-mute">
             {active.classification}
           </p>
           <p className="mt-4 max-w-3xl text-body-md break-words text-mute sm:text-body-lg">

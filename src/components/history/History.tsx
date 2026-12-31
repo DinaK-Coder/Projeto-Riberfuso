@@ -25,7 +25,7 @@ export function History({ asPage = false }: { asPage?: boolean }) {
           <div className="max-w-2xl">
             <Heading
               id={headingId}
-              className="font-display text-display-md text-ice uppercase sm:text-display-lg"
+              className="font-display text-display-md text-ice sm:text-display-lg"
             >
               {aboutStory.title}
             </Heading>
@@ -97,7 +97,7 @@ function AboutPhotoCard({ photo }: { photo: AboutPhoto }) {
         />
       </div>
       <figcaption className="about-photo-caption">
-        <p className="font-body text-kicker text-signal uppercase">{photo.era}</p>
+        <p className="font-body text-kicker text-signal">{photo.era}</p>
         <p className="font-display mt-1.5 text-lg font-bold text-ice sm:text-xl">
           {photo.title}
         </p>

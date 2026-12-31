@@ -125,7 +125,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center whitespace-nowrap px-2 font-body text-[0.7rem] font-medium tracking-[0.08em] text-ice uppercase transition-colors hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none xl:px-3 xl:text-[0.8125rem]"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[0.9375rem] font-medium text-ice transition-colors hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none xl:px-3"
                   onClick={() => setWhatsappOpen(false)}
                 >
                   {link.label}
@@ -139,7 +139,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
           <div ref={whatsappRef} className="relative">
             <button
               type="button"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center bg-signal px-3 font-body text-[0.75rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:min-w-0 sm:px-4 sm:py-2.5 sm:text-[0.8125rem] lg:text-sm"
+              className="inline-flex min-h-11 rounded-md min-w-11 items-center justify-center bg-signal px-3 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#a81d25] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:min-w-0 sm:px-4 sm:py-2.5 lg:text-sm"
               aria-label="Falar no WhatsApp"
               aria-haspopup="menu"
               aria-expanded={whatsappOpen}
@@ -156,9 +156,9 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
                 id={whatsappMenuId}
                 role="menu"
                 aria-label="WhatsApp das lojas"
-                className="absolute right-0 top-[calc(100%+0.4rem)] z-50 w-[min(20.5rem,calc(100vw-2rem))] border border-ice/15 bg-ink p-2 shadow-[0_18px_44px_rgba(0,0,0,0.55)]"
+                className="absolute right-0 top-[calc(100%+0.4rem)] z-50 w-[min(20.5rem,calc(100vw-2rem))] rounded-md border border-ice/15 bg-ink p-2 shadow-[0_18px_44px_rgba(0,0,0,0.55)]"
               >
-                <p className="px-3 py-2 font-body text-kicker text-signal uppercase">
+                <p className="px-3 py-2 font-body text-kicker text-signal">
                   Escolha a loja
                 </p>
                 {channels.map(({ store, whatsapp }) => (
@@ -171,7 +171,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
                     className="flex flex-col gap-0.5 px-3 py-3 transition-colors hover:bg-ice/5 focus-visible:bg-ice/5 focus-visible:outline-none"
                     onClick={() => setWhatsappOpen(false)}
                   >
-                    <span className="font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-ice uppercase">
+                    <span className="text-base font-semibold text-ice">
                       {store.typeLabel} · {store.name}
                     </span>
                     <span className="text-[0.8125rem] text-mute">{store.street}</span>
@@ -184,7 +184,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
 
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ice/20 text-ice transition-colors hover:border-ice/45 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none lg:hidden"
+            className="inline-flex min-h-11 rounded-md min-w-11 items-center justify-center border border-ice/20 text-ice transition-colors hover:border-ice/45 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none lg:hidden"
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -222,7 +222,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="flex min-h-12 items-center border-b border-ice/8 font-body text-sm font-medium tracking-[0.08em] text-ice uppercase focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                    className="flex min-h-12 items-center border-b border-ice/8 text-base font-medium text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
@@ -230,7 +230,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 font-body text-kicker text-signal uppercase">
+            <p className="mt-5 font-body text-kicker text-signal">
               Falar no WhatsApp
             </p>
             <div className="mt-2 flex flex-col gap-2">
@@ -240,7 +240,7 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
                   href={whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 flex-col justify-center bg-signal px-4 py-2 font-body text-sm font-semibold tracking-[0.08em] text-white uppercase"
+                  className="flex min-h-12 rounded-md flex-col justify-center bg-signal px-4 py-2 text-base font-semibold text-white"
                   onClick={() => setOpen(false)}
                 >
                   <span>

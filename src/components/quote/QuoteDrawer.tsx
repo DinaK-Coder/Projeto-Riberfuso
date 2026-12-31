@@ -55,8 +55,8 @@ export function QuoteDrawer() {
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-[28rem] flex-col border-l border-ice/10 bg-void pt-[env(safe-area-inset-top)] shadow-[-24px_0_60px_rgba(0,0,0,0.45)]">
         <header className="flex items-start justify-between gap-4 border-b border-ice/10 px-5 py-4">
           <div>
-            <p className="font-body text-kicker text-signal uppercase">Pedido rápido</p>
-            <h2 id={titleId} className="font-display mt-1 text-xl text-ice uppercase">
+            <p className="font-body text-kicker text-signal">Pedido rápido</p>
+            <h2 id={titleId} className="font-display mt-1 text-xl text-ice">
               Pedir orçamento
             </h2>
             <p className="mt-1 text-[0.875rem] text-mute">
@@ -69,7 +69,7 @@ export function QuoteDrawer() {
             ref={closeRef}
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-ice/15 text-ice hover:border-ice/40 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex min-h-11 rounded-md min-w-11 items-center justify-center border border-ice/15 text-ice hover:border-ice/40 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
             aria-label="Fechar"
           >
             ×
@@ -78,7 +78,7 @@ export function QuoteDrawer() {
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           <QuoteItems />
-          <label htmlFor={fieldId} className="font-body text-kicker text-mute uppercase">
+          <label htmlFor={fieldId} className="font-body text-kicker text-mute">
             {items.length > 0 ? "Precisa de mais alguma coisa?" : "O que você precisa"}
           </label>
           <textarea
@@ -98,7 +98,7 @@ export function QuoteDrawer() {
 
         <footer className="border-t border-ice/10 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <fieldset>
-            <legend className="font-body text-kicker text-mute uppercase">
+            <legend className="font-body text-kicker text-mute">
               Enviar para
             </legend>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -107,7 +107,7 @@ export function QuoteDrawer() {
                 return (
                   <label
                     key={option.id}
-                    className={`flex min-h-12 cursor-pointer items-center justify-center border px-2 text-center font-body text-[0.75rem] font-semibold tracking-[0.06em] uppercase ${
+                    className={`flex min-h-12 rounded-md cursor-pointer items-center justify-center border px-2 text-center text-base font-semibold ${
                       selected
                         ? "border-signal bg-signal/10 text-ice"
                         : "border-ice/15 text-mute hover:border-ice/35"
@@ -132,7 +132,7 @@ export function QuoteDrawer() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex min-h-12 items-center justify-center bg-signal px-4 text-center font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+              className="mt-4 flex min-h-12 rounded-md items-center justify-center bg-signal px-4 text-center text-base font-semibold text-white hover:bg-[#a81d25] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
             >
               Enviar no WhatsApp
             </a>
@@ -140,7 +140,7 @@ export function QuoteDrawer() {
             <button
               type="button"
               disabled
-              className="mt-4 flex min-h-12 w-full items-center justify-center bg-signal/40 px-4 text-center font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white/70 uppercase"
+              className="mt-4 flex min-h-12 rounded-md w-full items-center justify-center bg-signal/40 px-4 text-center text-base font-semibold text-white/70"
             >
               Escreva o pedido para enviar
             </button>
@@ -149,7 +149,7 @@ export function QuoteDrawer() {
             <button
               type="button"
               onClick={clear}
-              className="mt-3 w-full min-h-11 text-[0.75rem] font-semibold tracking-[0.08em] text-mute uppercase hover:text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+              className="mt-3 w-full min-h-11 text-[0.9375rem] font-semibold text-mute hover:text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
             >
               Limpar pedido
             </button>

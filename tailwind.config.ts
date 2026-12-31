@@ -26,21 +26,21 @@ const config: Config = {
       fontSize: {
         "display-xl": [
           "clamp(2.35rem, 5.2vw, 4.5rem)",
-          { lineHeight: "0.95", letterSpacing: "0.01em", fontWeight: "800" },
+          { lineHeight: "1", letterSpacing: "-0.02em", fontWeight: "600" },
         ],
         "display-lg": [
           "clamp(1.85rem, 3.8vw, 3.25rem)",
-          { lineHeight: "1.05", letterSpacing: "0.02em", fontWeight: "700" },
+          { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "600" },
         ],
         "display-md": [
           "clamp(1.45rem, 2.6vw, 2.15rem)",
-          { lineHeight: "1.1", letterSpacing: "0.03em", fontWeight: "700" },
+          { lineHeight: "1.1", letterSpacing: "-0.015em", fontWeight: "600" },
         ],
         "body-lg": ["1.125rem", { lineHeight: "1.65" }],
         "body-md": ["1rem", { lineHeight: "1.65" }],
         kicker: [
-          "0.75rem",
-          { lineHeight: "1.4", letterSpacing: "0.16em", fontWeight: "500" },
+          "0.9375rem",
+          { lineHeight: "1.4", letterSpacing: "0", fontWeight: "500" },
         ],
       },
     },

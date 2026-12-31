@@ -58,7 +58,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
               <BrandLogo brand={brand} featured />
             </div>
             <div>
-              <h1 className="font-display text-display-lg text-ice uppercase">
+              <h1 className="font-display text-display-lg text-ice">
                 {name}
               </h1>
               <p className="mt-2 text-body-lg text-ice">{brand.classification}</p>
@@ -76,7 +76,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
           <div className="mx-auto max-w-[90rem]">
             <h2
               id="itens-heading"
-              className="font-display text-display-md text-ice uppercase"
+              className="font-display text-display-md text-ice"
             >
               {found.length ? `${brand.name} no catálogo` : `Procura algo da ${brand.name}?`}
             </h2>
@@ -87,7 +87,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
                     <li key={product.c}>
                       <Link
                         href={buildCatalogUrl({ q: product.c, mode: "code" })}
-                        className="flex h-full flex-col border border-ice/15 bg-panel px-4 py-3.5 transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                        className="flex h-full flex-col rounded-xl border border-ice/15 bg-panel px-4 py-3.5 transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                       >
                         <span className="text-body-md text-ice">
                           {displayName(product, catalog.details)}
@@ -101,7 +101,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
                 </ul>
                 <Link
                   href={catalogHref}
-                  className="mt-6 inline-flex min-h-12 items-center bg-signal px-5 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                  className="mt-6 inline-flex min-h-12 rounded-md items-center bg-signal px-5 text-base font-semibold text-white transition-colors hover:bg-[#a81d25] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                 >
                   {found.length === 1
                     ? "Ver o item no catálogo"

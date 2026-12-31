@@ -60,7 +60,7 @@ export default async function StorePage({ params }: StorePageProps) {
         <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
           <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <h1 className="font-display text-display-lg text-ice uppercase">
+              <h1 className="font-display text-display-lg text-ice">
                 {store.typeLabel} {store.name}
               </h1>
               <dl className="mt-5 divide-y divide-ice/15 text-body-md">
@@ -119,7 +119,7 @@ export default async function StorePage({ params }: StorePageProps) {
                 </a>
               </div>
             </div>
-            <div className="relative aspect-[16/11] overflow-hidden">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-xl">
               <Image
                 src={store.photoSrc}
                 alt={store.photoAlt}
@@ -133,7 +133,7 @@ export default async function StorePage({ params }: StorePageProps) {
         </section>
         <section className="bg-void px-6 py-10 sm:px-10 lg:px-16 lg:py-16">
           <div className="mx-auto max-w-[90rem]">
-            <h2 className="font-display text-display-md text-ice uppercase">
+            <h2 className="font-display text-display-md text-ice">
               Como chegar
             </h2>
             <iframe
@@ -141,7 +141,7 @@ export default async function StorePage({ params }: StorePageProps) {
               src={storeEmbedUrl(store)}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="mt-6 h-80 w-full border border-ice/15 lg:h-[26rem]"
+              className="mt-6 h-80 w-full rounded-xl border border-ice/15 lg:h-[26rem]"
             />
           </div>
         </section>

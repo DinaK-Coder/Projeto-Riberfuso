@@ -64,7 +64,7 @@ export default function CatalogSuggestionPanel({
           id={id}
           role="menu"
           aria-label="Sugestões de materiais"
-          className="absolute left-0 z-30 mt-1 w-[min(36rem,calc(100vw-3rem))] origin-top-left overflow-hidden border border-ice/15 bg-panel shadow-[0_18px_44px_rgba(0,0,0,0.28)] sm:w-[28rem]"
+          className="absolute left-0 z-30 mt-1 w-[min(36rem,calc(100vw-3rem))] origin-top-left overflow-hidden rounded-xl border border-ice/15 bg-panel shadow-[0_18px_44px_rgba(0,0,0,0.28)] sm:w-[28rem]"
           initial={
             reduceMotion ? false : { opacity: 0, y: -10, scale: 0.97 }
           }
@@ -102,7 +102,7 @@ export default function CatalogSuggestionPanel({
                         aria-expanded={selected}
                         onPointerEnter={() => setActiveGroup(group.id)}
                         onClick={() => setActiveGroup(group.id)}
-                        className={`relative z-[1] flex min-h-11 w-full items-center justify-between gap-2 px-3 text-left font-body text-[0.75rem] font-semibold tracking-[0.08em] uppercase transition-colors duration-200 focus-visible:outline-none ${
+                        className={`relative z-[1] flex min-h-11 w-full items-center justify-between gap-2 px-3 text-left text-[0.9375rem] font-semibold transition-colors duration-200 focus-visible:outline-none ${
                           selected
                             ? "text-signal"
                             : "text-ice hover:bg-ice/5"
@@ -176,7 +176,7 @@ export default function CatalogSuggestionPanel({
                           item.select();
                           onClose();
                         }}
-                        className="flex min-h-10 w-full items-center justify-between gap-3 px-3 text-left font-body text-[0.8125rem] text-ice transition-[color,background-color,transform] duration-200 hover:translate-x-1 hover:bg-signal/10 hover:text-signal focus-visible:bg-signal/10 focus-visible:outline-none"
+                        className="flex min-h-10 w-full items-center justify-between gap-3 px-3 text-left text-base text-ice transition-[color,background-color,transform] duration-200 hover:translate-x-1 hover:bg-signal/10 hover:text-signal focus-visible:bg-signal/10 focus-visible:outline-none"
                       >
                         {item.label}
                         {item.count !== null ? (

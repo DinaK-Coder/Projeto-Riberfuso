@@ -13,7 +13,7 @@ export async function Stores() {
         <div className="max-w-3xl">
           <h2
             id="stores-heading"
-            className="font-display text-display-lg text-ice uppercase"
+            className="font-display text-display-lg text-ice"
           >
             Nossas lojas
           </h2>

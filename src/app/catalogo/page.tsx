@@ -28,7 +28,7 @@ export default async function CatalogoPage() {
       <main>
         <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-8">
           <div className="mx-auto max-w-[90rem]">
-            <h1 className="font-display text-display-lg max-w-4xl text-ice uppercase">
+            <h1 className="font-display text-display-lg max-w-4xl text-ice">
               Catálogo de produtos
             </h1>
             <p className="mt-3 max-w-4xl text-body-md text-mute sm:text-body-lg">

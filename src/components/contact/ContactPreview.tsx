@@ -14,7 +14,7 @@ export async function ContactPreview() {
         <div className="max-w-3xl">
           <h2
             id="contact-preview-heading"
-            className="font-display text-display-lg text-ice uppercase"
+            className="font-display text-display-lg text-ice"
           >
             Fale com a Riberfuso
           </h2>

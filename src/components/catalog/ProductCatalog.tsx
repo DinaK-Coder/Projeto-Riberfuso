@@ -58,10 +58,10 @@ function CatalogDownloadSection() {
       className="mt-14 border border-ice/10 bg-steel/25 p-6 sm:p-8"
       aria-labelledby="catalog-download-heading"
     >
-      <p className="font-body text-kicker text-signal uppercase">Catálogo completo</p>
+      <p className="font-body text-kicker text-signal">Catálogo completo</p>
       <h2
         id="catalog-download-heading"
-        className="font-display text-display-md mt-2 text-ice uppercase"
+        className="font-display text-display-md mt-2 text-ice"
       >
         Prefere consultar o catálogo completo?
       </h2>
@@ -101,7 +101,7 @@ function CatalogPagination({
         type="button"
         disabled={currentPage <= 1}
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-        className="inline-flex min-h-11 items-center border border-ice/20 px-4 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-ice uppercase transition-colors hover:border-ice/45 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+        className="inline-flex min-h-11 rounded-md items-center border border-ice/20 px-4 text-[0.9375rem] font-semibold text-ice transition-colors hover:border-ice/45 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
       >
         Anterior
       </button>
@@ -112,7 +112,7 @@ function CatalogPagination({
         type="button"
         disabled={currentPage >= pageCount}
         onClick={() => onPageChange(Math.min(pageCount, currentPage + 1))}
-        className="inline-flex min-h-11 items-center border border-ice/20 px-4 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-ice uppercase transition-colors hover:border-ice/45 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+        className="inline-flex min-h-11 rounded-md items-center border border-ice/20 px-4 text-[0.9375rem] font-semibold text-ice transition-colors hover:border-ice/45 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
       >
         Próxima
       </button>
@@ -137,7 +137,7 @@ const ProductList = memo(function ProductList({
           key={product.c}
           className="grid gap-2 border-b border-ice/8 px-4 py-4 last:border-b-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4"
         >
-          <p className="font-body text-[0.8125rem] tracking-[0.04em] text-signal">
+          <p className="font-body text-[0.875rem] tabular-nums text-mute">
             {highlight ? (
               <CodeHighlight code={product.c} query={highlight} />
             ) : (
@@ -341,8 +341,8 @@ export function ProductCatalog({
               aria-selected={selected}
               aria-controls="catalog-search-panel"
               onClick={() => switchMode(tab.id)}
-              className={`min-h-12 flex-1 border px-4 py-3 lg:min-h-[3.625rem] font-body text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none sm:text-sm ${
-                index > 0 ? "-ml-px" : ""
+              className={`min-h-12 flex-1 border px-4 py-3 lg:min-h-[3.625rem] text-base font-semibold transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
+                index > 0 ? "-ml-px rounded-r-md" : "rounded-l-md"
               } ${
                 selected
                   ? "z-10 border-signal bg-signal text-white"
@@ -376,7 +376,7 @@ export function ProductCatalog({
               autoFocus
               aria-describedby="catalog-desc-hint"
             />
-            <span id="catalog-desc-hint" className="mt-2 block text-[0.875rem] text-mute">
+            <span id="catalog-desc-hint" className="mt-2 hidden sm:block text-[0.875rem] text-mute">
               Ex.: parafuso M8, sextavado 10x30, cabo de aço, broca 13 mm
             </span>
           </label>
@@ -395,7 +395,7 @@ export function ProductCatalog({
               spellCheck={false}
               aria-describedby="catalog-code-hint"
             />
-            <span id="catalog-code-hint" className="mt-2 block text-[0.875rem] text-mute">
+            <span id="catalog-code-hint" className="mt-2 hidden sm:block text-[0.875rem] text-mute">
               Ex.: 12345 · aceita código completo ou parcial
             </span>
           </label>
@@ -409,7 +409,7 @@ export function ProductCatalog({
           <button
             type="button"
             onClick={clearCategory}
-            className="inline-flex min-h-11 items-center gap-2 border border-signal/40 bg-signal/10 px-3 font-body text-[0.8125rem] font-medium text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex min-h-11 rounded-md items-center gap-2 border border-signal/40 bg-signal/10 px-3 text-base font-semibold text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             {categoryName}
             <span aria-hidden className="text-mute">
@@ -417,19 +417,6 @@ export function ProductCatalog({
             </span>
             <span className="sr-only">Remover filtro de linha</span>
           </button>
-          {groupName ? (
-            <button
-              type="button"
-              onClick={() => applyGroup("")}
-              className="inline-flex min-h-11 items-center gap-2 border border-signal/40 bg-signal/10 px-3 font-body text-[0.8125rem] text-ice transition-colors hover:border-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none md:hidden"
-            >
-              {groupName}
-              <span aria-hidden className="text-mute">
-                ×
-              </span>
-              <span className="sr-only">Voltar aos tipos de {categoryName}</span>
-            </button>
-          ) : null}
         </div>
       )}
 
@@ -444,7 +431,7 @@ export function ProductCatalog({
       )}
 
       {mode === "description" && (
-        <div className="mt-3 grid gap-3 lg:flex lg:items-start">
+        <div className="mt-3 flex flex-wrap items-start gap-3">
           <CatalogSuggestionCascade
             onSelect={applyShortcut}
             onSelectCategory={applyCategory}
@@ -466,25 +453,18 @@ export function ProductCatalog({
               <p role="status" aria-live="polite">
                 {isSearching
                   ? "Buscando…"
-                  : `${resultCount.toLocaleString("pt-BR")} ${
-                      resultCount === 1 ? "resultado" : "resultados"
-                    }${hasQuery || hasCategory || hasFacets ? " encontrados" : ""}${
+                  : `${resultCount.toLocaleString("pt-BR")} ${resultCount === 1 ? "item" : "itens"}${
                       hasCategory ? ` em ${groupName || categoryName}` : ""
-                    } · ${total.toLocaleString("pt-BR")} itens no cadastro`}
+                    }${
+                      hasQuery || hasCategory || hasFacets
+                        ? `, de ${total.toLocaleString("pt-BR")} no cadastro`
+                        : " no cadastro"
+                    }`}
               </p>
               {!isSearching && <p>Preços e estoque sob consulta no WhatsApp.</p>}
             </>
           )}
         </div>
-
-        {showsList && resultCount > PAGE_SIZE && (
-          <CatalogPagination
-            currentPage={currentPage}
-            pageCount={pageCount}
-            onPageChange={goToPage}
-            className="mt-4 lg:hidden"
-          />
-        )}
 
         <div
           data-catalog-table
@@ -493,7 +473,7 @@ export function ProductCatalog({
           }`}
           aria-busy={isSearching || (status === "loading" && !showsInitial)}
         >
-          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 border-b border-ice/10 bg-steel/40 px-4 py-3 text-kicker text-mute uppercase sm:grid">
+          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 border-b border-ice/10 bg-steel/40 px-4 py-3 text-kicker text-mute sm:grid">
             <span>Código</span>
             <span>Descrição</span>
             <span>Consulta</span>
@@ -507,7 +487,7 @@ export function ProductCatalog({
 
           {status === "ready" && hasQuery && found.length === 0 && (
             <div className="px-4 py-10">
-              <p className="font-display text-display-md text-ice uppercase">
+              <p className="font-display text-display-md text-ice">
                 Nenhum produto encontrado
               </p>
               <p className="mt-3 text-body-md text-mute">
@@ -540,7 +520,7 @@ export function ProductCatalog({
                         <button
                           type="button"
                           onClick={() => applyShortcut(description)}
-                          className="min-h-11 border border-ice/20 px-3 text-left font-body text-[0.8125rem] text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                          className="min-h-11 rounded-md border border-ice/20 px-3 text-left text-base text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
                         >
                           {description}
                         </button>
@@ -562,7 +542,7 @@ export function ProductCatalog({
                 href={whatsappNotFoundUrl(whatsappUrl, activeQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center bg-signal px-4 font-body text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#c4242c] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+                className="mt-6 inline-flex min-h-11 rounded-md items-center bg-signal px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#a81d25] focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
               >
                 Falar com um vendedor
               </a>
