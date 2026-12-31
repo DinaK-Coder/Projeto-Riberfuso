@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "firebase:seed": "tsx scripts/seed-firebase.ts",
+    "catalog:data": "tsx scripts/build-catalog-data.mjs",
     "catalog:pdf": "tsx scripts/build-catalog-pdf.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit"

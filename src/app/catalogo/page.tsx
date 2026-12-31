@@ -5,7 +5,8 @@ import { CatalogDownloadButton } from "@/components/catalog/CatalogDownloadButto
 import { PedirOrcamentoButton } from "@/components/quote/PedirOrcamentoButton";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { parseCatalogSearchInput } from "@/lib/catalog-url";
+import { decodeCatalog, type EncodedCatalog } from "@/lib/catalog-data";
+import initial from "@/lib/catalog-inicial.json";
 import { getSiteContent } from "@/lib/firebase/content";
 import { homeSection } from "@/lib/site";
 
@@ -16,22 +17,14 @@ export const metadata: Metadata = {
     "Consulte o cadastro de produtos da Riberfuso em Poços de Caldas: parafusos, ferramentas, máquinas e ferragens. Busca por código ou descrição.",
 };
 
-type CatalogoSearchParams = {
-  q?: string | string[];
-  mode?: string | string[];
-  categoria?: string | string[];
-};
+const firstPage = decodeCatalog(initial.first as EncodedCatalog);
 
-export default async function CatalogoPage({
-  searchParams,
-}: {
-  searchParams: Promise<CatalogoSearchParams>;
-}) {
-  const [content, params] = await Promise.all([
-    getSiteContent(),
-    searchParams,
-  ]);
-  const initialSearch = parseCatalogSearchInput(params);
+/** Quem chega com uma busca no endereço não vê a lista geral antes do resultado. */
+const hideListScript =
+  'if(/[?&](q|mode|categoria)=/.test(location.search))document.documentElement.setAttribute("data-busca","")';
+
+export default async function CatalogoPage() {
+  const content = await getSiteContent();
 
   return (
     <>
@@ -63,9 +56,11 @@ export default async function CatalogoPage({
         </section>
 
         <section className="section-atmosphere section-atmosphere-flow bg-void px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
+          <script dangerouslySetInnerHTML={{ __html: hideListScript }} />
           <ProductCatalog
             whatsappUrl={content.whatsapp}
-            initialSearch={initialSearch}
+            initialCatalog={firstPage}
+            initialTotal={initial.total}
           />
         </section>
       </main>

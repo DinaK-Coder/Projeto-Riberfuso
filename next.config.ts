@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["gsap", "motion", "firebase"],
   },
   images: {
-    qualities: [72, 75, 80, 85],
+    formats: ["image/avif", "image/webp"],
+    qualities: [60, 72, 75, 80, 85],
     minimumCacheTTL: 60 * 60 * 24 * 7,
     remotePatterns: [
       {
@@ -73,12 +74,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/catalog/products.json",
+        // O endereço leva a versão dos dados (?v=): pode ficar guardado para sempre.
+        source: "/catalog/catalogo.json",
+        has: [{ type: "query", key: "v" }],
         headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, stale-while-revalidate=86400",
-          },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
       {

@@ -32,27 +32,6 @@ export function parseCatalogUrl(searchParams: URLSearchParams): ParsedCatalogUrl
   };
 }
 
-function firstQueryValue(value?: string | string[]): string {
-  if (Array.isArray(value)) return value[0] ?? "";
-  return value ?? "";
-}
-
-/** Parse App Router `searchParams` (string or string[]). */
-export function parseCatalogSearchInput(
-  input: {
-    q?: string | string[];
-    mode?: string | string[];
-    categoria?: string | string[];
-  } = {},
-): ParsedCatalogUrl {
-  const mode = firstQueryValue(input.mode);
-  return {
-    q: firstQueryValue(input.q),
-    mode: mode === "code" ? "code" : "description",
-    categoria: firstQueryValue(input.categoria),
-  };
-}
-
 function catalogUrlMatchesLocation(url: string): boolean {
   const current = new URL(window.location.href);
   const next = new URL(url, window.location.origin);

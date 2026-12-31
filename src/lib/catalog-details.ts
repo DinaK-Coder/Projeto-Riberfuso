@@ -67,19 +67,3 @@ export function facetOptions(
 /** Nome mostrado ao cliente. */
 export const displayName = (product: CatalogProduct, details: DetailsByCode) =>
   (CLEAR_NAMES && details[product.c]?.[0]) || product.n;
-
-let detailsPromise: Promise<DetailsByCode> | null = null;
-
-/** Se este arquivo falhar, o catálogo continua com os nomes do cadastro e sem os filtros. */
-export function loadCatalogDetails(): Promise<DetailsByCode> {
-  detailsPromise ??= fetch("/catalog/details.json?v=2026-12-31")
-    .then((response) => {
-      if (!response.ok) throw new Error("Falha ao carregar os detalhes");
-      return response.json() as Promise<DetailsByCode>;
-    })
-    .catch(() => {
-      detailsPromise = null;
-      return {};
-    });
-  return detailsPromise;
-}
