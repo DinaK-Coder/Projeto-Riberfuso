@@ -47,3 +47,7 @@ Fotos escolhidas em 24/12/2026 para as 15 linhas, recortadas e reduzidas em 31/1
 
 As duas do Pexels já estavam na abertura do site. A origem foi informada por Gabriel, e os links ainda precisam ser localizados.
 [Licença Unsplash](https://unsplash.com/license): uso comercial permitido, sem atribuição obrigatória.
+
+## Capa do catálogo em PDF (página inicial)
+
+`public/catalog/capa.webp` é a capa e a página 3 do próprio `catalogo-riberfuso.pdf`. Se a capa do PDF mudar, refaça a imagem.

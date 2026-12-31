@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   CATALOG_SHORTCUTS,
   buildShortcutCatalogUrl,
 } from "@/lib/catalog-shortcuts";
+import { categories } from "@/lib/categories";
 import { CatalogDownloadButton } from "./CatalogDownloadButton";
 import { LineGrid } from "./LineGrid";
 
@@ -18,9 +20,11 @@ const COMMON_SEARCHES = [
   "Soquetes",
 ];
 
-const searches = CATALOG_SHORTCUTS.filter((item) =>
-  COMMON_SEARCHES.includes(item.description),
+const searches = COMMON_SEARCHES.flatMap(
+  (name) => CATALOG_SHORTCUTS.find((item) => item.description === name) ?? [],
 );
+
+const TOTAL = categories.reduce((sum, line) => sum + line.productCount, 0);
 
 export function Catalog() {
   return (
@@ -42,28 +46,45 @@ export function Catalog() {
 
         <LineGrid />
 
-        <div className="forma-texto mt-10 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          <div>
-            <h3 className="text-lg font-semibold text-ice">
-              Buscas prontas
-            </h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
+        <div className="quick-block">
+          <div className="forma-texto">
+            <h3 className="font-display text-display-md text-ice">Buscas prontas</h3>
+            <p className="mt-2 text-body-md text-mute">
+              Escolha um nome e veja os itens no catálogo.
+            </p>
+            <ul className="quick-list">
               {searches.map((item) => (
                 <li key={item.description}>
-                  <Link
-                    href={buildShortcutCatalogUrl(item)}
-                    className="inline-flex min-h-11 rounded-md items-center border border-ice/20 bg-panel px-4 text-base text-ice transition-colors hover:border-signal hover:text-signal focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
-                  >
-                    {item.description}
+                  <Link href={buildShortcutCatalogUrl(item)} className="line-option">
+                    <span className="line-option-name">{item.description}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <CatalogDownloadButton
-            label="Baixar catálogo em PDF"
-            className="shrink-0 self-start lg:self-end"
-          />
+
+          <div className="pdf-card forma">
+            <Image
+              src="/catalog/capa.webp"
+              alt=""
+              width={312}
+              height={367}
+              unoptimized
+              className="pdf-card-cover"
+            />
+            <div className="pdf-card-copy">
+              <h3 className="font-display text-display-md">Catálogo em PDF</h3>
+              <p className="mt-2 text-body-md">
+                Os {TOTAL.toLocaleString("pt-BR")} itens com código, para
+                consultar sem internet.
+              </p>
+            </div>
+            <CatalogDownloadButton
+              variant="solid"
+              label="Baixar PDF (3 MB)"
+              className="pdf-card-button"
+            />
+          </div>
         </div>
       </div>
     </section>
