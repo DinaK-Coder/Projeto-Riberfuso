@@ -1,4 +1,6 @@
 import { categories } from "@/lib/categories";
+import { PAGE_SIZE, decodeCatalog, type CatalogData, type EncodedCatalog } from "@/lib/catalog-data";
+import initial from "@/lib/catalog-inicial.json";
 import { compareProductsByMeasurement, sortProductsByMeasurement } from "@/lib/catalog-measurements";
 import {
   joinMixedNumbers,
@@ -29,10 +31,10 @@ export type CatalogPayload = {
 
 export type CatalogSearchMode = "code" | "description";
 
-export const PAGE_SIZE = 40;
+export { PAGE_SIZE };
 
-/** Mudar a cada atualização do cadastro: o navegador guarda a lista e o PDF antigos. */
-const CATALOG_VERSION = "2026-12-24";
+/** Muda sozinha quando "npm run catalog:data" encontra dados novos. */
+const CATALOG_VERSION = initial.version;
 export const CATALOG_DOWNLOAD_HREF = `/catalog/catalogo-riberfuso.pdf?v=${CATALOG_VERSION}`;
 export const CATALOG_DOWNLOAD_FILENAME = "catalogo-riberfuso.pdf";
 
@@ -506,25 +508,34 @@ export function searchCatalog(
     : searchByDescription(scoped, trimmed);
 }
 
-let catalogPayloadPromise: Promise<CatalogPayload> | null = null;
+let catalogPromise: Promise<CatalogData> | null = null;
 
-/** Client-side fetch of the catalog JSON, shared across remounts. */
-export function loadCatalogPayload(): Promise<CatalogPayload> {
-  if (!catalogPayloadPromise) {
-    catalogPayloadPromise = fetch(`/catalog/products.json?v=${CATALOG_VERSION}`, {
-      cache: "force-cache",
+/** Baixa o catálogo uma vez por visita. O endereço muda junto com os dados. */
+export function loadCatalog(): Promise<CatalogData> {
+  catalogPromise ??= fetch(`/catalog/catalogo.json?v=${CATALOG_VERSION}`)
+    .then((response) => {
+      if (!response.ok) throw new Error("Falha ao carregar catálogo");
+      return response.json() as Promise<EncodedCatalog>;
     })
-      .then((response) => {
-        if (!response.ok) throw new Error("Falha ao carregar catálogo");
-        return response.json() as Promise<CatalogPayload>;
-      })
-      .catch((error: unknown) => {
-        catalogPayloadPromise = null;
-        throw error;
-      });
-  }
+    .then(decodeCatalog)
+    .catch((error: unknown) => {
+      catalogPromise = null;
+      throw error;
+    });
+  return catalogPromise;
+}
 
-  return catalogPayloadPromise;
+/** Prepara os textos da busca aos poucos, para a primeira tecla não travar. */
+export function warmUpSearch(products: CatalogProduct[]): () => void {
+  let next = 0;
+  let timer = 0;
+  const step = () => {
+    const stop = performance.now() + 8;
+    while (next < products.length && performance.now() < stop) indexText(products[next++].n);
+    if (next < products.length) timer = window.setTimeout(step, 16);
+  };
+  timer = window.setTimeout(step, 200);
+  return () => window.clearTimeout(timer);
 }
 
 export function whatsappConsultUrl(baseUrl: string, product: CatalogProduct) {

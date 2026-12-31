@@ -109,10 +109,9 @@ export function SiteHeaderBar({ site, stores }: SiteHeaderBarProps) {
           <Image
             src={site.logo}
             alt="Riberfuso Vila Nova"
-            width={612}
-            height={321}
+            width={306}
+            height={160}
             priority
-            unoptimized
             className="site-logo h-11 w-auto max-w-[9.5rem] object-contain object-left lg:h-[4.15rem] lg:max-w-[13.5rem] xl:h-[4.35rem] xl:max-w-[15rem]"
           />
         </Link>

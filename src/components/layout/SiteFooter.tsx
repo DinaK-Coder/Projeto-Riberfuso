@@ -19,9 +19,8 @@ export async function SiteFooter() {
             <Image
               src={site.logo}
               alt=""
-              width={612}
-              height={321}
-              unoptimized
+              width={306}
+              height={160}
               className="site-logo h-12 w-auto max-w-[11rem] object-contain object-left opacity-95"
             />
           </Link>

@@ -65,10 +65,21 @@ export function extractMeasurePrefix(description: string): string {
   return description.replace(/(\d\S*)\sX\s+.+$/i, "$1").trim();
 }
 
+const knownOrder = new WeakMap<MeasurableProduct, number>();
+
+/** Guarda a posição de uma lista já ordenada: comparar posições é bem mais rápido que comparar textos. */
+export function rememberOrder(sorted: MeasurableProduct[]): void {
+  sorted.forEach((product, index) => knownOrder.set(product, index));
+}
+
 export function compareProductsByMeasurement(
   a: MeasurableProduct,
   b: MeasurableProduct,
 ): number {
+  const orderA = knownOrder.get(a);
+  const orderB = knownOrder.get(b);
+  if (orderA !== undefined && orderB !== undefined) return orderA - orderB;
+
   const prefixA = extractMeasurePrefix(a.n);
   const prefixB = extractMeasurePrefix(b.n);
   const prefixCmp = prefixA.localeCompare(prefixB, "pt-BR", { numeric: true });
