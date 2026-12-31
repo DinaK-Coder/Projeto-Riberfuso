@@ -10,7 +10,7 @@ export async function Stores() {
       className="section-atmosphere section-divider-top bg-void px-6 py-14 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mx-auto max-w-[90rem]">
-        <div className="max-w-3xl">
+        <div className="forma-texto max-w-3xl">
           <h2
             id="stores-heading"
             className="font-display text-display-lg text-ice"

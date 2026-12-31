@@ -11,7 +11,7 @@ export async function ContactPreview() {
       className="section-atmosphere section-atmosphere-steel section-divider-top bg-steel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
     >
       <div className="mx-auto max-w-[90rem]">
-        <div className="max-w-3xl">
+        <div className="forma-texto max-w-3xl">
           <h2
             id="contact-preview-heading"
             className="font-display text-display-lg text-ice"
@@ -23,7 +23,7 @@ export async function ContactPreview() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="forma mt-10 grid gap-4 sm:grid-cols-2">
           {contactWhatsapps(contact).map((phone) => (
             <article key={phone.href} className="contact-card">
               <p className="text-base text-mute">

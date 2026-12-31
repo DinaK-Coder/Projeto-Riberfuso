@@ -75,7 +75,7 @@ export function OffersBoard({ offers }: { offers: Offer[] }) {
       {offers.map((offer) => {
         const until = formatOfferValidUntil(offer.validUntil);
         return (
-          <li key={offer.id}>
+          <li key={offer.id} className="forma">
             <article className="flex h-full flex-col overflow-hidden rounded-xl border border-ice/10 bg-panel">
               <OfferImage id={offer.id} />
               <div className="flex flex-1 flex-col p-6">

@@ -86,7 +86,7 @@ export function Videos({
       }
     >
       <div className="mx-auto min-w-0 max-w-[90rem] overflow-x-clip">
-        <div className="videos-intro">
+        <div className="videos-intro forma-texto">
           <div className="videos-intro-copy">
             <div className="videos-intro-heading">
               <Heading

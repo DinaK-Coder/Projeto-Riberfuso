@@ -198,7 +198,9 @@ body {
 .section-atmosphere {
   position: relative;
   isolation: isolate;
+  /* clip, e não só hidden: com hidden a seção vira área de rolagem e para a animação ao rolar */
   overflow: hidden;
+  overflow: clip;
 }
 
 .section-atmosphere > * {
@@ -2013,5 +2015,80 @@ body {
 @media (max-width: 639px) {
   .hero-kicker {
     font-size: 0.8125rem;
+  }
+}
+
+/*
+ * A página se forma ao rolar. Só CSS, sem JavaScript: o avanço depende da posição
+ * na tela, e não do tempo, então quem rola rápido já encontra tudo pronto.
+ * Navegador sem suporte, impressão e "reduzir movimento" mostram a página pronta.
+ * Ficam de fora a abertura, os cabeçalhos, o catálogo e a página de contato.
+ */
+@supports (animation-timeline: view()) and (animation-range: entry 0px entry 100px) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .forma,
+    .line-tile,
+    .partner-feature,
+    .store-directory .store-card,
+    .about-photo,
+    .video-featured,
+    .videos-side {
+      --forma-x: 0px;
+      --forma-y: 44px;
+      --forma-escala: 1;
+      animation: forma linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 170px;
+    }
+
+    .forma-texto {
+      animation: forma-texto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 110px;
+    }
+
+    /* As fotos chegam de lados e em tempos diferentes, até fechar a grade */
+    .line-tile {
+      --forma-y: 56px;
+      --forma-escala: 0.88;
+    }
+
+    .line-cell:nth-child(3n + 1) .line-tile {
+      --forma-x: -16px;
+    }
+
+    .line-cell:nth-child(3n + 2) .line-tile {
+      animation-range: entry 25px entry 200px;
+    }
+
+    .line-cell:nth-child(3n) .line-tile {
+      --forma-x: 16px;
+      animation-range: entry 50px entry 230px;
+    }
+
+    .partner-feature,
+    .store-directory .store-card:nth-child(odd),
+    .about-photo:nth-child(odd) {
+      --forma-x: -32px;
+    }
+
+    .store-directory .store-card:nth-child(even),
+    .about-photo:nth-child(even) {
+      --forma-x: 32px;
+    }
+  }
+}
+
+@keyframes forma {
+  from {
+    opacity: 0;
+    transform: translate(var(--forma-x), var(--forma-y)) scale(var(--forma-escala));
+  }
+}
+
+@keyframes forma-texto {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }

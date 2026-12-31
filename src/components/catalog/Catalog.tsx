@@ -32,17 +32,17 @@ export function Catalog() {
       <div className="mx-auto max-w-[90rem]">
         <h2
           id="catalog-heading"
-          className="font-display text-display-lg text-ice"
+          className="forma-texto font-display text-display-lg text-ice"
         >
           Linhas de produtos
         </h2>
-        <p className="mt-3 mb-8 max-w-2xl text-body-md text-mute sm:text-body-lg lg:mb-10">
+        <p className="forma-texto mt-3 mb-8 max-w-2xl text-body-md text-mute sm:text-body-lg lg:mb-10">
           Escolha uma linha para ver os itens, os códigos e pedir o orçamento.
         </p>
 
         <LineGrid />
 
-        <div className="mt-10 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <div className="forma-texto mt-10 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div>
             <h3 className="text-lg font-semibold text-ice">
               Buscas prontas

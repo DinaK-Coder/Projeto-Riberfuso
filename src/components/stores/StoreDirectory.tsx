@@ -32,7 +32,7 @@ export function StoreDirectory({ stores }: { stores: Store[] }) {
   };
 
   return (
-    <div>
+    <div className="store-directory">
       <div className="mb-6 flex flex-col sm:flex-row">
         <button
           type="button"
