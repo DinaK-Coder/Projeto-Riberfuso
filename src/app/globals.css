@@ -764,6 +764,20 @@ html[data-theme="dark"] [data-catalog-board] aside {
   color: var(--mute) !important;
 }
 
+html[data-theme="light"] [data-catalog-board] select {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] [data-catalog-board] select {
+  background-color: #243352;
+}
+
+/* Item que já está na lista de orçamento. */
+html[data-theme] [data-catalog-table] button[aria-pressed="true"] {
+  background-color: var(--signal);
+  border-color: var(--signal);
+}
+
 .text-ice {
   color: var(--ice) !important;
 }

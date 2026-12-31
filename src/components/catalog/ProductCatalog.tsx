@@ -15,7 +15,18 @@ import {
   type CatalogSearchMode,
 } from "@/lib/catalog";
 import { prefersReducedMotion } from "@/lib/prefers-motion";
+import {
+  CLEAR_NAMES,
+  NO_FACETS,
+  displayName,
+  facetOptions,
+  filterByFacets,
+  loadCatalogDetails,
+  type DetailsByCode,
+} from "@/lib/catalog-details";
+import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
 import { CatalogDownloadButton } from "./CatalogDownloadButton";
+import { CatalogFilters } from "./CatalogFilters";
 import { CatalogWhatsAppConsult } from "./CatalogWhatsAppConsult";
 
 function CodeHighlight({ code, query }: { code: string; query: string }) {
@@ -120,6 +131,8 @@ export function ProductCatalog({
   const [total, setTotal] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [page, setPage] = useState(1);
+  const [details, setDetails] = useState<DetailsByCode>({});
+  const [facets, setFacets] = useState(NO_FACETS);
   const catalogTopRef = useRef<HTMLDivElement>(null);
   const scrollAfterPageChange = useRef(false);
 
@@ -134,6 +147,10 @@ export function ProductCatalog({
   useEffect(() => {
     let cancelled = false;
     setStatus("loading");
+
+    loadCatalogDetails().then((loaded) => {
+      if (!cancelled) setDetails(loaded);
+    });
 
     loadCatalogPayload()
       .then((payload) => {
@@ -153,7 +170,7 @@ export function ProductCatalog({
 
   useEffect(() => {
     setPage(1);
-  }, [activeQuery, mode, categoryId]);
+  }, [activeQuery, mode, categoryId, facets]);
 
   useEffect(() => {
     if (!scrollAfterPageChange.current) return;
@@ -165,7 +182,7 @@ export function ProductCatalog({
     });
   }, [page]);
 
-  const results = useMemo(
+  const found = useMemo(
     () =>
       searchCatalog(products, activeQuery, mode, {
         categoryId: categoryId || undefined,
@@ -173,12 +190,16 @@ export function ProductCatalog({
     [products, activeQuery, mode, categoryId],
   );
 
+  const results = useMemo(() => filterByFacets(found, details, facets), [found, details, facets]);
+  const options = useMemo(() => facetOptions(found, details, facets), [found, details, facets]);
+  const hasFacets = Object.values(facets).some(Boolean);
+
   const help = useMemo(
     () =>
-      status === "ready" && mode === "description" && activeQuery && results.length === 0
+      status === "ready" && mode === "description" && activeQuery && found.length === 0
         ? suggestSearches(products, activeQuery)
         : null,
-    [status, mode, activeQuery, results.length, products],
+    [status, mode, activeQuery, found.length, products],
   );
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
@@ -193,6 +214,7 @@ export function ProductCatalog({
     setMode(next);
     setQuery("");
     setCategoryId("");
+    setFacets(NO_FACETS);
   };
 
   const clearCategory = () => {
@@ -203,11 +225,13 @@ export function ProductCatalog({
     setMode("description");
     setQuery("");
     setCategoryId(id);
+    setFacets(NO_FACETS);
   };
 
   const applyShortcut = (description: string) => {
     setMode("description");
     setCategoryId("");
+    setFacets(NO_FACETS);
     setQuery(description);
   };
 
@@ -273,7 +297,7 @@ export function ProductCatalog({
               aria-describedby="catalog-desc-hint"
             />
             <span id="catalog-desc-hint" className="mt-2 block text-[0.875rem] text-mute">
-              Ex.: parafuso sextavado 10, cabo de aço, broca madeira
+              Ex.: parafuso M8, sextavado 10x30, cabo de aço, broca 13 mm
             </span>
           </label>
         ) : (
@@ -324,6 +348,10 @@ export function ProductCatalog({
         />
       )}
 
+      {mode === "description" && Object.keys(details).length > 0 && (
+        <CatalogFilters options={options} selected={facets} onChange={setFacets} />
+      )}
+
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem] text-mute">
         {status === "loading" && <p role="status">Carregando catálogo…</p>}
         {status === "error" && (
@@ -338,7 +366,7 @@ export function ProductCatalog({
                 ? "Buscando…"
                 : `${results.length.toLocaleString("pt-BR")} ${
                     results.length === 1 ? "resultado" : "resultados"
-                  }${hasQuery || hasCategory ? " encontrados" : ""}${
+                  }${hasQuery || hasCategory || hasFacets ? " encontrados" : ""}${
                     hasCategory ? ` em ${categoryName}` : ""
                   } · ${total.toLocaleString("pt-BR")} itens no cadastro`}
             </p>
@@ -373,7 +401,7 @@ export function ProductCatalog({
           </p>
         )}
 
-        {status === "ready" && hasQuery && pageItems.length === 0 && (
+        {status === "ready" && hasQuery && found.length === 0 && (
           <div className="px-4 py-10">
             <p className="font-display text-display-md text-ice uppercase">
               Nenhum produto encontrado
@@ -437,6 +465,13 @@ export function ProductCatalog({
           </div>
         )}
 
+        {status === "ready" && found.length > 0 && results.length === 0 && (
+          <p className="px-4 py-10 text-body-md text-mute">
+            Nenhum item com esses filtros. Limpe os filtros para ver{" "}
+            {found.length.toLocaleString("pt-BR")} {found.length === 1 ? "resultado" : "resultados"}.
+          </p>
+        )}
+
         {status === "ready" && pageItems.length > 0 && (
           <ul>
             {pageItems.map((product) => (
@@ -451,8 +486,16 @@ export function ProductCatalog({
                     product.c
                   )}
                 </p>
-                <p className="min-w-0 break-words text-body-md text-ice">{product.n}</p>
-                <CatalogWhatsAppConsult product={product} />
+                <div className="min-w-0 break-words">
+                  <p className="text-body-md text-ice">{displayName(product, details)}</p>
+                  {CLEAR_NAMES && details[product.c] ? (
+                    <p className="mt-0.5 text-[0.8125rem] text-mute">No cadastro: {product.n}</p>
+                  ) : null}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <AddToQuoteButton code={product.c} name={displayName(product, details)} />
+                  <CatalogWhatsAppConsult product={product} />
+                </div>
               </li>
             ))}
           </ul>

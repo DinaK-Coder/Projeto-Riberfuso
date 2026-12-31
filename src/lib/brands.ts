@@ -302,7 +302,7 @@ export const secondaryBrands = brands.filter((brand) => !brand.featured);
  */
 const NOT_IN_CATALOG = new Set([
   "vonder", "fertak", "stels", "rocast", "vip-industrial",
-  "graff", "elite", "noll", "orbi-quimica",
+  "graff", "elite", "noll", "orbi-quimica", "gross",
 ]);
 
 export function brandHasCatalogItems(brand: Brand): boolean {

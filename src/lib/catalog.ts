@@ -1,6 +1,13 @@
 import { categories } from "@/lib/categories";
 import { compareProductsByMeasurement, sortProductsByMeasurement } from "@/lib/catalog-measurements";
 import {
+  joinMixedNumbers,
+  measurePieces,
+  parseMeasureQuery,
+  scoreMeasures,
+  type MeasureQuery,
+} from "@/lib/catalog-numbers";
+import {
   CATALOG_SUGGESTIONS,
   POPULAR_SUGGESTIONS,
   resolveDescriptionSearch,
@@ -51,7 +58,7 @@ export function tokenizeSearch(value: string): string[] {
     .filter((word) => word.length > 0);
 }
 
-type IndexedText = { text: string; tokens: string[] };
+type IndexedText = { text: string; tokens: string[]; pieces: string[] };
 const indexedTexts = new Map<string, IndexedText>();
 
 /** As descrições não mudam: normaliza uma vez e reaproveita a cada tecla. */
@@ -62,6 +69,7 @@ function indexText(value: string): IndexedText {
     entry = {
       text,
       tokens: text.replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/).filter(Boolean),
+      pieces: measurePieces(text),
     };
     indexedTexts.set(value, entry);
   }
@@ -136,7 +144,7 @@ function padCode(digits: string): string {
 type ScoredProduct = { product: CatalogProduct; score: number };
 
 /**
- * Code-only search: exact match first, then partial / similar digit sequences.
+ * Code-only search: exact match first, then codes that contain the typed digits.
  */
 export function searchByCode(
   products: CatalogProduct[],
@@ -163,11 +171,6 @@ export function searchByCode(
         score = 650 - (code.length - digits.length);
       } else if (code.includes(digits)) {
         score = 500 - (code.length - digits.length);
-      } else if (digits.length >= 3) {
-        const tail = code.replace(/^0+/, "");
-        if (tail.includes(digits) || digits.includes(tail)) {
-          score = 300;
-        }
       }
     }
 
@@ -180,13 +183,33 @@ export function searchByCode(
     if (score > 0) scored.push({ product, score });
   }
 
+  return byScore(scored);
+}
+
+function byScore(scored: ScoredProduct[]): CatalogProduct[] {
   return scored
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        compareProductsByMeasurement(a.product, b.product),
-    )
+    .sort((a, b) => b.score - a.score || compareProductsByMeasurement(a.product, b.product))
     .map((item) => item.product);
+}
+
+/** Todas as palavras e todas as medidas precisam estar na descrição. */
+function searchByMeasure(
+  products: CatalogProduct[],
+  query: MeasureQuery,
+  options: { lastIsPartial: boolean; excludePattern?: RegExp },
+): CatalogProduct[] {
+  const words = query.words.filter((word) => !isStopWord(word));
+  const forms = words.map((word) => expandSearchWord(word));
+  const scored: ScoredProduct[] = [];
+
+  for (const product of products) {
+    if (options.excludePattern?.test(product.n)) continue;
+    if (!words.every((word, index) => descriptionMatchesWord(product.n, word, forms[index]))) continue;
+    const measure = scoreMeasures(indexText(product.n).pieces, query, options);
+    if (measure === null) continue;
+    scored.push({ product, score: measure + (words.length > 0 ? scoreDescriptionMatch(product.n, words) : 0) });
+  }
+  return byScore(scored);
 }
 
 /**
@@ -204,7 +227,19 @@ export function searchByDescription(
     );
   }
 
-  const typedWords = tokenizeSearch(expandPhrases(terms));
+  const plain = normalizeSearch(expandPhrases(terms));
+  // Busca com medida: exata primeiro; se não houver, aceita o número pela metade ("10 x 3").
+  for (const text of new Set([joinMixedNumbers(plain), plain])) {
+    const measured = searchAnyOf?.length ? null : parseMeasureQuery(tokenizeSearch(text));
+    if (!measured) break;
+    for (const lastIsPartial of measured.metric ? [false] : [false, true]) {
+      const found = searchByMeasure(products, measured, { lastIsPartial, excludePattern });
+      if (found.length > 0) return found;
+    }
+  }
+  if (!searchAnyOf?.length && /\d/.test(plain)) return [];
+
+  const typedWords = tokenizeSearch(plain);
   const meaningful = typedWords.filter((word) => !isStopWord(word));
   const words = meaningful.length > 0 ? meaningful : typedWords;
   if (words.length === 0 && !searchAnyOf?.length) return [];
@@ -247,13 +282,7 @@ export function searchByDescription(
     scored.push({ product, score });
   }
 
-  return scored
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        compareProductsByMeasurement(a.product, b.product),
-    )
-    .map((item) => item.product);
+  return byScore(scored);
 }
 
 function editDistance(a: string, b: string): number {
@@ -397,6 +426,7 @@ export function suggestSearches(products: CatalogProduct[], query: string): Sear
       const common = similarWords(vocabulary, word, { limit: 1, minUses: 500 });
       if (common.length > 0) return common;
     }
+    if (/\d/.test(word)) return searchByDescription(products, word).length > 0 ? [word] : [];
     const forms = expandSearchWord(word);
     if (products.some((product) => descriptionMatchesWord(product.n, word, forms))) return [word];
     return readable ? similarWords(vocabulary, word) : [];
