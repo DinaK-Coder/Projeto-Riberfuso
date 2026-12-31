@@ -3,7 +3,6 @@ import { getYoutubeVideos } from "@/lib/youtube-feed";
 import { youtubeChannel, type YoutubeVideo } from "@/lib/youtube";
 import { FeaturedVideo } from "./FeaturedVideo";
 import { VideoCard } from "./VideoCard";
-import { VideosMotion } from "./VideosMotion";
 
 function pickFeatured(videos: YoutubeVideo[]) {
   return videos.find((video) => !video.isShort) ?? videos[0] ?? null;
@@ -51,16 +50,14 @@ async function VideosContent() {
   }
 
   return (
-    <VideosMotion>
-      <div className="videos-stage">
-        <FeaturedVideo video={featured} />
-        <div className="videos-side" aria-label="Vídeos recentes">
-          {rest.map((video) => (
-            <VideoCard key={video.id} video={video} />
-          ))}
-        </div>
+    <div className="videos-stage">
+      <FeaturedVideo video={featured} />
+      <div className="videos-side" aria-label="Vídeos recentes">
+        {rest.map((video) => (
+          <VideoCard key={video.id} video={video} />
+        ))}
       </div>
-    </VideosMotion>
+    </div>
   );
 }
 

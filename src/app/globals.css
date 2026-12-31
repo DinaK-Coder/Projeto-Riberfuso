@@ -1233,12 +1233,24 @@ html[data-theme] [data-catalog-table] button[aria-pressed="true"] {
   animation: brand-strip 42s linear infinite;
 }
 
+.brand-info-in {
+  animation: brand-info-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes brand-info-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 .brand-strip-track--reverse {
   animation-direction: reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-strip-track {
+  .brand-strip-track,
+  .brand-info-in {
     animation: none;
   }
 }

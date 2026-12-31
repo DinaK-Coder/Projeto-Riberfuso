@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useRef } from "react";
 import type { Brand } from "@/lib/brands";
 import { brandAlt } from "@/lib/brands";
 import { BrandLogo } from "./BrandLogo";
@@ -33,48 +32,26 @@ export function BrandPlate({
 }: BrandPlateProps) {
   const mediaRef = useRef<HTMLSpanElement>(null);
   const sheenRef = useRef<HTMLSpanElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const pointerFocusRef = useRef(false);
 
-  const resetMedia = useCallback(() => {
-    const media = mediaRef.current;
-    if (!media) return;
-    gsap.set(media, { x: 0, y: 0, scale: 1, opacity: 1, transformOrigin: "50% 50%" });
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      timelineRef.current?.kill();
-      timelineRef.current = null;
-      resetMedia();
-    };
-  }, [resetMedia]);
-
   const playPulse = () => {
-    const media = mediaRef.current;
-    const sheen = sheenRef.current;
-    if (!media || reducedMotion) return;
-
-    timelineRef.current?.kill();
-    resetMedia();
-
-    timelineRef.current = gsap.timeline({
-      onComplete: () => {
-        resetMedia();
-        if (sheen) gsap.set(sheen, { xPercent: -120, opacity: 0 });
-        timelineRef.current = null;
-      },
-    });
-
-    if (sheen) {
-      gsap.set(sheen, { xPercent: -120, opacity: 0.5 });
-      timelineRef.current.to(sheen, { xPercent: 120, duration: 0.5, ease: "power2.inOut" }, 0);
-    }
-
-    timelineRef.current
-      .fromTo(media, { scale: 1 }, { scale: 0.95, duration: 0.12, ease: "power2.in" }, 0)
-      .to(media, { scale: 1.04, duration: 0.2, ease: "power2.out" })
-      .to(media, { scale: 1, duration: 0.24, ease: "power3.out" });
+    if (reducedMotion) return;
+    mediaRef.current?.animate(
+      [
+        { transform: "scale(1)", easing: "ease-in" },
+        { transform: "scale(0.95)", offset: 0.21, easing: "ease-out" },
+        { transform: "scale(1.04)", offset: 0.57, easing: "ease-out" },
+        { transform: "scale(1)" },
+      ],
+      { duration: 560 },
+    );
+    sheenRef.current?.animate(
+      [
+        { transform: "translateX(-120%)", opacity: 0.5 },
+        { transform: "translateX(120%)", opacity: 0.5 },
+      ],
+      { duration: 500, easing: "ease-in-out" },
+    );
   };
 
   return (
@@ -107,11 +84,7 @@ export function BrandPlate({
       onBlur={() => onLeave(brand.id)}
       onClick={() => {
         onToggle(brand.id);
-        try {
-          playPulse();
-        } catch {
-          resetMedia();
-        }
+        playPulse();
       }}
       className={`relative flex cursor-pointer items-center justify-center overflow-hidden border border-black/15 bg-[#e7eaf1] text-[#1A1C20] transition-[opacity,border-color,box-shadow] duration-300 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-steel focus-visible:outline-none ${
         compact ? "h-[6.5rem] w-full shrink-0" : "aspect-[5/3] w-full min-w-0"

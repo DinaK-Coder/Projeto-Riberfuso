@@ -1,15 +1,11 @@
-"use client";
-
-import { motion } from "motion/react";
 import type { Brand } from "@/lib/brands";
 import { BrandLogo } from "./BrandLogo";
 
 type BoschFeatureProps = {
   brand: Brand;
-  reducedMotion: boolean;
 };
 
-export function BoschFeature({ brand, reducedMotion }: BoschFeatureProps) {
+export function BoschFeature({ brand }: BoschFeatureProps) {
   const title = brand.title ?? brand.name;
 
   return (
@@ -32,15 +28,9 @@ export function BoschFeature({ brand, reducedMotion }: BoschFeatureProps) {
           <p className="mt-3 inline-flex w-fit border border-ice/15 px-3 py-1 font-body text-kicker text-mute uppercase">
             {brand.classification}
           </p>
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-3xl text-body-md text-mute sm:text-body-lg"
-          >
+          <p className="mt-5 max-w-3xl text-body-md text-mute sm:text-body-lg">
             {brand.description}
-          </motion.p>
+          </p>
           {brand.highlight ? (
             <p className="font-display mt-5 max-w-3xl text-lg leading-snug font-bold text-ice sm:text-xl">
               {brand.highlight}

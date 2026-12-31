@@ -15,7 +15,7 @@ export function VideoCard({ video }: VideoCardProps) {
       target="_blank"
       rel="noopener noreferrer"
       className={`video-card${video.isShort ? " is-short" : ""}`}
-      data-videos-rise
+     
       aria-label={`Reproduzir: ${video.title}${video.isShort ? ", Short" : ""}${date ? `. Publicado em ${date}` : ""}`}
     >
       <span className="video-card-media">
