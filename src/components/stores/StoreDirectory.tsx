@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { nearestStoreId, type Store, type StoreType } from "@/lib/stores";
-import { StoreCard } from "./StoreCard";
+import { StoreRow } from "./StoreRow";
 
 export function StoreDirectory({ stores }: { stores: Store[] }) {
   const [nearestId, setNearestId] = useState<StoreType | null>(null);
@@ -53,13 +53,12 @@ export function StoreDirectory({ stores }: { stores: Store[] }) {
         </p>
       ) : null}
 
-      <div className="store-grid">
+      <div className="store-rows">
         {stores.map((store) => (
-          <StoreCard
+          <StoreRow
             key={store.id}
             store={store}
             nearest={nearestId === store.id}
-            showMap={false}
           />
         ))}
       </div>

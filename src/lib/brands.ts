@@ -243,7 +243,7 @@ export const brands: Brand[] = [
   {
     id: "tekbond",
     name: "Tekbond",
-    logoSrc: "/brands/tekbond.webp",
+    logoSrc: "/brands/prontos/tekbond.webp",
     assetReady: true,
     classification: "Uso doméstico, profissional e industrial",
     description:

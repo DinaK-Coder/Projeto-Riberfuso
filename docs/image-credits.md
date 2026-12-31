@@ -2,7 +2,7 @@
 
 Licenças consultadas em **30 de agosto de 2026**.
 
-Nenhuma imagem é carregada dos servidores dos bancos no runtime. Os arquivos finais estão em `public/hero/` e `public/linhas/`.
+Nenhuma imagem é carregada dos servidores dos bancos no runtime. Os arquivos finais estão em `public/inicio/` e `public/linhas/`.
 
 ## Licença Pexels
 
@@ -11,13 +11,19 @@ Nenhuma imagem é carregada dos servidores dos bancos no runtime. Os arquivos fi
 - Atribuição não obrigatória
 - Não sugerir endosso de pessoas ou marcas visíveis na foto
 
-## Abertura (foto única)
+## Página inicial
+
+Fotos em `public/inicio/`, recortadas e com cor e luz ajustadas pelo projeto.
 
 | Foto | Arquivo | Origem e autor |
 | --- | --- | --- |
-| Parafusos sextavados | `public/hero/abertura-parafusos.webp` | Pexels, link e autor a localizar. Origem informada por Gabriel, que já a havia escolhido para a abertura do `visual-novo` |
+| Parafusos sextavados (abertura) | `abertura-clara.webp` e `abertura-celular-clara.webp` | Pexels, link e autor a localizar. Origem informada por Gabriel, que já a havia escolhido para a abertura do `visual-novo` |
+| Esmerilhadeira (marcas) | `esmerilhadeira-clara.webp` | [Unsplash _CTuXrrfdpE](https://unsplash.com/photos/a-person-using-a-grinder-on-a-piece-of-wood-_CTuXrrfdpE), Chris Kursikowski |
+| Soquetes (contato) | `soquetes.webp` | [Pexels 6196893](https://www.pexels.com/photo/6196893/), Terrance Barksdale |
 
-Ilustrativa: não mostra a loja nem um item específico.
+`metal.webp` é uma textura de linhas gerada por cálculo no projeto. Não é foto nem imagem de IA.
+
+Ilustrativas: não mostram a loja, a equipe nem um item específico.
 
 A abertura anterior, com quatro fotos, saiu do site em 31/12/2026. As fotos e os créditos continuam no histórico, no commit `f901b62`.
 

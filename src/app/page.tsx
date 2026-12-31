@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { ContactPreview } from "@/components/contact/ContactPreview";
 import { Hero } from "@/components/hero/Hero";
-import { CredibilityStrip } from "@/components/home/CredibilityStrip";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Stores } from "@/components/stores/Stores";
+import "@/components/home/home.css";
 import { getSiteContent } from "@/lib/firebase/content";
 
 const Catalog = dynamic(() =>
@@ -25,9 +25,8 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="inicio">
         <Hero site={site} />
-        <CredibilityStrip />
         <Catalog />
         <Partners />
         <Stores />

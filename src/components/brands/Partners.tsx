@@ -1,35 +1,43 @@
 "use client";
 
+import Image from "next/image";
 import { featuredBrand, secondaryBrands } from "@/lib/brands";
 import { useReducedMotionPreference } from "@/lib/use-reduced-motion";
-import { BoschFeature } from "./BoschFeature";
 import { BrandStrip } from "./BrandStrip";
 
 export function Partners() {
   const reduced = useReducedMotionPreference();
 
   return (
-    <section
-      id="marcas"
-      aria-labelledby="partners-heading"
-      className="section-atmosphere border-t border-ice/12 bg-panel px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
-    >
-      <div className="mx-auto max-w-[90rem]">
-        <div className="forma-texto mb-10 max-w-3xl lg:mb-12">
-          <h2
-            id="partners-heading"
-            className="font-display text-display-lg text-ice"
-          >
+    <section id="marcas" aria-labelledby="partners-heading" className="home-brands">
+      <div className="home-bosch section-invert">
+        <div className="home-bosch-photo" aria-hidden>
+          <Image
+            src="/inicio/esmerilhadeira-clara.webp"
+            alt=""
+            fill
+            quality={60}
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="home-inner home-bosch-copy">
+          <h2 id="partners-heading" className="font-display text-display-lg text-ice">
             Grandes marcas
           </h2>
-        </div>
-
-        <BoschFeature brand={featuredBrand} />
-
-        <div className="mt-12 lg:mt-14">
-          <BrandStrip brands={secondaryBrands} reducedMotion={reduced} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={featuredBrand.logoSrc}
+            alt={featuredBrand.name}
+            loading="lazy"
+            className="home-bosch-logo"
+          />
+          <p className="max-w-xl text-body-md text-mute sm:text-body-lg">
+            {featuredBrand.description}
+          </p>
         </div>
       </div>
+      <BrandStrip brands={secondaryBrands} reducedMotion={reduced} />
     </section>
   );
 }

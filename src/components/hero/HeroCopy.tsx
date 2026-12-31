@@ -40,7 +40,7 @@ export function HeroCopy({ site }: { site: SiteContent }) {
           <PedirOrcamentoButton />
           <Link
             href="/catalogo"
-            className={`${buttonBase} border border-ice/40 bg-panel text-ice hover:border-signal hover:text-signal`}
+            className={`${buttonBase} hero-btn-plain border border-ice/40 text-ice hover:border-signal hover:text-signal`}
             data-hero-cta
           >
             Ver catálogo

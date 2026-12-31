@@ -23,7 +23,7 @@ function Chevron({ direction }: { direction: "prev" | "next" }) {
   );
 }
 
-const PLATE_STEP_PX = 13.5 * 16 + 12;
+const PLATE_STEP_PX = 12 * 16 + 12;
 
 function plateIdFromPoint(clientX: number, clientY: number): string | null {
   const stack = document.elementsFromPoint(clientX, clientY);
@@ -70,7 +70,7 @@ function StripRow({
         }}
       >
         {loop.map((brand, index) => (
-          <div key={`${brand.id}-${index}`} className="w-[13.5rem] shrink-0">
+          <div key={`${brand.id}-${index}`} className="w-[12rem] shrink-0">
             <BrandPlate
               brand={brand}
               compact
@@ -277,7 +277,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   const plates = (
     <>
       {brands.map((brand) => (
-        <div key={brand.id} className="w-[13.5rem] shrink-0">
+        <div key={brand.id} className="w-[12rem] shrink-0">
           <BrandPlate
             brand={brand}
             compact
@@ -295,8 +295,8 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
   );
 
   return (
-    <div>
-      <div className="mb-5 flex items-center justify-between gap-3">
+    <div className="home-logos">
+      <div className="home-inner mb-5 flex items-center justify-between gap-3">
         <p className="font-body text-kicker text-mute">Também no balcão</p>
         <div className="flex items-center gap-2">
           <button
@@ -304,7 +304,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Marcas anteriores"
             disabled={reducedMotion && !canPrev}
             onClick={() => onStep(-1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 bg-panel text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="prev" />
           </button>
@@ -313,7 +313,7 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
             aria-label="Próximas marcas"
             disabled={reducedMotion && !canNext}
             onClick={() => onStep(1)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 bg-panel text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-ice/25 text-ice transition-colors hover:border-signal/60 hover:bg-signal hover:text-white disabled:cursor-not-allowed disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none"
           >
             <Chevron direction="next" />
           </button>
@@ -362,8 +362,6 @@ export function BrandStrip({ brands, reducedMotion }: BrandStripProps) {
               onToggle={onToggle}
             />
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-panel to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-panel to-transparent sm:w-16" />
         </div>
       )}
       <BrandInfoPanel active={active} />
@@ -375,7 +373,7 @@ function BrandInfoPanel({ active }: { active: Brand | null }) {
   return (
     <div
       id="brand-info-panel"
-      className="mt-6 min-h-[5.5rem]"
+      className="home-inner mt-5 min-h-[5.5rem]"
       aria-live="polite"
       aria-atomic="true"
     >
