@@ -15,7 +15,9 @@ export function LineOptions({ line }: { line: Category }) {
         prefetch={false}
         className="line-options-all"
       >
-        Ver todos os {line.productCount.toLocaleString("pt-BR")} itens
+        <span className="line-option-name">
+          Ver todos os {line.productCount.toLocaleString("pt-BR")} itens
+        </span>
       </Link>
       <ul className="line-options-list">
         {groupsOf(line.id).map((group) => (
@@ -25,7 +27,7 @@ export function LineOptions({ line }: { line: Category }) {
               prefetch={false}
               className="line-option"
             >
-              {group.label}
+              <span className="line-option-name">{group.label}</span>
               <span className="line-option-count">{group.count.toLocaleString("pt-BR")}</span>
             </Link>
           </li>
