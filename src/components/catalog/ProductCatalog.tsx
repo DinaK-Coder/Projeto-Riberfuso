@@ -27,7 +27,7 @@ import {
   type DetailsByCode,
 } from "@/lib/catalog-details";
 import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
-import { CatalogDownloadButton } from "./CatalogDownloadButton";
+import { CatalogPdf } from "./CatalogPdf";
 import { CatalogGroups } from "./CatalogGroups";
 import { CatalogFilters } from "./CatalogFilters";
 import { CatalogWhatsAppConsult } from "./CatalogWhatsAppConsult";
@@ -46,33 +46,9 @@ function CodeHighlight({ code, query }: { code: string; query: string }) {
   return (
     <>
       {code.slice(0, idx)}
-      <mark className="bg-signal/25 text-signal">{code.slice(idx, idx + digits.length)}</mark>
+      <mark className="bg-signal/25 text-ice">{code.slice(idx, idx + digits.length)}</mark>
       {code.slice(idx + digits.length)}
     </>
-  );
-}
-
-function CatalogDownloadSection() {
-  return (
-    <aside
-      className="mt-14 border border-ice/10 bg-steel/25 p-6 sm:p-8"
-      aria-labelledby="catalog-download-heading"
-    >
-      <p className="font-body text-kicker text-signal">Catálogo completo</p>
-      <h2
-        id="catalog-download-heading"
-        className="font-display text-display-md mt-2 text-ice"
-      >
-        Prefere consultar o catálogo completo?
-      </h2>
-      <p className="mt-3 max-w-2xl text-body-md text-mute">
-        Baixe o catálogo em PDF da Riberfuso e consulte a lista completa de produtos
-        com calma, no formato tradicional.
-      </p>
-      <div className="mt-6">
-        <CatalogDownloadButton />
-      </div>
-    </aside>
   );
 }
 
@@ -135,7 +111,7 @@ const ProductList = memo(function ProductList({
       {items.map((product) => (
         <li
           key={product.c}
-          className="grid gap-2 border-b border-ice/8 px-4 py-4 last:border-b-0 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4"
+          className="grid gap-2 py-4 md:px-4 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:items-center md:gap-4"
         >
           <p className="font-body text-[0.875rem] tabular-nums text-mute">
             {highlight ? (
@@ -468,12 +444,12 @@ export function ProductCatalog({
 
         <div
           data-catalog-table
-          className={`mt-4 overflow-hidden border border-ice/10 ${
+          className={`mt-4 ${
             status === "loading" && pageItems.length === 0 ? "min-h-screen" : ""
           }`}
           aria-busy={isSearching || (status === "loading" && !showsInitial)}
         >
-          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 border-b border-ice/10 bg-steel/40 px-4 py-3 text-kicker text-mute sm:grid">
+          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 px-4 py-3 text-kicker text-mute md:grid">
             <span>Código</span>
             <span>Descrição</span>
             <span>Consulta</span>
@@ -575,7 +551,7 @@ export function ProductCatalog({
         )}
       </div>
 
-      <CatalogDownloadSection />
+      <CatalogPdf total={total} className="mt-14 max-w-[40rem]" />
     </div>
   );
 }

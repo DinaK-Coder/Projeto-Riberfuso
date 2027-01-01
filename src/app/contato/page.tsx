@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@/components/home/home.css";
+import "@/components/layout/steel.css";
 import { ContactPageContent } from "@/components/contact/ContactPageContent";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";

@@ -42,7 +42,7 @@ export function CatalogWhatsAppConsult({ product }: CatalogWhatsAppConsultProps)
   if (!channels.length) return null;
 
   return (
-    <div ref={wrapRef} className="relative sm:justify-self-end">
+    <div ref={wrapRef} className="relative md:justify-self-end">
       <button
         type="button"
         aria-haspopup="menu"
@@ -59,7 +59,7 @@ export function CatalogWhatsAppConsult({ product }: CatalogWhatsAppConsultProps)
           id={menuId}
           role="menu"
           aria-label="Escolha a loja"
-          className="absolute left-0 z-20 mt-1 w-[min(18rem,calc(100vw-3rem))] rounded-md border border-ice/15 bg-panel p-1 shadow-[0_18px_44px_rgba(0,0,0,0.55)] sm:left-auto sm:right-0"
+          className="absolute -left-32 z-20 mt-1 w-[min(18rem,calc(100vw-3rem))] rounded-md border border-ice/15 bg-panel p-1 shadow-[0_18px_44px_rgba(0,0,0,0.55)] md:left-auto md:right-0"
         >
           {channels.map(({ store, href }) => (
             <a

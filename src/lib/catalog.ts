@@ -104,6 +104,18 @@ function descriptionMatchesWord(
   );
 }
 
+/** Allen em polegadas sem rosca escrita no cadastro é NC (ver withThreads), então também responde a "nc". */
+function productMatchesWord(
+  { n, s }: CatalogProduct,
+  word: string,
+  forms: ReturnType<typeof expandSearchWord>,
+): boolean {
+  return (
+    descriptionMatchesWord(n, word, forms) ||
+    (word === "nc" && s === "allen-pol" && !/NF|WW/i.test(n))
+  );
+}
+
 function productMatchesAllWords(text: string, words: string[]): boolean {
   return words.every((word) => descriptionMatchesWord(text, word));
 }
@@ -209,7 +221,7 @@ function searchByMeasure(
 
   for (const product of products) {
     if (options.excludePattern?.test(product.n)) continue;
-    if (!words.every((word, index) => descriptionMatchesWord(product.n, word, forms[index]))) continue;
+    if (!words.every((word, index) => productMatchesWord(product, word, forms[index]))) continue;
     const measure = scoreMeasures(indexText(product.n).pieces, query, options);
     if (measure === null) continue;
     scored.push({ product, score: measure + (words.length > 0 ? scoreDescriptionMatch(product.n, words) : 0) });
@@ -268,7 +280,7 @@ export function searchByDescription(
     let score = 0;
 
     for (const [index, word] of words.entries()) {
-      if (!descriptionMatchesWord(product.n, word, forms[index])) {
+      if (!productMatchesWord(product, word, forms[index])) {
         matched = -1;
         break;
       }

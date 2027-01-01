@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import "@/components/home/home.css";
+import "@/components/layout/steel.css";
 import { ProductCatalog } from "@/components/catalog/ProductCatalog";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -26,19 +29,30 @@ export default async function CatalogoPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-8">
-          <div className="mx-auto max-w-[90rem]">
-            <h1 className="font-display text-display-lg max-w-4xl text-ice">
+        <section className="steel-masthead section-invert">
+          <div className="catalog-top-photo" aria-hidden>
+            <Image
+              src="/inicio/abertura-clara.webp"
+              alt=""
+              fill
+              priority
+              quality={60}
+              sizes="(max-width: 1023px) 1px, 44vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="home-inner catalog-top">
+            <h1 className="font-display text-display-lg text-ice">
               Catálogo de produtos
             </h1>
-            <p className="mt-3 max-w-4xl text-body-md text-mute sm:text-body-lg">
+            <p className="mt-3 text-body-md text-mute sm:text-body-lg">
               Mais de 7 mil itens. Adicione o que precisa à lista e peça o
               orçamento pelo WhatsApp.
             </p>
           </div>
         </section>
 
-        <section className="catalog-backdrop section-atmosphere section-atmosphere-flow bg-void px-4 py-6 sm:px-10 lg:px-16 lg:py-8">
+        <section className="catalog-page steel-page">
           <script dangerouslySetInnerHTML={{ __html: hideListScript }} />
           <ProductCatalog
             whatsappUrl={content.whatsapp}

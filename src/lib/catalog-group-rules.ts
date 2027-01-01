@@ -184,6 +184,22 @@ export function groupIndex(line: string, name: string): number {
   return found === -1 ? rules.length - 1 : found;
 }
 
+/**
+ * Allen em polegadas sem rosca no nome é rosca grossa (NC), informado pela loja em 01/01/2027.
+ * Entra no filtro e no nome claro. Quem já traz NC, NF ou WW fica como está.
+ */
+export function withThreads(products: CatalogProduct[], details: DetailsByCode): DetailsByCode {
+  const result = { ...details };
+  for (const { c, g } of products) {
+    const item = details[c];
+    if (g !== "parafusos" || !item || item[3]) continue;
+    const [name, material, brand] = item;
+    if (GROUP_RULES.parafusos[groupIndex(g, name)][0] !== "allen-pol") continue;
+    result[c] = [name.replace(/( - Inox)?$/, " NC$1"), material, brand, "NC"];
+  }
+  return result;
+}
+
 /** Coloca o subgrupo em cada item, pelo nome claro. */
 export function withGroups(products: CatalogProduct[], details: DetailsByCode): CatalogProduct[] {
   return products.map((product) => {

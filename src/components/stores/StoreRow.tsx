@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  storeEmbedUrl,
   storeLandlines,
   storePath,
   storeWhatsapp,
@@ -8,8 +9,16 @@ import {
 } from "@/lib/stores";
 import { StoreAddress } from "./StoreAddress";
 
-/** Loja na página inicial: foto grande e texto direto no fundo, sem cartão. */
-export function StoreRow({ store, nearest }: { store: Store; nearest: boolean }) {
+/** Foto grande e texto direto no fundo, sem cartão. */
+export function StoreRow({
+  store,
+  nearest = false,
+  showMap = false,
+}: {
+  store: Store;
+  nearest?: boolean;
+  showMap?: boolean;
+}) {
   const whatsapp = storeWhatsapp(store);
   const name = `${store.typeLabel} ${store.name}`;
 
@@ -71,6 +80,17 @@ export function StoreRow({ store, nearest }: { store: Store; nearest: boolean })
             Página da unidade
           </Link>
         </div>
+        {showMap ? (
+          <div className="store-row-map">
+            <iframe
+              title={`Mapa da ${name} em ${store.city}`}
+              src={storeEmbedUrl(store)}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0"
+            />
+          </div>
+        ) : null}
       </div>
     </article>
   );

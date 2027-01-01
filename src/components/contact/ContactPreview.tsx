@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { contactWhatsapps } from "@/lib/contact";
 import { getContactInfo } from "@/lib/firebase/content";
+import { WhatsappList } from "./WhatsappList";
 
 export async function ContactPreview() {
   const contact = await getContactInfo();
@@ -25,16 +25,7 @@ export async function ContactPreview() {
             Ver contato completo
           </Link>
         </div>
-        <ul className="home-contact-list">
-          {contactWhatsapps(contact).map((phone) => (
-            <li key={phone.href}>
-              <a href={phone.href} target="_blank" rel="noopener noreferrer">
-                <span className="text-base text-mute">WhatsApp da {phone.unit}</span>
-                <span className="text-2xl font-semibold text-ice lg:text-[2rem]">{phone.display}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <WhatsappList contact={contact} />
       </div>
     </section>
   );

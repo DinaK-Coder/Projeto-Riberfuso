@@ -1,5 +1,6 @@
 import { ContactChannels } from "./ContactChannels";
-import { StoreCard } from "@/components/stores/StoreCard";
+import { WhatsappList } from "./WhatsappList";
+import { StoreRow } from "@/components/stores/StoreRow";
 import { getContactInfo, getStores } from "@/lib/firebase/content";
 
 export async function ContactPageContent() {
@@ -8,42 +9,38 @@ export async function ContactPageContent() {
     getContactInfo(),
   ]);
   return (
-    <div className="bg-void">
-      <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
-        <div className="mx-auto max-w-[90rem]">
-          <h1 className="font-display text-display-lg max-w-4xl text-ice">
-            Fale com a Riberfuso
-          </h1>
-          <p className="mt-3 max-w-2xl text-body-md text-mute sm:text-body-lg">
-            Peça o orçamento pelo WhatsApp, ligue ou visite uma das duas lojas em
-            Poços de Caldas.
-          </p>
+    <>
+      <section className="steel-masthead section-invert">
+        <div className="home-inner contact-top">
+          <div>
+            <h1 className="font-display text-display-lg text-ice">
+              Fale com a Riberfuso
+            </h1>
+            <p className="mt-3 max-w-xl text-body-md text-mute sm:text-body-lg">
+              Peça o orçamento pelo WhatsApp, ligue ou visite uma das duas lojas
+              em Poços de Caldas.
+            </p>
+          </div>
+          <WhatsappList contact={contact} />
         </div>
       </section>
 
-      <section className="section-atmosphere section-atmosphere-flow px-6 py-10 sm:px-10 lg:px-16 lg:py-16">
-        <div className="mx-auto grid max-w-[90rem] gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-          <div>
-            <h2 className="font-display text-display-md text-ice">
-              Canais de atendimento
-            </h2>
-            <div className="mt-6">
-              <ContactChannels contact={contact} />
-            </div>
+      <section aria-labelledby="contact-stores" className="steel-page contact-stores">
+        <div className="home-inner">
+          <h2 id="contact-stores" className="font-display text-display-lg text-ice">
+            Nossas lojas
+          </h2>
+          <div className="store-rows mt-8 lg:mt-10">
+            {stores.map((store) => (
+              <StoreRow key={store.id} store={store} showMap />
+            ))}
           </div>
-
-          <div>
-            <h2 className="font-display text-display-md text-ice">
-              Nossas lojas
-            </h2>
-            <div className="store-grid mt-6">
-              {stores.map((store) => (
-                <StoreCard key={store.id} store={store} />
-              ))}
-            </div>
-          </div>
+          <h2 className="mt-16 font-display text-display-md text-ice lg:mt-24">
+            E-mail e redes
+          </h2>
+          <ContactChannels contact={contact} />
         </div>
       </section>
-    </div>
+    </>
   );
 }

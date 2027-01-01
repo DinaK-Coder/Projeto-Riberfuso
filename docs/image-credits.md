@@ -18,7 +18,7 @@ Fotos em `public/inicio/`, recortadas e com cor e luz ajustadas pelo projeto.
 | Foto | Arquivo | Origem e autor |
 | --- | --- | --- |
 | Parafusos sextavados (abertura) | `abertura-clara.webp` e `abertura-celular-clara.webp` | Pexels, link e autor a localizar. Origem informada por Gabriel, que já a havia escolhido para a abertura do `visual-novo` |
-| Serra circular Bosch (marcas) | `serra-circular.webp` | [Unsplash tqO8XrNEvFw](https://unsplash.com/photos/a-man-using-a-circular-saw-to-cut-wood-tqO8XrNEvFw), Chris Kursikowski. Página identificada pelo autor e pelas etiquetas; falta conferir a olho. Original no commit `cbe2b57`. Escolhida por Gabriel em 31/12/2026. A borda escura da esquerda foi prolongada |
+| Serra circular Bosch (marcas e topo de Novidades) | `serra-circular.webp` | [Unsplash tqO8XrNEvFw](https://unsplash.com/photos/a-man-using-a-circular-saw-to-cut-wood-tqO8XrNEvFw), Chris Kursikowski. Página identificada pelo autor e pelas etiquetas; falta conferir a olho. Original no commit `cbe2b57`. Escolhida por Gabriel em 31/12/2026. A borda escura da esquerda foi prolongada |
 
 `metal.webp` e `metal-azul.webp` são texturas de linhas geradas por cálculo no projeto. Não são fotos nem imagens de IA.
 

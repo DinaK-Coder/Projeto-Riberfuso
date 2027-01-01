@@ -6,11 +6,12 @@
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import { countGroups, withGroups } from "../src/lib/catalog-group-rules.ts";
+import { countGroups, withGroups, withThreads } from "../src/lib/catalog-group-rules.ts";
 
 const read = (name) => JSON.parse(fs.readFileSync(`public/catalog/${name}`, "utf8"));
-const details = read("details.json");
-const grouped = withGroups(read("products.json").products, details);
+const cadastro = read("products.json").products;
+const details = withThreads(cadastro, read("details.json"));
+const grouped = withGroups(cadastro, details);
 
 // catalog-data.ts lê a lista de subgrupos, então ela precisa estar pronta antes.
 fs.writeFileSync("src/lib/catalog-grupos.json", `${JSON.stringify(countGroups(grouped))}\n`);
