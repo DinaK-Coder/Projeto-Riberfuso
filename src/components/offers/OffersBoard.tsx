@@ -9,24 +9,24 @@ import {
 } from "@/lib/offers";
 import { useQuote } from "@/components/quote/QuoteProvider";
 
-/** Só o logo na Bosch, para não ilustrar a marca com foto de outra. */
+/** Na Bosch, o logo sobre o aço escovado, porque a foto da serra já abre a página. */
 const OFFER_IMAGES: Record<string, { src: string; logo?: boolean }> = {
-  atacado: { src: "/linhas/porcas-arruelas.webp" },
+  atacado: { src: "/linhas/parafusos.webp" },
   bosch: { src: "/brands/bosch.svg", logo: true },
-  catalogo: { src: "/linhas/parafusos.webp" },
+  catalogo: { src: "/linhas/porcas-arruelas.webp" },
 };
 
 function OfferImage({ id }: { id: string }) {
   const image = OFFER_IMAGES[id];
   if (!image) return null;
   return (
-    <div className={`relative h-44 ${image.logo ? "bg-[#e7eaf1]" : "bg-navy"}`}>
+    <div className={`offer-photo${image.logo ? " offer-photo--logo" : ""}`}>
       <Image
         src={image.src}
         alt=""
         fill
         unoptimized
-        className={image.logo ? "object-contain px-12 py-10" : "object-cover"}
+        className={image.logo ? "object-contain p-[14%]" : "object-cover"}
       />
     </div>
   );
@@ -35,7 +35,7 @@ function OfferImage({ id }: { id: string }) {
 function OfferCta({ offer }: { offer: Offer }) {
   const { openWithMessage } = useQuote();
   const className =
-    "inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-signal transition-colors hover:text-ice focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none";
+    "inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-[var(--signal-text)] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none";
 
   if (offer.cta === "quote") {
     return (
@@ -71,26 +71,24 @@ export function OffersBoard({ offers }: { offers: Offer[] }) {
   }
 
   return (
-    <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="offer-list">
       {offers.map((offer) => {
         const until = formatOfferValidUntil(offer.validUntil);
         return (
-          <li key={offer.id} className="forma">
-            <article className="flex h-full flex-col overflow-hidden rounded-xl border border-ice/10 bg-panel">
-              <OfferImage id={offer.id} />
-              <div className="flex flex-1 flex-col p-6">
+          <li key={offer.id} className="offer forma">
+            <OfferImage id={offer.id} />
+            <div className="offer-copy">
               <h3 className="font-display text-xl font-semibold text-ice sm:text-2xl">
                 {offer.title}
               </h3>
-              <p className="mt-3 flex-1 text-body-md text-mute">{offer.summary}</p>
+              <p className="mt-2 max-w-xl text-body-md text-mute">{offer.summary}</p>
               {until ? (
-                <p className="mt-4 text-[0.8125rem] text-mute">Válida até {until}</p>
+                <p className="mt-2 text-[0.875rem] text-mute">Válida até {until}</p>
               ) : null}
-              <div className="mt-5">
+              <div className="mt-2">
                 <OfferCta offer={offer} />
               </div>
-              </div>
-            </article>
+            </div>
           </li>
         );
       })}

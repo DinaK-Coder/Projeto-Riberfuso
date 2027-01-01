@@ -1,4 +1,4 @@
-/* Cabeçalho e fundo em tons de aço do Catálogo e do Contato, iguais aos da página inicial. */
+/* Cabeçalho e fundo em tons de aço do Catálogo, do Contato, de Novidades e do Sobre, iguais aos da página inicial. */
 .steel-masthead {
   position: relative;
   isolation: isolate;
@@ -149,5 +149,200 @@
 
   .contact-channels {
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+/* Novidades */
+.news-top-photo img {
+  object-position: 50% 34%;
+}
+
+.news-offers {
+  padding-block: 2.5rem 5rem;
+}
+
+.offer-list {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.offer-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.offer-photo--logo {
+  aspect-ratio: 16 / 7;
+  background: linear-gradient(115deg, rgb(219 225 232 / 0.35), rgb(150 164 181 / 0.75)),
+    url("/inicio/metal.webp") 0 0 / 640px;
+}
+
+.offer-copy {
+  padding-top: 1.25rem;
+}
+
+.news-videos,
+.about-stores {
+  --mute: #334052;
+  --signal-text: #a81d25;
+  position: relative;
+  isolation: isolate;
+  background: #cfd7e0;
+}
+
+.news-videos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(183 194 207 / 0.15), #b7c2cf),
+    url("/inicio/metal.webp") 0 0 / 640px;
+  clip-path: polygon(0 2rem, 100% 0, 100% 100%, 0 100%);
+}
+
+.news-videos {
+  padding-block: 5rem 4rem;
+}
+
+.news-videos :is(.video-featured-frame, .video-card-media) {
+  border: 0;
+  border-radius: 0;
+}
+
+.news-videos .videos-channel-cta {
+  border-color: rgb(18 31 53 / 0.5);
+  border-radius: 6px;
+}
+
+.news-videos .videos-empty {
+  border: 0;
+  border-top: 1px solid rgb(18 31 53 / 0.24);
+  background: none;
+  padding-inline: 0;
+}
+
+/* Sobre */
+.about-milestones {
+  display: grid;
+  margin-top: 1.75rem;
+}
+
+.about-milestones li {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid rgb(255 255 255 / 0.24);
+}
+
+.about-story {
+  padding-block: 2.5rem 4rem;
+  background: linear-gradient(180deg, #c3ccd7 0, #e6ebf0 55%, #cfd7e0 100%);
+}
+
+.about-story-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about-archive {
+  max-width: 27rem;
+}
+
+.about-stores {
+  padding-block: 1rem 4.5rem;
+  background: linear-gradient(180deg, #cfd7e0 0, #e9edf2 24rem, #dfe5eb 60%, #b7c2cf 100%);
+}
+
+@media (min-width: 640px) {
+  .about-milestones li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .offer-photo {
+    margin-left: -2.5rem;
+    margin-right: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .offer-copy {
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .news-offers {
+    padding-block: 2.5rem 7rem;
+  }
+
+  /* A primeira oferta é a maior. As outras ficam ao lado, com a foto menor. */
+  .offer-list {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .offer-photo {
+    margin-inline: 0;
+  }
+
+  .offer:first-child {
+    grid-row: span 2;
+  }
+
+  .offer:not(:first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .offer:not(:first-child) .offer-photo {
+    height: 100%;
+    min-height: 13rem;
+    aspect-ratio: auto;
+  }
+
+  .offer:not(:first-child) .offer-copy {
+    padding-top: 0;
+  }
+
+  .news-videos {
+    padding-block: 7.5rem 6rem;
+  }
+
+  .news-videos::before {
+    clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .about-milestones {
+    margin-top: 0;
+  }
+
+  .about-story {
+    padding-block: 3rem 5rem;
+  }
+
+  .about-story-grid {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(3rem, 6vw, 7rem);
+  }
+
+  .about-stores {
+    padding-block: 1.5rem 6.5rem;
   }
 }

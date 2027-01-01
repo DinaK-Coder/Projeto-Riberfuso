@@ -13,6 +13,8 @@ export type AboutPhoto = {
   caption: string;
   width: number;
   height: number;
+  /** Página da unidade. */
+  href?: string;
 };
 
 export const aboutStory = {
@@ -45,6 +47,7 @@ export const aboutPhotos: AboutPhoto[] = [
     caption: "Sede na Vila Nova — espaço amplo para atendimento e logística.",
     width: 750,
     height: 813,
+    href: "/lojas/vila-nova",
   },
   {
     id: "joao-pinheiro",
@@ -55,6 +58,7 @@ export const aboutPhotos: AboutPhoto[] = [
     caption: "Unidade no Centro — mesma marca, mesmo atendimento.",
     width: 1024,
     height: 659,
+    href: "/lojas/centro",
   },
 ];
 

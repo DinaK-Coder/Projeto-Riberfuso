@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import "@/components/home/home.css";
+import "@/components/layout/steel.css";
 import { OffersBoard } from "@/components/offers/OffersBoard";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -20,9 +23,20 @@ export default async function NovidadesPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="page-masthead section-invert bg-steel px-6 py-8 sm:px-10 lg:px-16 lg:py-12">
-          <div className="mx-auto max-w-[90rem]">
-            <h1 className="font-display text-display-lg max-w-4xl text-ice">
+        <section className="steel-masthead section-invert">
+          <div className="catalog-top-photo news-top-photo" aria-hidden>
+            <Image
+              src="/inicio/serra-circular.webp"
+              alt=""
+              fill
+              priority
+              quality={60}
+              sizes="(max-width: 1023px) 1px, 44vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="home-inner catalog-top">
+            <h1 className="font-display text-display-lg text-ice">
               Ofertas e novidades
             </h1>
             <p className="mt-3 max-w-2xl text-body-md text-mute sm:text-body-lg">
@@ -38,16 +52,16 @@ export default async function NovidadesPage() {
         <section
           id="ofertas"
           aria-labelledby="ofertas-heading"
-          className="section-atmosphere section-atmosphere-flow bg-void px-6 py-12 sm:px-10 lg:px-16 lg:py-16"
+          className="steel-page news-offers"
         >
-          <div className="mx-auto max-w-[90rem]">
+          <div className="home-inner">
             <h2
               id="ofertas-heading"
               className="font-display text-display-lg text-ice"
             >
               No balcão
             </h2>
-            <p className="mt-5 max-w-xl text-body-md text-mute sm:text-body-lg">
+            <p className="mt-3 max-w-xl text-body-md text-mute sm:text-body-lg">
               Confira o que está em destaque e fale com a loja para quantidade,
               medida e disponibilidade.
             </p>

@@ -61,41 +61,20 @@ async function VideosContent() {
   );
 }
 
-export function Videos({
-  asPage = false,
-  sectionId,
-}: {
-  asPage?: boolean;
-  sectionId?: string;
-}) {
-  const Heading = asPage ? "h1" : "h2";
-  const headingId = asPage ? "novidades-heading" : "videos-heading";
-
+export function Videos({ sectionId }: { sectionId: string }) {
   return (
-    <section
-      {...(sectionId
-        ? { id: sectionId }
-        : asPage
-          ? {}
-          : { id: "novidades" })}
-      aria-labelledby={headingId}
-      className={
-        asPage
-          ? "bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
-          : "section-divider-top bg-void px-6 py-16 sm:px-10 lg:px-16 lg:py-20"
-      }
-    >
-      <div className="mx-auto min-w-0 max-w-[90rem] overflow-x-clip">
+    <section id={sectionId} aria-labelledby="videos-heading" className="news-videos">
+      <div className="home-inner min-w-0">
         <div className="videos-intro forma-texto">
           <div className="videos-intro-copy">
             <div className="videos-intro-heading">
               <div>
-                <Heading
-                  id={headingId}
+                <h2
+                  id="videos-heading"
                   className="font-display text-display-lg text-ice"
                 >
                   Vídeos do canal
-                </Heading>
+                </h2>
                 <p className="videos-intro-lead">
                   Dicas, pedidos da loja e lançamentos de ferramentas no canal{" "}
                   {youtubeChannel.name}.

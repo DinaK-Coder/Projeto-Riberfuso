@@ -1,108 +1,86 @@
 import Image from "next/image";
-import {
-  aboutPhotos,
-  aboutStory,
-  historyChapters,
-  type AboutPhoto,
-} from "@/lib/history";
+import Link from "next/link";
+import { aboutPhotos, aboutStory } from "@/lib/history";
 
-export function History({ asPage = false }: { asPage?: boolean }) {
-  const Heading = "h2";
-  const headingId = asPage ? "sobre-heading" : "history-heading";
+const [archive, ...stores] = aboutPhotos;
 
+/** Texto e fotos direto no fundo de aço. A foto antiga é pequena e não deve ser ampliada. */
+export function History() {
   return (
-    <section
-      {...(asPage ? {} : { id: "sobre" })}
-      aria-labelledby={headingId}
-      className={
-        asPage
-          ? "section-atmosphere section-atmosphere-flow bg-void px-6 py-10 sm:px-10 lg:px-16 lg:py-16"
-          : "section-atmosphere section-divider-top bg-void px-6 py-20 sm:px-10 lg:px-16 lg:py-24"
-      }
-    >
-      <div className="mx-auto max-w-[90rem]">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 xl:gap-20">
+    <>
+      <section aria-labelledby="sobre-heading" className="steel-page about-story">
+        <div className="home-inner about-story-grid">
           <div className="max-w-2xl">
-            <Heading
-              id={headingId}
-              className="font-display text-display-md text-ice sm:text-display-lg"
+            <h2
+              id="sobre-heading"
+              className="font-display text-display-lg text-ice"
             >
               {aboutStory.title}
-            </Heading>
-
-            <div className="mt-8 space-y-5">
+            </h2>
+            <div className="mt-6 space-y-5">
               {aboutStory.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-body-md leading-relaxed text-mute sm:text-body-lg"
-                >
+                <p key={paragraph} className="text-body-md text-mute sm:text-body-lg">
                   {paragraph}
                 </p>
               ))}
             </div>
-
-            <p
-              className="mt-8 border-l-2 border-signal pl-4 text-base leading-relaxed text-ice sm:text-lg"
-            >
-              {aboutStory.closing}
-            </p>
           </div>
+          <figure className="about-archive forma">
+            <Image
+              src={archive.src}
+              alt={archive.alt}
+              width={archive.width}
+              height={archive.height}
+              unoptimized
+              className="h-auto w-full"
+            />
+            <figcaption className="mt-3 text-base text-mute">
+              <strong className="font-semibold text-ice">{archive.title}.</strong>{" "}
+              {archive.caption}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <ol
-            className="about-milestones"
-            aria-label="Marcos da história"
-          >
-            {historyChapters.map((chapter) => (
-              <li key={chapter.id} className="about-milestone">
-                <h3 className="font-display text-2xl font-extrabold text-ice sm:text-3xl">
-                  {chapter.year}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-mute">
-                  {chapter.context}
-                </p>
-              </li>
+      <section aria-labelledby="sobre-lojas" className="about-stores">
+        <div className="home-inner">
+          <h2 id="sobre-lojas" className="font-display text-display-lg text-ice">
+            As lojas de hoje
+          </h2>
+          <p className="mt-3 max-w-xl text-body-md text-mute sm:text-body-lg">
+            {aboutStory.closing}
+          </p>
+          <div className="store-rows mt-8 lg:mt-10">
+            {stores.map((photo) => (
+              <figure key={photo.id} className="store-row">
+                <div className="store-row-photo">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 60vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="store-row-copy">
+                  <p className="text-base text-mute">{photo.era}</p>
+                  <h3 className="font-display text-display-md text-ice">
+                    {photo.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-body-lg text-mute">
+                    {photo.caption}
+                  </p>
+                  {photo.href ? (
+                    <Link href={photo.href} className="store-card-more mt-3">
+                      Página da unidade
+                    </Link>
+                  ) : null}
+                </figcaption>
+              </figure>
             ))}
-          </ol>
+          </div>
         </div>
-
-        <div
-          className="about-gallery mt-14 lg:mt-16"
-          role="list"
-        >
-          {aboutPhotos.map((photo) => (
-            <AboutPhotoCard key={photo.id} photo={photo} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AboutPhotoCard({ photo }: { photo: AboutPhoto }) {
-  const isArchive = photo.id === "anos-90";
-
-  return (
-    <figure className="about-photo" role="listitem">
-      <div
-        className={`about-photo-frame${isArchive ? " about-photo-frame--archive" : ""}`}
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          className={`about-photo-img${isArchive ? " about-photo-img--archive" : ""}`}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 30vw"
-          loading="lazy"
-        />
-      </div>
-      <figcaption className="about-photo-caption">
-        <p className="font-body text-kicker text-signal">{photo.era}</p>
-        <p className="font-display mt-1.5 text-lg font-bold text-ice sm:text-xl">
-          {photo.title}
-        </p>
-        <p className="mt-1.5 text-base leading-relaxed text-mute">{photo.caption}</p>
-      </figcaption>
-    </figure>
+      </section>
+    </>
   );
 }

@@ -49,8 +49,6 @@
   --signal-soft: rgba(232, 48, 56, 0.12);
   --signal-line: rgba(232, 48, 56, 0.42);
   --signal-border-hover: rgba(232, 48, 56, 0.45);
-  --about-photo-from: rgba(18, 31, 53, 0.08);
-  --about-photo-to: rgba(221, 226, 233, 0.96);
   --shadow-store: 0 18px 44px rgba(18, 31, 53, 0.15);
   --skeleton: rgba(18, 31, 53, 0.08);
   --skeleton-mid: rgba(18, 31, 53, 0.1);
@@ -1626,82 +1624,6 @@ body {
   color: var(--signal-text);
 }
 
-.about-milestones {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-
-.about-milestone {
-  border-top: 1px solid var(--line-12);
-  padding-top: 1rem;
-}
-
-.about-gallery {
-  display: grid;
-  gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .about-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: start;
-  }
-}
-
-@media (min-width: 1024px) {
-  .about-gallery {
-    gap: 1.5rem;
-  }
-}
-
-.about-photo {
-  margin: 0;
-}
-
-.about-photo-frame {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background:
-    linear-gradient(160deg, var(--about-photo-from), var(--about-photo-to));
-  border: 1px solid var(--line-10);
-}
-
-.about-photo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.about-photo-frame--archive {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 40% 35%, rgba(90, 58, 32, 0.35), transparent 55%),
-    linear-gradient(160deg, #2a2218, #12151c 70%);
-}
-
-.about-photo-img--archive {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  filter: sepia(0.18) contrast(1.05);
-}
-
-.about-photo-caption {
-  margin-top: 0.9rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-photo-frame {
-    transition: none;
-  }
-}
-
 /* Tipos da linha no catálogo */
 .catalog-groups {
   display: grid;
@@ -1740,7 +1662,6 @@ body {
   border-radius: 4px;
 }
 
-.about-photo-frame,
 .partner-feature-plate,
 [data-brand-plate] {
   border-radius: 12px;
@@ -1772,7 +1693,6 @@ body {
     .forma,
     .line-tile,
     .store-row-photo,
-    .about-photo,
     .video-featured,
     .videos-side {
       --forma-x: 0px;
@@ -1810,13 +1730,11 @@ body {
       animation-range: entry 50px entry 230px;
     }
 
-    .store-row:nth-child(odd) .store-row-photo,
-    .about-photo:nth-child(odd) {
+    .store-row:nth-child(odd) .store-row-photo {
       --forma-x: -32px;
     }
 
-    .store-row:nth-child(even) .store-row-photo,
-    .about-photo:nth-child(even) {
+    .store-row:nth-child(even) .store-row-photo {
       --forma-x: 32px;
     }
   }

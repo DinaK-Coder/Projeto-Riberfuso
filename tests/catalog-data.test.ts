@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { searchCatalog, type CatalogPayload } from "../src/lib/catalog";
 import { decodeCatalog, encodeCatalog, type EncodedCatalog } from "../src/lib/catalog-data";
 import type { DetailsByCode } from "../src/lib/catalog-details";
-import { countGroups, withGroups } from "../src/lib/catalog-group-rules";
+import { countGroups, withGroups, withThreads } from "../src/lib/catalog-group-rules";
 import { groupsOf } from "../src/lib/catalog-groups";
 import groupCounts from "../src/lib/catalog-grupos.json";
 import initial from "../src/lib/catalog-inicial.json";
@@ -14,8 +14,10 @@ import { categories } from "../src/lib/categories";
 import { sortProductsByMeasurement } from "../src/lib/catalog-measurements";
 
 const text = (name: string) => readFileSync(`public/catalog/${name}`, "utf8");
-const details = JSON.parse(text("details.json")) as DetailsByCode;
-const products = withGroups((JSON.parse(text("products.json")) as CatalogPayload).products, details);
+const source = JSON.parse(text("details.json")) as DetailsByCode;
+const cadastro = (JSON.parse(text("products.json")) as CatalogPayload).products;
+const details = withThreads(cadastro, source);
+const products = withGroups(cadastro, details);
 const file = text("catalogo.json");
 const data = decodeCatalog(JSON.parse(file) as EncodedCatalog);
 
@@ -76,4 +78,23 @@ test("o endereço guarda o subgrupo, mas só junto com a linha", () => {
   assert.equal(url, "/catalogo?categoria=parafusos&grupo=allen-mm");
   assert.equal(parseCatalogUrl(new URL(url, "https://x.test").searchParams).grupo, "allen-mm");
   assert.equal(buildCatalogUrl({ grupo: "allen-mm" }), "/catalogo");
+});
+
+test("Allen em polegadas sem rosca no nome é NC; os outros parafusos não mudam", () => {
+  const changed = cadastro.filter(({ c }) => details[c] !== source[c]);
+  assert.equal(changed.length, 160);
+  assert.deepEqual(details["00011381"], ["Parafuso Allen Aço 1/4 X 5/8 CIL NC", "Aço", "", "NC"]);
+  assert.equal(details["00021091"][0], "Parafuso Allen 1/4 X 1 CH NC - Inox");
+  assert.ok(products.every((item) => item.s !== "allen-pol" || details[item.c][3]));
+  assert.ok(changed.every(({ c }) => !source[c][3] && products.find((item) => item.c === c)?.s === "allen-pol"));
+  for (const code of ["00011427", "00011650", "00011528"]) assert.equal(details[code], source[code]);
+});
+
+test("buscar com nc encontra o Allen em polegadas que não traz a rosca no cadastro", () => {
+  const codes = (query: string) => searchCatalog(data.products, query, "description").map(({ c }) => c);
+  assert.ok(codes("allen 1/4 x 5/8 nc").includes("00011381"));
+  const all = codes("parafuso allen nc");
+  const expected = data.products.filter(({ c, s }) => s === "allen-pol" && details[c][3] === "NC");
+  assert.equal(all.length, 166);
+  assert.ok(expected.every(({ c }) => all.includes(c)));
 });
