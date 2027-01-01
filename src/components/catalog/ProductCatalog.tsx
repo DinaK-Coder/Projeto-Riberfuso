@@ -111,7 +111,7 @@ const ProductList = memo(function ProductList({
       {items.map((product) => (
         <li
           key={product.c}
-          className="grid gap-2 py-4 sm:px-4 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4"
+          className="grid gap-2 py-4 md:px-4 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:items-center md:gap-4"
         >
           <p className="font-body text-[0.875rem] tabular-nums text-mute">
             {highlight ? (
@@ -449,7 +449,7 @@ export function ProductCatalog({
           }`}
           aria-busy={isSearching || (status === "loading" && !showsInitial)}
         >
-          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 px-4 py-3 text-kicker text-mute sm:grid">
+          <div className="hidden grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-4 px-4 py-3 text-kicker text-mute md:grid">
             <span>Código</span>
             <span>Descrição</span>
             <span>Consulta</span>
