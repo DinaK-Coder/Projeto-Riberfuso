@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   CATALOG_SHORTCUTS,
   buildShortcutCatalogUrl,
 } from "@/lib/catalog-shortcuts";
 import { categories } from "@/lib/categories";
-import { CatalogDownloadButton } from "./CatalogDownloadButton";
+import { CatalogPdf } from "./CatalogPdf";
 import { LineGrid } from "./LineGrid";
 
 /** Buscas prontas mostradas embaixo das linhas. */
@@ -63,28 +62,7 @@ export function Catalog() {
             </ul>
           </div>
 
-          <div className="pdf-piece forma">
-            <Image
-              src="/catalog/capa.webp"
-              alt=""
-              width={312}
-              height={367}
-              unoptimized
-              className="pdf-piece-cover"
-            />
-            <div className="pdf-piece-copy">
-              <h3 className="font-display text-display-md">Catálogo em PDF</h3>
-              <p className="mt-2 text-body-md">
-                Os {TOTAL.toLocaleString("pt-BR")} itens com código, para
-                consultar sem internet.
-              </p>
-            </div>
-            <CatalogDownloadButton
-              variant="solid"
-              label="Baixar PDF (3 MB)"
-              className="pdf-piece-button"
-            />
-          </div>
+          <CatalogPdf total={TOTAL} className="forma" />
         </div>
       </div>
     </section>

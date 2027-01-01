@@ -55,7 +55,7 @@ export function CatalogGroups({
             className={`flex min-h-12 shrink-0 items-center justify-between gap-3 rounded-md border px-3 py-1.5 text-left text-base leading-tight whitespace-nowrap sm:whitespace-normal transition-colors focus-visible:ring-2 focus-visible:ring-signal focus-visible:outline-none ${
               active
                 ? "border-signal bg-signal text-white"
-                : "border-transparent bg-panel text-ice hover:border-ice/45"
+                : "border-ice/25 text-ice hover:border-ice/60"
             }`}
           >
             {label}
